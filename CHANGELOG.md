@@ -2,6 +2,21 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## 3.3.1 (2026-12-01)
+
+### 🎯 Core
+
+- 🐛 **Goridge JSON RPC compatibility**: `goridge` (`v4.0.2`) matches struct field names case-insensitively when decoding JSON RPC bodies. This fixes `metrics.Add`, `metrics.Sub`, `metrics.Observe`, and `metrics.Set` calls from the PHP client (`name`, `value`, `labels`) while keeping Go field names working. `goridge` also encodes and decodes `time.Duration` values as nanoseconds and handles empty protobuf structs over JSON RPC. Duplicate JSON keys remain rejected. See [BUG #2478](https://github.com/roadrunner-server/roadrunner/issues/2478), [PR #2479](https://github.com/roadrunner-server/roadrunner/pull/2479), and [goridge PR #233](https://github.com/roadrunner-server/goridge/pull/233).
+
+### 📦 `jobs` drivers
+
+- 🐛 **Binary broker headers UTF-8 handling**: `amqp` (`v6.0.2`), `kafka` (`v6.1.2`), and `sqs` (`v6.0.2`) replace invalid UTF-8 bytes with `U+FFFD` when marshaling and unmarshaling broker header and job context JSON instead of failing and rejecting the job. See [amqp PR #297](https://github.com/roadrunner-server/amqp/pull/297), [kafka PR #661](https://github.com/roadrunner-server/kafka/pull/661), and [sqs PR #918](https://github.com/roadrunner-server/sqs/pull/918).
+- 🐛 **NATS unpack nil options guard**: `nats` (`v6.0.2`) matches RoadRunner job JSON keys case-insensitively on unpack and falls back to a synthetic raw payload item when decoded `options` are missing or `null`. This prevents a nil-pointer panic when consuming non-RoadRunner JSON messages. See [nats PR #313](https://github.com/roadrunner-server/nats/pull/313).
+
+### 📦 `grpc` plugin
+
+- 🐛 **Response metadata UTF-8 handling**: `grpc` (`v6.0.2`) replaces invalid UTF-8 bytes with `U+FFFD` when unmarshaling worker response context, headers, and trailers JSON, matching the request metadata encoder. See [grpc PR #160](https://github.com/roadrunner-server/grpc/pull/160).
+
 ## 3.3.0 (2026-12-01)
 
 ### 🎯 Core
