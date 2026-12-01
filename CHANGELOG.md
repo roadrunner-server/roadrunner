@@ -2,6 +2,13 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.3.1](https://github.com/roadrunner-server/roadrunner/compare/v3.3.0...v3.3.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update goridge, amqp, kafka, sqs, nats, and grpc ([#2479](https://github.com/roadrunner-server/roadrunner/issues/2479)) ([3b346bf](https://github.com/roadrunner-server/roadrunner/commit/3b346bf8a2b77327ba7ebdab35098cf600b6b330))
+
 ## 3.3.0 (2026-12-01)
 
 ### 🎯 Core
