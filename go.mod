@@ -8,7 +8,7 @@ require (
 	github.com/fatih/color v1.19.0
 	github.com/joho/godotenv v1.5.1
 	github.com/olekukonko/tablewriter v1.1.5
-	github.com/roadrunner-server/amqp/v6 v6.0.1
+	github.com/roadrunner-server/amqp/v6 v6.0.2
 	github.com/roadrunner-server/api-go/v6 v6.1.0
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0
 	github.com/roadrunner-server/app-logger/v6 v6.0.0
@@ -20,21 +20,21 @@ require (
 	github.com/roadrunner-server/errors v1.6.0
 	github.com/roadrunner-server/fileserver/v6 v6.1.0
 	github.com/roadrunner-server/google-pub-sub/v6 v6.0.1
-	github.com/roadrunner-server/goridge/v4 v4.0.1
-	github.com/roadrunner-server/grpc/v6 v6.0.1
+	github.com/roadrunner-server/goridge/v4 v4.0.2
+	github.com/roadrunner-server/grpc/v6 v6.0.2
 	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/headers/v6 v6.0.0
 	github.com/roadrunner-server/http/v6 v6.1.2
 	github.com/roadrunner-server/informer/v6 v6.0.0
 	github.com/roadrunner-server/jobs/v6 v6.1.2
-	github.com/roadrunner-server/kafka/v6 v6.1.1
+	github.com/roadrunner-server/kafka/v6 v6.1.2
 	github.com/roadrunner-server/kv/v6 v6.0.0
 	github.com/roadrunner-server/lock/v6 v6.0.0
 	github.com/roadrunner-server/logger/v6 v6.0.1
 	github.com/roadrunner-server/memcached/v6 v6.0.0
 	github.com/roadrunner-server/memory/v6 v6.0.1
 	github.com/roadrunner-server/metrics/v6 v6.1.0
-	github.com/roadrunner-server/nats/v6 v6.0.1
+	github.com/roadrunner-server/nats/v6 v6.0.2
 	github.com/roadrunner-server/nsq/v6 v6.0.1
 	github.com/roadrunner-server/otel/v6 v6.0.0
 	github.com/roadrunner-server/pool/v2 v2.0.1
@@ -48,7 +48,7 @@ require (
 	github.com/roadrunner-server/send/v6 v6.0.0
 	github.com/roadrunner-server/server/v6 v6.0.0
 	github.com/roadrunner-server/service/v6 v6.0.0
-	github.com/roadrunner-server/sqs/v6 v6.0.1
+	github.com/roadrunner-server/sqs/v6 v6.0.2
 	github.com/roadrunner-server/static/v6 v6.0.0
 	github.com/roadrunner-server/status/v6 v6.0.1
 	github.com/roadrunner-server/zstd/v6 v6.0.0
