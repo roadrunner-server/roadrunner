@@ -2,6 +2,19 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.3.0](https://github.com/roadrunner-server/roadrunner/compare/v3.2.0...v3.3.0) (2026-12-01)
+
+
+### Features
+
+* **deps:** update bundled plugins and temporal v6.2.0 for v3.3.0 ([8a865b6](https://github.com/roadrunner-server/roadrunner/commit/8a865b627c23cdcfbb2474c97d024d0a93e4c87d))
+
+
+### Bug Fixes
+
+* **config:** load endure settings through config plugin ([bf62005](https://github.com/roadrunner-server/roadrunner/commit/bf620058b14e7d3495edfad619a3cb850e6bd566))
+* **logs:** preserve in-flight logs during shutdown ([2790025](https://github.com/roadrunner-server/roadrunner/commit/279002501773750ec8aa5b7ba707a6c0037d4059))
+
 ## 3.2.0 (2026-11-26)
 
 ### 🎯 Core
