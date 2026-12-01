@@ -8,8 +8,8 @@ require (
 	github.com/roadrunner-server/api-go/v6 v6.1.0
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
-	github.com/roadrunner-server/goridge/v4 v4.0.1
-	github.com/roadrunner-server/grpc/v6 v6.0.1
+	github.com/roadrunner-server/goridge/v4 v4.0.2
+	github.com/roadrunner-server/grpc/v6 v6.0.2
 	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/http/v6 v6.1.2
 	github.com/roadrunner-server/informer/v6 v6.0.0
@@ -129,7 +129,7 @@ require (
 	github.com/redis/go-redis/extra/redisotel/v9 v9.24.0 // indirect
 	github.com/redis/go-redis/extra/redisprometheus/v9 v9.24.0 // indirect
 	github.com/redis/go-redis/v9 v9.24.0 // indirect
-	github.com/roadrunner-server/amqp/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/amqp/v6 v6.0.2 // indirect
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/app-logger/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/beanstalk/v6 v6.0.1 // indirect
@@ -141,13 +141,13 @@ require (
 	github.com/roadrunner-server/fileserver/v6 v6.1.0 // indirect
 	github.com/roadrunner-server/google-pub-sub/v6 v6.0.1 // indirect
 	github.com/roadrunner-server/headers/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/kafka/v6 v6.1.1 // indirect
+	github.com/roadrunner-server/kafka/v6 v6.1.2 // indirect
 	github.com/roadrunner-server/kv/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/lock/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/logger/v6 v6.0.1 // indirect
 	github.com/roadrunner-server/memcached/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/metrics/v6 v6.1.0 // indirect
-	github.com/roadrunner-server/nats/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/nats/v6 v6.0.2 // indirect
 	github.com/roadrunner-server/nsq/v6 v6.0.1 // indirect
 	github.com/roadrunner-server/pool/v2 v2.0.1 // indirect
 	github.com/roadrunner-server/priority_queue v1.2.0 // indirect
@@ -158,7 +158,7 @@ require (
 	github.com/roadrunner-server/redis/v6 v6.1.0 // indirect
 	github.com/roadrunner-server/send/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/service/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/sqs/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/sqs/v6 v6.0.2 // indirect
 	github.com/roadrunner-server/status/v6 v6.0.1 // indirect
 	github.com/roadrunner-server/tcplisten v1.6.1 // indirect
 	github.com/roadrunner-server/zstd/v6 v6.0.0 // indirect
