@@ -27,6 +27,12 @@ const cases = [
 	{ name: 'Kafka TLS with only a key', config: { version: '3', kafka: { brokers, tls: { key: '/ssl/key.pem' } } }, valid: false },
 	{ name: 'Redis Jobs pipeline', config: { version: '3', redis: {}, jobs: { pipelines: { mail: { driver: 'redis', config: { queue: 'mail', visibility_timeout: '2m' } } } } }, valid: true },
 	{ name: 'Redis Jobs negative prefetch', config: { version: '3', redis: {}, jobs: { pipelines: { mail: { driver: 'redis', config: { prefetch: -1 } } } } }, valid: false },
+	{ name: 'Temporal worker heartbeat, interceptors, data converters, and lambda', config: { version: '3', temporal: { worker_heartbeat_interval: '30s', interceptors: ['otel'], data_converters: ['json/custom'], lambda: { graceful_timeout: '5s', shutdown_buffer: '6s' } } }, valid: true },
+	{ name: 'Temporal external S3 storage', config: { version: '3', temporal: { external_storage: { driver: 's3', payload_size_threshold: 262144, s3: { bucket: 'temporal-payloads', region: 'us-east-1', endpoint: 'http://127.0.0.1:9000', force_path_style: true, key: 'key', secret: 'secret' } } } }, valid: true },
+	{ name: 'Temporal external S3 storage without s3 block', config: { version: '3', temporal: { external_storage: { driver: 's3' } } }, valid: false },
+	{ name: 'Temporal external custom storage with s3 block', config: { version: '3', temporal: { external_storage: { driver: 'custom-storage', s3: { bucket: 'temporal-payloads' } } } }, valid: false },
+	{ name: 'Temporal external S3 storage with key only', config: { version: '3', temporal: { external_storage: { driver: 's3', s3: { bucket: 'temporal-payloads', key: 'only-key' } } } }, valid: false },
+	{ name: 'Temporal external S3 storage with invalid endpoint', config: { version: '3', temporal: { external_storage: { driver: 's3', s3: { bucket: 'temporal-payloads', endpoint: 'ftp://invalid' } } } }, valid: false },
 	{ name: '.rr.yaml', config: yaml.load(data), valid: true },
 ];
 

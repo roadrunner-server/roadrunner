@@ -18,7 +18,7 @@ jobs:
         options: --init --health-cmd "redis-cli ping" --health-interval 2s --health-timeout 2s --health-retries 15
     strategy:
       matrix:
-        php: ["8.5"]
+        php: ["8.6"]
         go: [stable]
         os: ["ubuntu-latest"]
     steps:

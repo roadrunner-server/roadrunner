@@ -159,6 +159,19 @@ temporal:
   # Default: 10_000
   cache_size: 10000
 
+  # Interval for worker heartbeats to the server. Values below 1s or above 60s are clamped.
+  #
+  # Default: 60s
+  # worker_heartbeat_interval: 60s
+
+  # Ordered list of enabled worker interceptor plugin names. Omit to apply all registered interceptors.
+  #
+  # interceptors: [ "otel" ]
+
+  # Ordered list of enabled custom data converter encodings. Omit to apply all registered converters.
+  #
+  # data_converters: [ "json/custom" ]
+
   # Namespace name for this client to work with
   #
   # Default: default
@@ -316,6 +329,26 @@ temporal:
       #
       # Default: 0s
       exec_ttl: 60s
+
+  # External payload storage settings. Offload large payloads from workflow history to S3 or a custom StorageDriver plugin.
+  #
+  # external_storage:
+  #   driver: "s3"
+  #   payload_size_threshold: 262144
+  #   s3:
+  #     driver_name: "aws.s3driver"
+  #     bucket: "temporal-payloads"
+  #     region: "us-east-1"
+  #     endpoint: "http://127.0.0.1:9000"
+  #     force_path_style: true
+  #     key: "${AWS_ACCESS_KEY_ID}"
+  #     secret: "${AWS_SECRET_ACCESS_KEY}"
+
+  # Settings for AWS Lambda Runtime API mode. Active when AWS_LAMBDA_RUNTIME_API is set.
+  #
+  # lambda:
+  #   graceful_timeout: 5s
+  #   shutdown_buffer: 6s
 
 
 # KV plugin settings. Available drivers: boltdb, redis, memcached, memory.

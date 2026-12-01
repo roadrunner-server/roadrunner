@@ -1804,6 +1804,29 @@
           "type": "integer",
           "default": 10000
         },
+        "worker_heartbeat_interval": {
+          "description": "How often each worker sends a heartbeat to the server, used for worker debugging and observability. If omitted, the SDK default of 60s is used. Values below 1s or above 60s are clamped to that range with a warning.",
+          "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+          "default": "60s"
+        },
+        "interceptors": {
+          "description": "Ordered list of enabled worker interceptor plugin names. When set, only these interceptors are active and applied in the specified order. When omitted, all registered interceptors are applied.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "data_converters": {
+          "description": "Ordered list of enabled custom data converter encodings. When set, only these converters are active and applied in the specified order. When omitted, all registered custom converters are applied. Custom converters are inserted before the default JSON converter in the converter chain.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "namespace": {
           "description": "Namespace for this client to work with.",
           "type": "string",
@@ -1847,6 +1870,63 @@
         },
         "activities": {
           "$ref": "https://raw.githubusercontent.com/roadrunner-server/pool/refs/heads/master/schema.json"
+        },
+        "external_storage": {
+          "description": "Offloads large payloads to an external store and keeps only references in workflow history. The worker resolves references before payloads reach PHP, and the replay RPC uses the same storage.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "driver": {
+              "description": "Storage driver: `s3` for the built-in S3 driver, or the name of a RoadRunner plugin that provides a storage driver.",
+              "type": "string",
+              "minLength": 1,
+              "default": "s3"
+            },
+            "payload_size_threshold": {
+              "description": "Minimum serialized payload size in bytes to store externally. Set to 0 to use the sdk-go default of 256 KiB.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "s3": {
+              "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/S3"
+            }
+          },
+          "if": {
+            "properties": {
+              "driver": {
+                "const": "s3"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "s3"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "s3"
+              ]
+            }
+          }
+        },
+        "lambda": {
+          "description": "Settings for AWS Lambda mode. Active only when the AWS_LAMBDA_RUNTIME_API environment variable is set.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "graceful_timeout": {
+              "description": "Maximum time each Temporal worker waits for in-flight tasks to finish at the end of an invocation. Must not be negative.",
+              "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+              "default": "5s"
+            },
+            "shutdown_buffer": {
+              "description": "Time reserved before the Lambda invocation deadline to stop workers, drain in-flight tasks, and send the Runtime API response. Must exceed graceful_timeout. Defaults to graceful_timeout plus 1s.",
+              "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+              "default": "6s"
+            }
+          }
         },
         "tls": {
           "description": "Temporal TLS configuration.",
@@ -1946,6 +2026,58 @@
             "prefix": {
               "description": "Temporal metrics prefix.",
               "type": "string"
+            }
+          }
+        },
+        "S3": {
+          "description": "Settings for the built-in S3 driver.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bucket"
+          ],
+          "dependentRequired": {
+            "key": [
+              "secret"
+            ],
+            "secret": [
+              "key"
+            ]
+          },
+          "properties": {
+            "driver_name": {
+              "description": "Driver name written into each reference. Use the same name in all clients and workers. Changing this value breaks retrieval of stored payloads.",
+              "type": "string",
+              "default": "aws.s3driver"
+            },
+            "bucket": {
+              "description": "S3 bucket for stored payloads.",
+              "type": "string",
+              "minLength": 1
+            },
+            "region": {
+              "description": "AWS region. If omitted, the default AWS configuration chain supplies the region. Startup fails when no region is found.",
+              "type": "string"
+            },
+            "endpoint": {
+              "description": "Custom S3 endpoint, for example MinIO or LocalStack. Must be an absolute http or https URL.",
+              "type": "string",
+              "pattern": "^https?://[^/]+"
+            },
+            "force_path_style": {
+              "description": "Use path-style addressing. MinIO requires this setting.",
+              "type": "boolean",
+              "default": false
+            },
+            "key": {
+              "description": "Access key ID. Set it with `secret`, or omit both to use the default AWS credentials chain.",
+              "type": "string",
+              "minLength": 1
+            },
+            "secret": {
+              "description": "Secret access key. Set it with `key`.",
+              "type": "string",
+              "minLength": 1
             }
           }
         }
