@@ -11,7 +11,7 @@ require (
 	github.com/roadrunner-server/goridge/v4 v4.0.2
 	github.com/roadrunner-server/grpc/v6 v6.0.2
 	github.com/roadrunner-server/gzip/v6 v6.0.0
-	github.com/roadrunner-server/http/v6 v6.1.2
+	github.com/roadrunner-server/http/v6 v6.1.3
 	github.com/roadrunner-server/informer/v6 v6.0.0
 	github.com/roadrunner-server/jobs/v6 v6.1.2
 	github.com/roadrunner-server/memory/v6 v6.0.1
@@ -174,7 +174,7 @@ require (
 	github.com/spf13/viper v1.21.0 // indirect
 	github.com/stretchr/objx v0.8.0 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
-	github.com/temporalio/roadrunner-temporal/v6 v6.2.0 // indirect
+	github.com/temporalio/roadrunner-temporal/v6 v6.2.1 // indirect
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/tklauser/go-sysconf v0.4.0 // indirect
 	github.com/tklauser/numcpus v0.12.0 // indirect
