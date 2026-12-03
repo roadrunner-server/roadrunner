@@ -2,6 +2,13 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.3.2](https://github.com/roadrunner-server/roadrunner/compare/v3.3.1...v3.3.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update http to v6.1.3 and roadrunner-temporal to v6.2.1 ([#2482](https://github.com/roadrunner-server/roadrunner/issues/2482)) ([1835951](https://github.com/roadrunner-server/roadrunner/commit/1835951ab4b9a9b4ca8b16236ed609738bb4c4c5))
+
 ## 3.3.1 (2026-12-01)
 
 ### 🎯 Core
