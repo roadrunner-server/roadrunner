@@ -2,6 +2,16 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## 3.3.2 (2026-12-03)
+
+### 📦 `http` plugin
+
+- 🐛 **Deterministic form and upload JSON keys**: `http` (`v6.1.3`) sorts JSON object keys deterministically when encoding parsed form bodies and uploaded file trees with `encoding/json/v2`. This restores stable key order in PHP for indexed form and upload arrays. See [BUG #2481](https://github.com/roadrunner-server/roadrunner/issues/2481), [PR #2482](https://github.com/roadrunner-server/roadrunner/pull/2482), and [http PR #319](https://github.com/roadrunner-server/http/pull/319).
+
+### 📦 `temporal` plugin
+
+- 🐛 **Nil worker pool guards**: `temporal` (`v6.2.1`) guards against uninitialized (`nil`) workflow and activity pools in `Workers()`, `Reset()`, `AddWorker()`, and `RemoveWorker()`. This prevents a nil-pointer panic when `rr workers` or informer RPC calls run before pools initialize or after `Serve()` fails during startup. See [temporal Issue #897](https://github.com/temporalio/roadrunner-temporal/issues/897), [temporal PR #898](https://github.com/temporalio/roadrunner-temporal/pull/898), and [PR #2482](https://github.com/roadrunner-server/roadrunner/pull/2482).
+
 ## 3.3.1 (2026-12-01)
 
 ### 🎯 Core
