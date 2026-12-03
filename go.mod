@@ -24,7 +24,7 @@ require (
 	github.com/roadrunner-server/grpc/v6 v6.0.2
 	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/headers/v6 v6.0.0
-	github.com/roadrunner-server/http/v6 v6.1.2
+	github.com/roadrunner-server/http/v6 v6.1.3
 	github.com/roadrunner-server/informer/v6 v6.0.0
 	github.com/roadrunner-server/jobs/v6 v6.1.2
 	github.com/roadrunner-server/kafka/v6 v6.1.2
@@ -55,7 +55,7 @@ require (
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
-	github.com/temporalio/roadrunner-temporal/v6 v6.2.0
+	github.com/temporalio/roadrunner-temporal/v6 v6.2.1
 )
 
 require (

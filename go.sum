@@ -437,8 +437,8 @@ github.com/roadrunner-server/gzip/v6 v6.0.0 h1:5T9dOEQgiKKM9lcG/GdUShjZs3fkrQ+Mn
 github.com/roadrunner-server/gzip/v6 v6.0.0/go.mod h1:PyjJC1Cag8R7y8TIEJHI8KOkw1J3XKGC/Z+idCvxUow=
 github.com/roadrunner-server/headers/v6 v6.0.0 h1:++CZu+3cilsuCeDw5tG9vF38/nXKoj3Ylx149s/ecOY=
 github.com/roadrunner-server/headers/v6 v6.0.0/go.mod h1:FgBhnKOuX9ZSHlPjh3MjGIiIekkgKt9p9MxNetDJUWU=
-github.com/roadrunner-server/http/v6 v6.1.2 h1:YR5ozdEfi9o0WNPiEKcT5lznZnuek1tS8FGweF5e4yY=
-github.com/roadrunner-server/http/v6 v6.1.2/go.mod h1:XDchBTGjh3KlJ3/ygYUzrvFHQc7hmXUC10dtwrBXCkQ=
+github.com/roadrunner-server/http/v6 v6.1.3 h1:RCeEIC9PGQJ4YxnF8j9RG6mgd7EY7wje/2vlAchOmas=
+github.com/roadrunner-server/http/v6 v6.1.3/go.mod h1:XDchBTGjh3KlJ3/ygYUzrvFHQc7hmXUC10dtwrBXCkQ=
 github.com/roadrunner-server/informer/v6 v6.0.0 h1:h4J1fvbUYJJQ9pxIFw2BCAjFCGOr85N/SPoeOwabxVA=
 github.com/roadrunner-server/informer/v6 v6.0.0/go.mod h1:289u6hnZCwzHSR+V1OIYkPScC0Zbb2lKKoNDgpSfZqg=
 github.com/roadrunner-server/jobs/v6 v6.1.2 h1:KItcbsY9E5Pf6hUTg7hY2yDA8hVuKWhiCI93y/smsLs=
@@ -551,8 +551,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/subosito/gotenv v1.6.0 h1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=
 github.com/subosito/gotenv v1.6.0/go.mod h1:Dk4QP5c2W3ibzajGcXpNraDfq2IrhjMIvMSWPKKo0FU=
-github.com/temporalio/roadrunner-temporal/v6 v6.2.0 h1:4CG3aANDN3jX4VzfGzz18a398EFpDa8PMq0SAMegrmo=
-github.com/temporalio/roadrunner-temporal/v6 v6.2.0/go.mod h1:BgMupNpD8yQbaIxEP2JOIvqcN+Fm0epspRnXsxbGYYY=
+github.com/temporalio/roadrunner-temporal/v6 v6.2.1 h1:aEb+QuLrqbC3aBJxNo1mzX1lOnFsPbLNEHXwBYwbjNk=
+github.com/temporalio/roadrunner-temporal/v6 v6.2.1/go.mod h1:BgMupNpD8yQbaIxEP2JOIvqcN+Fm0epspRnXsxbGYYY=
 github.com/tinylib/msgp v1.6.5 h1:iAH6XTP7BpzErjBZlujJQXxA+GmRi2YWs6M4KdLtNbE=
 github.com/tinylib/msgp v1.6.5/go.mod h1:RSp0LW9oSxFut3KzESt5Voq4GVWyS+PSulT77roAqEA=
 github.com/tklauser/go-sysconf v0.4.0 h1:7H0uAN+7RkwWRaxhYXDLqa5V3LPrJeV8wmD9dRUgPQU=
