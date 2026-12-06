@@ -2,6 +2,14 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.4.0](https://github.com/roadrunner-server/roadrunner/compare/v3.3.2...v3.4.0) (2026-12-06)
+
+
+### Features
+
+* **schema:** add kafka group timing, balancer, and poll health options ([#2485](https://github.com/roadrunner-server/roadrunner/issues/2485)) ([08e172b](https://github.com/roadrunner-server/roadrunner/commit/08e172b6cc11f2838912fe5266da86c3dd78298e))
+* support multi-address RPC client, config schema, and e2e tests ([#2487](https://github.com/roadrunner-server/roadrunner/issues/2487)) ([7e5cf46](https://github.com/roadrunner-server/roadrunner/commit/7e5cf46981834ed9df87902a32c2090eddc4b2e4))
+
 ## 3.3.2 (2026-12-03)
 
 ### 📦 `http` plugin
