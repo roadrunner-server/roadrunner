@@ -14,17 +14,17 @@ require (
 	github.com/roadrunner-server/app-logger/v6 v6.0.0
 	github.com/roadrunner-server/beanstalk/v6 v6.0.1
 	github.com/roadrunner-server/boltdb/v6 v6.0.1
-	github.com/roadrunner-server/centrifuge/v6 v6.0.1
+	github.com/roadrunner-server/centrifuge/v6 v6.1.0
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
 	github.com/roadrunner-server/errors v1.6.0
-	github.com/roadrunner-server/fileserver/v6 v6.1.0
+	github.com/roadrunner-server/fileserver/v6 v6.2.0
 	github.com/roadrunner-server/google-pub-sub/v6 v6.0.1
 	github.com/roadrunner-server/goridge/v4 v4.0.2
-	github.com/roadrunner-server/grpc/v6 v6.0.2
+	github.com/roadrunner-server/grpc/v6 v6.1.0
 	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/headers/v6 v6.0.0
-	github.com/roadrunner-server/http/v6 v6.1.3
+	github.com/roadrunner-server/http/v6 v6.2.0
 	github.com/roadrunner-server/informer/v6 v6.0.0
 	github.com/roadrunner-server/jobs/v6 v6.1.2
 	github.com/roadrunner-server/kafka/v6 v6.1.2
@@ -33,7 +33,7 @@ require (
 	github.com/roadrunner-server/logger/v6 v6.0.1
 	github.com/roadrunner-server/memcached/v6 v6.0.0
 	github.com/roadrunner-server/memory/v6 v6.0.1
-	github.com/roadrunner-server/metrics/v6 v6.1.0
+	github.com/roadrunner-server/metrics/v6 v6.2.0
 	github.com/roadrunner-server/nats/v6 v6.0.2
 	github.com/roadrunner-server/nsq/v6 v6.0.1
 	github.com/roadrunner-server/otel/v6 v6.0.0
@@ -44,13 +44,13 @@ require (
 	github.com/roadrunner-server/rate-limiter/v6 v6.0.0
 	github.com/roadrunner-server/redis/v6 v6.1.0
 	github.com/roadrunner-server/resetter/v6 v6.0.0
-	github.com/roadrunner-server/rpc/v6 v6.0.1
+	github.com/roadrunner-server/rpc/v6 v6.1.0
 	github.com/roadrunner-server/send/v6 v6.0.0
-	github.com/roadrunner-server/server/v6 v6.0.0
+	github.com/roadrunner-server/server/v6 v6.1.0
 	github.com/roadrunner-server/service/v6 v6.0.0
 	github.com/roadrunner-server/sqs/v6 v6.0.2
 	github.com/roadrunner-server/static/v6 v6.0.0
-	github.com/roadrunner-server/status/v6 v6.0.1
+	github.com/roadrunner-server/status/v6 v6.1.0
 	github.com/roadrunner-server/zstd/v6 v6.0.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
@@ -113,8 +113,8 @@ require (
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/godbus/dbus/v5 v5.2.4 // indirect
 	github.com/gofiber/fiber/v3 v3.7.0 // indirect
-	github.com/gofiber/schema v1.10.2 // indirect
-	github.com/gofiber/utils/v2 v2.6.5 // indirect
+	github.com/gofiber/schema v1.11.1 // indirect
+	github.com/gofiber/utils/v2 v2.6.6 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
 	github.com/golang/mock v1.7.0-rc.1 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
@@ -172,7 +172,7 @@ require (
 	github.com/roadrunner-server/context v1.4.0 // indirect
 	github.com/roadrunner-server/events v1.1.0 // indirect
 	github.com/roadrunner-server/priority_queue v1.2.0 // indirect
-	github.com/roadrunner-server/tcplisten v1.6.1 // indirect
+	github.com/roadrunner-server/tcplisten v1.7.0 // indirect
 	github.com/robfig/cron v1.2.0 // indirect
 	github.com/rs/cors v1.11.1 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect
@@ -192,7 +192,7 @@ require (
 	github.com/twmb/murmur3 v1.2.2 // indirect
 	github.com/uber-go/tally/v4 v4.1.17 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
-	github.com/valyala/fasthttp v1.80.0 // indirect
+	github.com/valyala/fasthttp v1.81.0 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	github.com/zeebo/assert v1.3.1 // indirect
 	github.com/zeebo/blake3 v0.2.4 // indirect
