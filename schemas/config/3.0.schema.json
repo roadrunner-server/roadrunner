@@ -1231,6 +1231,38 @@
                       "description": "Switches the client to block rebalances whenever you poll.",
                       "type": "boolean",
                       "default": false
+                    },
+                    "session_timeout": {
+                      "description": "Duration the broker waits without heartbeats before removing the member from the consumer group.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                      "default": "45s"
+                    },
+                    "rebalance_timeout": {
+                      "description": "Duration the broker allows the member to rejoin the consumer group during a rebalance.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                      "default": "60s"
+                    },
+                    "heartbeat_interval": {
+                      "description": "Interval between consumer group heartbeat requests.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                      "default": "3s"
+                    },
+                    "balancers": {
+                      "description": "Ordered list of partition assignment strategies to negotiate with the consumer group.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "range",
+                          "roundrobin",
+                          "sticky",
+                          "cooperative_sticky"
+                        ]
+                      },
+                      "default": [
+                        "cooperative_sticky"
+                      ]
                     }
                   }
                 },
@@ -1259,6 +1291,19 @@
                     "min_fetch_message_size": {
                       "type": "integer",
                       "default": 1
+                    },
+                    "pipelining_strategy": {
+                      "description": "How many records of one partition the listener keeps in the pipeline at a time. FanOut inserts every fetched record at once. Serial inserts the next record of a partition after the worker reply to the previous one, which keeps the partition order.",
+                      "type": "string",
+                      "enum": [
+                        "FanOut",
+                        "Serial"
+                      ],
+                      "default": "FanOut"
+                    },
+                    "max_poll_interval": {
+                      "description": "Maximum interval without a completed consumer poll while partitions are assigned before health checks report the consumer as stalled. Disabled when unset or 0.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
                     },
                     "consumer_offset": {
                       "$ref": "https://raw.githubusercontent.com/roadrunner-server/kafka/refs/heads/master/schema.json#/definitions/Offset"
