@@ -36,6 +36,46 @@ const cases = [
 	{ name: 'Temporal external custom storage with s3 block', config: { version: '3', temporal: { external_storage: { driver: 'custom-storage', s3: { bucket: 'temporal-payloads' } } } }, valid: false },
 	{ name: 'Temporal external S3 storage with key only', config: { version: '3', temporal: { external_storage: { driver: 's3', s3: { bucket: 'temporal-payloads', key: 'only-key' } } } }, valid: false },
 	{ name: 'Temporal external S3 storage with invalid endpoint', config: { version: '3', temporal: { external_storage: { driver: 's3', s3: { bucket: 'temporal-payloads', endpoint: 'ftp://invalid' } } } }, valid: false },
+	{
+		name: 'Multi-address string and array configs',
+		config: {
+			version: '3',
+			rpc: { listen: ['tcp://127.0.0.1:6001', 'unix:///var/run/rr-rpc.sock'] },
+			metrics: { address: ['127.0.0.1:2112', '[::1]:2112'] },
+			status: { address: ['127.0.0.1:2114', '[::1]:2114'] },
+			centrifuge: { proxy_address: ['tcp://127.0.0.1:30000', 'unix:///var/run/rr-centrifuge.sock'] },
+			grpc: { listen: ['tcp://127.0.0.1:9001', 'tcp://[::1]:9001'], proto: ['service.proto'] },
+			fileserver: { address: ['127.0.0.1:10101', '[::1]:10101'], serve: [{ prefix: '/' }] },
+			http: {
+				address: ['127.0.0.1:8080', '[::1]:8080'],
+				ssl: { address: ['127.0.0.1:443', '[::1]:443'], key: '/ssl/key.pem', cert: '/ssl/cert.crt' },
+				fcgi: { address: ['tcp://127.0.0.1:7921', 'unix:///var/run/rr-fcgi.sock'] },
+				http3: { address: ['127.0.0.1:8443', '[::1]:8443'], key: '/ssl/key.pem', cert: '/ssl/cert.crt' },
+			},
+		},
+		valid: true,
+	},
+	{
+		name: 'Multi-address empty arrays allowed on defaulted or optional fields',
+		config: {
+			version: '3',
+			rpc: { listen: [] },
+			metrics: { address: [] },
+			centrifuge: { proxy_address: [] },
+			http: {
+				address: [],
+				ssl: { address: [], key: '/ssl/key.pem', cert: '/ssl/cert.crt' },
+			},
+		},
+		valid: true,
+	},
+	{ name: 'Empty grpc.listen array rejected', config: { version: '3', grpc: { listen: [], proto: ['service.proto'] } }, valid: false },
+	{ name: 'Empty status.address array rejected', config: { version: '3', status: { address: [] } }, valid: false },
+	{ name: 'Empty fileserver.address array rejected', config: { version: '3', fileserver: { address: [], serve: [{ prefix: '/' }] } }, valid: false },
+	{ name: 'Empty http.fcgi.address array rejected', config: { version: '3', http: { fcgi: { address: [] } } }, valid: false },
+	{ name: 'Empty http.http3.address array rejected', config: { version: '3', http: { http3: { address: [] } } }, valid: false },
+	{ name: 'Duplicate http.address array items rejected', config: { version: '3', http: { address: ['127.0.0.1:8080', '127.0.0.1:8080'] } }, valid: false },
+	{ name: 'Non-string http.address item rejected', config: { version: '3', http: { address: ['127.0.0.1:8080', 8080] } }, valid: false },
 	{ name: '.rr.yaml', config: yaml.load(data), valid: true },
 ];
 
