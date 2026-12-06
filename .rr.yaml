@@ -17,7 +17,7 @@ version: '3'
 # Remote Procedures Calling (docs: https://roadrunner.dev/docs/plugins-rpc/2.x/en)
 # Is used for connecting to RoadRunner server from your PHP workers.
 rpc:
-  # TCP address:port for listening.
+  # One or more TCP or UNIX socket addresses for listening (string or list of strings).
   #
   # Default: "tcp://127.0.0.1:6001"
   listen: tcp://127.0.0.1:6001
@@ -607,9 +607,9 @@ otel:
 
 # HTTP plugin settings.
 http:
-  # Host and port to listen on (eg.: `127.0.0.1:8080`).
+  # One or more host and port pairs or UNIX socket paths to listen on (string or list of strings).
   #
-  # This option is required.
+  # Empty or omitted disables plain HTTP.
   address: 127.0.0.1:8080
 
   # override http error code for the internal RR errors
@@ -881,9 +881,9 @@ http:
 
   # SSL (Secure Sockets Layer) (TLS) settings (docs: https://roadrunner.dev/docs/app-server-https/2.x/en).
   ssl:
-    # Host and port to listen on (eg.: `127.0.0.1:443`).
+    # One or more host and port pairs to listen on (string or list of strings).
     #
-    # Default: ":443"
+    # Default: "127.0.0.1:443"
     address: "127.0.0.1:443"
 
     # Use ACME certificates provider (Let's encrypt)
@@ -955,7 +955,7 @@ http:
 
   # FastCGI frontend support.
   fcgi:
-    # FastCGI connection DSN. Supported TCP and Unix sockets. An empty value disables this.
+    # One or more FastCGI connection DSNs (string or list of strings). Supported TCP and Unix sockets.
     #
     # Default: ""
     address: tcp://0.0.0.0:7921
@@ -975,7 +975,7 @@ http:
   # HTTP/3 settings. Enable QUIC + HTTP/3 on a separate (optional) address.
   # Provide key+cert here if ACME is not configured (same as for the TLS section above).
   http3:
-    # Host and port to listen on for HTTP/3.
+    # One or more UDP host and port pairs to listen on for HTTP/3 (string or list of strings).
     #
     # Default: disabled (section absent)
     address: 127.0.0.1:8443
@@ -1031,7 +1031,7 @@ redis:
 # Application metrics in Prometheus format (docs: https://roadrunner.dev/docs/plugins-metrics/2.x/en). Drop this section
 # for this feature disabling.
 metrics:
-  # Prometheus client address (path /metrics added automatically).
+  # One or more Prometheus client addresses (path /metrics added automatically, string or list of strings).
   #
   # Default: "127.0.0.1:2112"
   address: "127.0.0.1:2112"
@@ -1070,9 +1070,8 @@ metrics:
 # one active worker can serve requests. `unavailable_status_code` (503 by default) means no active workers are available
 # or `/ready`, `/readyz`, or `/jobs` runs during shutdown. Drop this section to disable this feature.
 status:
-  # Host and port to listen on (eg.: `127.0.0.1:2114`). Use the following URL: http://127.0.0.1:2114/health?plugin=http
-  # Multiple plugins must be separated using "&" - http://127.0.0.1:2114/health?plugin=http&plugin=rpc where "http" and
-  # "rpc" are active (connected) plugins.
+  # One or more host and port pairs or UNIX socket paths to listen on (string or list of strings).
+  # Use http://127.0.0.1:2114/health?plugin=http (or ?plugin=http&plugin=rpc for multiple plugins).
   #
   # This option is required.
   address: 127.0.0.1:2114
@@ -1821,7 +1820,7 @@ protoreg:
   files: ["first.proto", "second.proto"]
 
 grpc:
-  # GRPC address to listen
+  # One or more gRPC addresses to listen on (string or list of strings).
   #
   # This option is required
   listen: "tcp://127.0.0.1:9001"
@@ -1963,7 +1962,7 @@ grpc:
 
 # [SINCE 2.6] Fileserver to serve static files.
 fileserver:
-  # File server address
+  # One or more file server listen addresses (string or list of strings).
   #
   # Error on empty
   address: 127.0.0.1:10101
@@ -2025,7 +2024,7 @@ fileserver:
 #
 # Docs: https://centrifugal.dev/
 centrifuge:
-  # Centrifugo server proxy address (docs: https://centrifugal.dev/docs/server/proxy#grpc-proxy)
+  # One or more Centrifugo server proxy addresses (string or list of strings; docs: https://centrifugal.dev/docs/server/proxy#grpc-proxy)
   #
   # Optional, default: tcp://127.0.0.1:30000
   proxy_address: "tcp://127.0.0.1:30000"

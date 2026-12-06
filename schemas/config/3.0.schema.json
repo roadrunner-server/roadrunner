@@ -177,10 +177,29 @@
       "additionalProperties": false,
       "properties": {
         "proxy_address": {
-          "description": "The address of the Centrifugo proxy server.",
-          "type": "string",
+          "description": "One or more addresses for the Centrifugo proxy server. Defaults to tcp://127.0.0.1:30000 when omitted or empty.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "default": "tcp://127.0.0.1:30000",
-          "minLength": 1
+          "examples": [
+            "tcp://127.0.0.1:30000",
+            [
+              "tcp://127.0.0.1:30000",
+              "unix:///var/run/rr-centrifuge.sock"
+            ]
+          ]
         },
         "grpc_api_address": {
           "description": "The address/port of the gRPC server API.",
@@ -240,11 +259,28 @@
       ],
       "properties": {
         "address": {
-          "description": "The address to listen on.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more addresses to listen on. Supports TCP and filesystem UNIX sockets.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
-            "127.0.0.1:10101"
+            "127.0.0.1:10101",
+            [
+              "127.0.0.1:10101",
+              "[::1]:10101"
+            ]
           ]
         },
         "calculate_etag": {
@@ -360,11 +396,28 @@
       ],
       "properties": {
         "listen": {
-          "description": "gRPC address to listen on. Supports both TCP and Unix sockets.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more gRPC addresses to listen on. Supports TCP and filesystem UNIX sockets.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
             "tcp://127.0.0.1:443",
+            [
+              "tcp://127.0.0.1:9001",
+              "tcp://[::1]:9001"
+            ],
             "${TCP:-tcp://127.0.0.1:443}",
             "tcp://127.0.0.1:${TCP_PORT}"
           ]
@@ -462,11 +515,27 @@
       "additionalProperties": false,
       "properties": {
         "address": {
-          "description": "Host and/or port to listen on for HTTP traffic. If omitted, RoadRunner will not listen for HTTP requests.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more host and port pairs or UNIX socket paths to listen on for HTTP traffic. Omit or use an empty list to disable plain HTTP.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
             "127.0.0.1:8080",
+            [
+              "127.0.0.1:8080",
+              "[::1]:8080"
+            ],
             ":8080"
           ]
         },
@@ -821,11 +890,28 @@
           },
           "properties": {
             "address": {
-              "description": "Host address/or port to bind to. Defaults to 127.0.0.1:443.",
-              "type": "string",
+              "description": "One or more host and port pairs to bind for HTTPS. Defaults to 127.0.0.1:443 when omitted or empty.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
               "default": "127.0.0.1:443",
               "examples": [
                 "127.0.0.1:443",
+                [
+                  "127.0.0.1:443",
+                  "[::1]:443"
+                ],
                 ":8443"
               ]
             },
@@ -939,14 +1025,30 @@
           "additionalProperties": false,
           "properties": {
             "address": {
-              "description": "Host and/or port to listen on for FCGI requests.",
-              "type": "string",
-              "minLength": 1,
+              "description": "One or more TCP addresses or filesystem UNIX sockets to listen on for FCGI requests.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
               "examples": [
                 "0.0.0.0:9000",
-                "127.0.0.1:9000",
+                [
+                  "127.0.0.1:9000",
+                  "unix:///path/to/socket.sock"
+                ],
                 "localhost:9000",
-                "unix:/path/to/socket.sock"
+                "unix:///path/to/socket.sock"
               ]
             }
           },
@@ -989,11 +1091,28 @@
           },
           "properties": {
             "address": {
-              "description": "Host and/or port to listen on for HTTP/3.",
-              "type": "string",
-              "minLength": 1,
+              "description": "One or more UDP host and port pairs to listen on for HTTP/3.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
               "examples": [
                 "127.0.0.1:8080",
+                [
+                  "127.0.0.1:8443",
+                  "[::1]:8443"
+                ],
                 ":8080"
               ]
             },
@@ -1535,10 +1654,22 @@
       "additionalProperties": false,
       "properties": {
         "address": {
-          "description": "Prometheus client address (path /metrics is appended automatically).",
-          "type": "string",
-          "default": "127.0.0.1:2112",
-          "minLength": 1
+          "description": "One or more Prometheus client addresses (path /metrics is appended automatically). Defaults to 127.0.0.1:2112 when omitted or empty.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
+          "default": "127.0.0.1:2112"
         },
         "prefix": {
           "description": "Prefix prepended as-is to the names of the metrics provided by the RoadRunner plugins (for example rr_jobs_* and rr_http_*). Add a trailing underscore yourself. Metrics from the go and process collectors and application metrics are not prefixed.",
@@ -2137,12 +2268,28 @@
       "additionalProperties": false,
       "properties": {
         "listen": {
-          "description": "The address and port for the RPC server to bind to. Should contain protocol definition (i.e. `tcp://` or `unix://`).",
-          "type": "string",
+          "description": "One or more RPC listen addresses with a protocol prefix (tcp:// or unix://). Defaults to tcp://127.0.0.1:6001 when omitted or empty.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "default": "tcp://127.0.0.1:6001",
-          "minLength": 1,
           "examples": [
-            "tcp://127.0.0.1:6001"
+            "tcp://127.0.0.1:6001",
+            [
+              "tcp://127.0.0.1:6001",
+              "unix:///var/run/rr-rpc.sock"
+            ]
           ]
         }
       }
@@ -2529,11 +2676,28 @@
       ],
       "properties": {
         "address": {
-          "description": "Host and port to listen on (eg.: `127.0.0.1:2114`). To query a plugin, pass its name as a query parameter called `plugin`, e.g. to check the `http` plugin, request `GET http://127.0.0.1:2114/health?plugin=http`. You can query multiple plugins by appending multiple instances of the `plugin` parameter, e.g. `GET http://127.0.0.1:2114/health?plugin=http&plugin=rpc`.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more host and port pairs to listen on (e.g. `127.0.0.1:2114`). Supports TCP and filesystem UNIX sockets. Query a plugin with `?plugin=http`, or multiple plugins with `?plugin=http&plugin=rpc`.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
-            "127.0.0.1:2114"
+            "127.0.0.1:2114",
+            [
+              "127.0.0.1:2114",
+              "[::1]:2114"
+            ]
           ]
         },
         "unavailable_status_code": {

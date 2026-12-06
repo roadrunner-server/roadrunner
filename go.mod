@@ -51,6 +51,7 @@ require (
 	github.com/roadrunner-server/sqs/v6 v6.0.2
 	github.com/roadrunner-server/static/v6 v6.0.0
 	github.com/roadrunner-server/status/v6 v6.1.0
+	github.com/roadrunner-server/tcplisten v1.7.0
 	github.com/roadrunner-server/zstd/v6 v6.0.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
@@ -172,7 +173,6 @@ require (
 	github.com/roadrunner-server/context v1.4.0 // indirect
 	github.com/roadrunner-server/events v1.1.0 // indirect
 	github.com/roadrunner-server/priority_queue v1.2.0 // indirect
-	github.com/roadrunner-server/tcplisten v1.7.0 // indirect
 	github.com/robfig/cron v1.2.0 // indirect
 	github.com/rs/cors v1.11.1 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect

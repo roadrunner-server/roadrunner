@@ -1,8 +1,10 @@
 package rpc_test
 
 import (
+	"fmt"
 	"net"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/roadrunner-server/config/v6"
@@ -94,4 +96,54 @@ func TestNewClient_SuccessfullyConnectedEnvDollarSyntax(t *testing.T) {
 	assert.NoError(t, err)
 
 	defer func() { assert.NoError(t, c.Close()) }()
+}
+
+func TestNewClient_AddressArrayFallback(t *testing.T) {
+	closedLn, err := new(net.ListenConfig).Listen(t.Context(), "tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+	closedAddr := closedLn.Addr().String()
+	require.NoError(t, closedLn.Close())
+
+	activeLn, err := new(net.ListenConfig).Listen(t.Context(), "tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = activeLn.Close() })
+
+	cfgPath := filepath.Join(t.TempDir(), ".rr.yaml")
+	yaml := fmt.Sprintf(`version: "3"
+rpc:
+  listen:
+    - "tcp://%s"
+    - "tcp://%s"
+`, closedAddr, activeLn.Addr().String())
+	require.NoError(t, os.WriteFile(cfgPath, []byte(yaml), 0o600))
+
+	c, err := rpc.NewClient(cfgPath, nil)
+	require.NoError(t, err)
+	require.NotNil(t, c)
+	require.NoError(t, c.Close())
+}
+
+func TestNewClient_EmptyArrayUsesDefault(t *testing.T) {
+	l, err := new(net.ListenConfig).Listen(t.Context(), "tcp", "127.0.0.1:6001")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = l.Close() })
+
+	accepted := make(chan struct{}, 1)
+	go func() {
+		conn, acceptErr := l.Accept()
+		if acceptErr == nil {
+			_ = conn.Close()
+			accepted <- struct{}{}
+		}
+	}()
+
+	cfgPath := filepath.Join(t.TempDir(), ".rr.yaml")
+	yaml := "version: \"3\"\nrpc:\n  listen: []\n"
+	require.NoError(t, os.WriteFile(cfgPath, []byte(yaml), 0o600))
+
+	c, err := rpc.NewClient(cfgPath, nil)
+	require.NoError(t, err)
+	require.NotNil(t, c)
+	require.NoError(t, c.Close())
+	<-accepted
 }
