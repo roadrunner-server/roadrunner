@@ -440,8 +440,8 @@ github.com/roadrunner-server/nsq/v6 v6.0.1 h1:ttHEddgV8AhN2k4iLQHwa+JtwOdgb2Xxmt
 github.com/roadrunner-server/nsq/v6 v6.0.1/go.mod h1:ecsHW1cR6L5RO0rAfjio4yRSmycmmROO21OVnNsuAZg=
 github.com/roadrunner-server/otel/v6 v6.0.0 h1:APEE7cTOOSbRmAC1TonoAyn2tO4/wynHzONgML7Wu2Y=
 github.com/roadrunner-server/otel/v6 v6.0.0/go.mod h1:3setO5EcLim3a4PFRhYi8Sswv07l/jkVx3oKMp6ouOw=
-github.com/roadrunner-server/pool/v2 v2.0.1 h1:xYJZCdbNkqi6tn38vxxCcsC6Vj+zSFK6vL6fS7nGHn0=
-github.com/roadrunner-server/pool/v2 v2.0.1/go.mod h1:kXnJj3tvtrUsiwvNFFf2eNJn3DlC2UL+fHuz7tfNMPw=
+github.com/roadrunner-server/pool/v2 v2.1.0 h1:asLGZV9dbxD14sZ5t/Eaxf14GUDwqS4xUMj9u/SaLr8=
+github.com/roadrunner-server/pool/v2 v2.1.0/go.mod h1:UBao66hA43zhBh0rMmPHpcSqYAnGH3+gf15RNvC2TPc=
 github.com/roadrunner-server/priority_queue v1.2.0 h1:d886ba17GnE2WQ8NI+bwPNpyyqbqbV99tOSiMXheykI=
 github.com/roadrunner-server/priority_queue v1.2.0/go.mod h1:sjFW0tQK3NSdiPFmuUty0fMydHGg50YoMjfN/EpZIdw=
 github.com/roadrunner-server/prometheus/v6 v6.0.0 h1:q0N6wx21YqtZXmZyLRIoCKtseEYCh6AncSrLyyj+qEg=
@@ -460,8 +460,8 @@ github.com/roadrunner-server/rpc/v6 v6.1.0 h1:eNkepCoLpCSuIH+vTyDC3B6Y2XQ0LivANI
 github.com/roadrunner-server/rpc/v6 v6.1.0/go.mod h1:gFl0MJweCt2jgd55gBrZeM0vQZltii6N20XLMT6MrD0=
 github.com/roadrunner-server/send/v6 v6.0.0 h1:zmG93lUW4GgUQ8ScUv4KNXoUUyd3aJO0i0dI/AoWxcM=
 github.com/roadrunner-server/send/v6 v6.0.0/go.mod h1:HGDchi8Iddn9laXv3JUPkUoJ7dOejwHSGFocEZOGLHQ=
-github.com/roadrunner-server/server/v6 v6.1.0 h1:T1Ovq5ycK3rLjCXeH4QBts6tUz1CBfHRyAf/zVui6is=
-github.com/roadrunner-server/server/v6 v6.1.0/go.mod h1:Njb99msVjioHruLSQHnYRO91h0scqrPZeyFmzNyzMKU=
+github.com/roadrunner-server/server/v6 v6.2.0 h1:nebp8Y2irbFonE5zR/NSN8ijWBOL4zd6g5y8LQw6sDs=
+github.com/roadrunner-server/server/v6 v6.2.0/go.mod h1:0q5Unvb/RIlgnf0xbE+PPWkq3OTe7DZ2qbj+Hkn3c1c=
 github.com/roadrunner-server/service/v6 v6.0.0 h1:DDD05SJy6tDMRS1XkatwvNy8wLXHNpBIUiXdcMgZMDI=
 github.com/roadrunner-server/service/v6 v6.0.0/go.mod h1:Y+I4m1IQrH+cz/crvritKhKFiU9pP7cSdYpToA4S7iI=
 github.com/roadrunner-server/sqs/v6 v6.0.2 h1:8BcVaVyaQ7ZXvzL1KmG4pHmFhLNcp7FQylprsnO5AJo=
@@ -497,8 +497,8 @@ github.com/sirupsen/logrus v1.6.0/go.mod h1:7uNnSEd1DgxDLC74fIahvMZmmYsHGZGEOFrf
 github.com/sirupsen/logrus v1.10.2 h1:G2SED73/qrAu6YwbdxOD6peLkCBI3z7L+ykJFTXJBBo=
 github.com/sirupsen/logrus v1.10.2/go.mod h1:SLEg8TqYulVKKfIGHldVp2K2aYz2DKSVBq4g/H5bR7Q=
 github.com/spaolacci/murmur3 v0.0.0-20180118202830-f09979ecbc72/go.mod h1:JwIasOWyU6f++ZhiEuf87xNszmSA2myDM2Kzu9HwQUA=
-github.com/spf13/afero v1.15.0 h1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=
-github.com/spf13/afero v1.15.0/go.mod h1:NC2ByUVxtQs4b3sIUphxK0NioZnmxgyCrfzeuq8lxMg=
+github.com/spf13/afero v1.16.1 h1:3J6xR0LbGJ/XS0gcwrRzUK5vLGQFbt6PmO/VeWtx3jQ=
+github.com/spf13/afero v1.16.1/go.mod h1:0S9JUKNk8IUgcjRxCWaBZ//MdQXBtIrpRlWFRhSM0/o=
 github.com/spf13/cast v1.10.0 h1:h2x0u2shc1QuLHfxi+cTJvs30+ZAHOGRic8uyGTDWxY=
 github.com/spf13/cast v1.10.0/go.mod h1:jNfB8QC9IA6ZuY2ZjDp0KtFO2LZZlg4S/7bzP6qqeHo=
 github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
@@ -713,8 +713,8 @@ golang.org/x/sys v0.0.0-20210603081109-ebe580a85c40/go.mod h1:oPkhp1MJrh7nUepCBc
 golang.org/x/sys v0.0.0-20210910150752-751e447fb3d0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
 golang.org/x/sys v0.0.0-20211019181941-9d821ace8654/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
 golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
-golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
-golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
 golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
 golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
 golang.org/x/text v0.3.2/go.mod h1:bEr9sfX3Q8Zfm5fL9x+3itogRgK3+ptLWKqgva+5dAk=

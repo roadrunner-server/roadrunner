@@ -134,6 +134,11 @@ logs:
       encoding: json
       output: ["stdout"]
       err_output: ["stdout"]
+    # Optional channel for PHP worker standard error. When omitted, worker standard error uses the server channel.
+    # worker:
+    #   mode: raw
+    #   level: info
+    #   output: ["stdout"]
     rpc:
       mode: raw
       level: debug

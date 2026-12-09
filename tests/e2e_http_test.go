@@ -2,6 +2,7 @@ package tests
 
 import (
 	compressGzip "compress/gzip"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -534,5 +535,201 @@ logs:
 	case result := <-results:
 		require.Nil(t, result, "unexpected plugin error")
 	default:
+	}
+}
+
+func assertWorkerLogJSONLines(t *testing.T, content, wantLogger string) []map[string]any {
+	t.Helper()
+
+	var records []map[string]any
+	for line := range strings.SplitSeq(strings.TrimSpace(content), "\n") {
+		if line == "" {
+			continue
+		}
+		var rec map[string]any
+		require.NoErrorf(t, json.Unmarshal([]byte(line), &rec), "line is not valid JSON: %s", line)
+		if wantLogger != "" {
+			assert.Equal(t, wantLogger, rec["logger"])
+			assert.NotEmpty(t, rec["level"])
+		} else {
+			assert.NotContains(t, rec, "logger")
+		}
+		records = append(records, rec)
+	}
+	require.NotEmpty(t, records)
+	return records
+}
+
+func TestHTTPWorkerLogChannel(t *testing.T) {
+	cases := []struct {
+		name       string
+		serverMode string
+		workerMode string
+		omitWorker bool
+	}{
+		{
+			name:       "separates server production and worker raw",
+			serverMode: "production",
+			workerMode: "raw",
+		},
+		{
+			name:       "omits worker channel falls back to server",
+			serverMode: "raw",
+			omitWorker: true,
+		},
+		{
+			name:       "worker channel off silences worker stderr",
+			serverMode: "production",
+			workerMode: "off",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			baseLog := filepath.Join(dir, "base.log")
+			serverLog := filepath.Join(dir, "server.log")
+			workerLog := filepath.Join(dir, "worker.log")
+
+			var lc net.ListenConfig
+			ln, err := lc.Listen(t.Context(), "tcp", "127.0.0.1:0")
+			require.NoError(t, err)
+			addr := ln.Addr().String()
+			require.NoError(t, ln.Close())
+
+			workerCfg := ""
+			if !tc.omitWorker {
+				workerCfg = fmt.Sprintf(`    worker:
+      mode: %s
+      level: info
+      output:
+        - %q
+`, tc.workerMode, filepath.ToSlash(workerLog))
+			}
+
+			cfgPath := filepath.Join(dir, ".rr.yaml")
+			cfgData := fmt.Sprintf(`version: '3'
+
+server:
+  command: "php php_test_files/http/client.php slow_stderr pipes"
+  relay: pipes
+
+http:
+  address: %q
+  pool:
+    num_workers: 1
+    allocate_timeout: 10s
+    destroy_timeout: 5s
+
+logs:
+  mode: production
+  level: warn
+  output:
+    - %q
+  channels:
+    server:
+      mode: %s
+      level: info
+      output:
+        - %q
+%s`, addr, filepath.ToSlash(baseLog), tc.serverMode, filepath.ToSlash(serverLog), workerCfg)
+			require.NoError(t, os.WriteFile(cfgPath, []byte(cfgData), 0o600))
+
+			cont := endure.New(slog.LevelError, endure.GracefulShutdownTimeout(10*time.Second))
+			cfg := &config.Plugin{
+				Version: "3.4.0",
+				Path:    cfgPath,
+			}
+			require.NoError(t, cont.RegisterAll(append(container.Plugins(), cfg)...))
+			require.NoError(t, cont.Init())
+
+			stopped := false
+			t.Cleanup(func() {
+				if !stopped {
+					assert.NoError(t, cont.Stop())
+				}
+			})
+
+			results, err := cont.Serve()
+			require.NoError(t, err)
+
+			dialer := net.Dialer{Timeout: time.Second}
+			require.Eventually(t, func() bool {
+				conn, dialErr := dialer.DialContext(t.Context(), "tcp", addr)
+				if dialErr != nil {
+					return false
+				}
+				_ = conn.Close()
+				return true
+			}, 10*time.Second, 20*time.Millisecond)
+
+			client := newHTTPClient()
+			t.Cleanup(client.CloseIdleConnections)
+
+			req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://"+addr+"/slow", nil)
+			require.NoError(t, err)
+			resp, err := client.Do(req)
+			require.NoError(t, err)
+			body, err := io.ReadAll(resp.Body)
+			_ = resp.Body.Close()
+			require.NoError(t, err)
+			require.Equal(t, http.StatusOK, resp.StatusCode)
+			require.Equal(t, "done", string(body))
+
+			root, err := os.OpenRoot(dir)
+			require.NoError(t, err)
+			t.Cleanup(func() { _ = root.Close() })
+
+			switch {
+			case tc.omitWorker:
+				require.Eventually(t, func() bool {
+					data, readErr := root.ReadFile("server.log")
+					return readErr == nil && strings.Contains(string(data), `"message":"request finished"`)
+				}, 5*time.Second, 20*time.Millisecond)
+			case tc.workerMode != "off":
+				require.Eventually(t, func() bool {
+					data, readErr := root.ReadFile("worker.log")
+					return readErr == nil && strings.Contains(string(data), `"message":"request finished"`)
+				}, 5*time.Second, 20*time.Millisecond)
+			}
+
+			stopped = true
+			require.NoError(t, cont.Stop())
+
+			serverOutput, err := root.ReadFile("server.log")
+			require.NoError(t, err)
+			serverText := string(serverOutput)
+			assert.Contains(t, serverText, "destroy signal received")
+
+			workerOutput, workerErr := root.ReadFile("worker.log")
+			if workerErr != nil {
+				require.ErrorIs(t, workerErr, os.ErrNotExist)
+			}
+			workerText := string(workerOutput)
+
+			switch {
+			case tc.omitWorker:
+				assert.Contains(t, serverText, `"message":"request finished"`)
+				assert.Empty(t, workerText)
+			case tc.workerMode == "off":
+				assertWorkerLogJSONLines(t, serverText, "server")
+				assert.NotContains(t, serverText, `"message":"request finished"`)
+				assert.Empty(t, workerText)
+			default:
+				assertWorkerLogJSONLines(t, serverText, "server")
+				assert.NotContains(t, serverText, `"message":"request finished"`)
+
+				records := assertWorkerLogJSONLines(t, workerText, "")
+				assert.NotContains(t, workerText, "destroy signal received")
+				assert.Equal(t, "request finished", records[0]["message"])
+				assert.Equal(t, "/slow", records[0]["path"])
+			}
+
+			select {
+			case result := <-results:
+				require.Nil(t, result, "unexpected plugin error")
+			default:
+			}
+		})
 	}
 }
