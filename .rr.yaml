@@ -1066,9 +1066,10 @@ metrics:
       labels: [ "type" ]
       buckets: [ 0.1, 0.2, 0.3, 1.0 ]
 
-# Health check endpoint (docs: https://roadrunner.dev/docs/app-server-health/2.x/en). Status code 200 means at least
-# one active worker can serve requests. `unavailable_status_code` (503 by default) means no active workers are available
-# or `/ready`, `/readyz`, or `/jobs` runs during shutdown. Drop this section to disable this feature.
+# Health and readiness endpoints (docs: https://roadrunner.dev/docs/app-server-health/2.x/en). Status code 200 means at
+# least one active worker for `/health` and `/livez`, or at least one idle worker ready to serve requests for `/ready`
+# and `/readyz`. `unavailable_status_code` (503 by default) means the check failed or `/ready`, `/readyz`, or `/jobs`
+# runs during shutdown. Drop this section to disable this feature.
 status:
   # One or more host and port pairs or UNIX socket paths to listen on (string or list of strings).
   # Use http://127.0.0.1:2114/health?plugin=http (or ?plugin=http&plugin=rpc for multiple plugins).
