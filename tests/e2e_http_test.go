@@ -2,6 +2,9 @@ package tests
 
 import (
 	compressGzip "compress/gzip"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -196,6 +199,121 @@ func TestHTTPWithRateLimiter(t *testing.T) {
 		require.Nil(t, result, "unexpected plugin error")
 	default:
 	}
+}
+
+// TestHTTPWithJWT verifies that the bundled jwt middleware rejects invalid tokens,
+// strips spoofed headers on skipped routes, strips Authorization, and propagates PSR-7 attributes.
+func TestHTTPWithJWT(t *testing.T) {
+	cont := endure.New(slog.LevelError, endure.GracefulShutdownTimeout(10*time.Second))
+	cfg := &config.Plugin{
+		Version: "2024.1.0",
+		Path:    "configs/.rr-http-jwt.yaml",
+	}
+	require.NoError(t, cont.RegisterAll(append(container.Plugins(), cfg)...))
+	require.NoError(t, cont.Init())
+	t.Cleanup(func() { assert.NoError(t, cont.Stop()) })
+	results, err := cont.Serve()
+	require.NoError(t, err)
+
+	dialer := net.Dialer{Timeout: time.Second}
+	require.Eventually(t, func() bool {
+		conn, err := dialer.DialContext(t.Context(), "tcp", "127.0.0.1:18954")
+		if err != nil {
+			return false
+		}
+		_ = conn.Close()
+		return true
+	}, 10*time.Second, 20*time.Millisecond)
+
+	client := newHTTPClient()
+	t.Cleanup(client.CloseIdleConnections)
+
+	// 1. Missing token returns 401 with bare Bearer challenge.
+	reqMissing, err := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://127.0.0.1:18954/api", nil)
+	require.NoError(t, err)
+	respMissing, err := client.Do(reqMissing)
+	require.NoError(t, err)
+	_ = respMissing.Body.Close()
+	require.Equal(t, http.StatusUnauthorized, respMissing.StatusCode)
+	require.Equal(t, "Bearer", respMissing.Header.Get("WWW-Authenticate"))
+	require.Equal(t, "no-store", respMissing.Header.Get("Cache-Control"))
+
+	// 2. Invalid token returns 401 with invalid_token challenge.
+	reqBad, err := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://127.0.0.1:18954/api", nil)
+	require.NoError(t, err)
+	reqBad.Header.Set("Authorization", "Bearer bad.jwt.token")
+	respBad, err := client.Do(reqBad)
+	require.NoError(t, err)
+	_ = respBad.Body.Close()
+	require.Equal(t, http.StatusUnauthorized, respBad.StatusCode)
+	require.Equal(t, `Bearer error="invalid_token"`, respBad.Header.Get("WWW-Authenticate"))
+
+	// 3. Skipped route strips spoofed X-Auth-Sub before PHP runs.
+	type jwtEchoPayload struct {
+		Attributes map[string]any      `json:"attributes"`
+		Headers    map[string][]string `json:"headers"`
+	}
+
+	reqSkip, err := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://127.0.0.1:18954/health", nil)
+	require.NoError(t, err)
+	reqSkip.Header.Set("X-Auth-Sub", "spoofed-admin")
+	respSkip, err := client.Do(reqSkip)
+	require.NoError(t, err)
+	skipBody, err := io.ReadAll(respSkip.Body)
+	_ = respSkip.Body.Close()
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, respSkip.StatusCode)
+
+	var skipPayload jwtEchoPayload
+	require.NoError(t, json.Unmarshal(skipBody, &skipPayload))
+	require.Empty(t, skipPayload.Headers["X-Auth-Sub"])
+	require.NotContains(t, skipPayload.Attributes, "jwt_sub")
+
+	// 4. Valid HS256 token sets PSR-7 attributes and verified header while stripping Authorization.
+	token := signHS256TestJWT(t, "roadrunner-e2e-jwt-secret", map[string]any{
+		"sub": "rr-user-1",
+		"exp": time.Now().Add(time.Minute).Unix(),
+	})
+	reqValid, err := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://127.0.0.1:18954/api", nil)
+	require.NoError(t, err)
+	reqValid.Header.Set("Authorization", "Bearer "+token)
+	reqValid.Header.Set("X-Auth-Sub", "spoofed-admin")
+	respValid, err := client.Do(reqValid)
+	require.NoError(t, err)
+	validBody, err := io.ReadAll(respValid.Body)
+	_ = respValid.Body.Close()
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, respValid.StatusCode)
+
+	var validPayload jwtEchoPayload
+	require.NoError(t, json.Unmarshal(validBody, &validPayload))
+	require.Equal(t, "rr-user-1", validPayload.Attributes["jwt_sub"])
+	require.Equal(t, []string{"rr-user-1"}, validPayload.Headers["X-Auth-Sub"])
+	require.Empty(t, validPayload.Headers["Authorization"])
+	rawClaims, ok := validPayload.Attributes["jwt_claims"].(string)
+	require.True(t, ok)
+	var decodedClaims map[string]any
+	require.NoError(t, json.Unmarshal([]byte(rawClaims), &decodedClaims))
+	require.Equal(t, "rr-user-1", decodedClaims["sub"])
+
+	select {
+	case result := <-results:
+		require.Nil(t, result, "unexpected plugin error")
+	default:
+	}
+}
+
+func signHS256TestJWT(t *testing.T, secret string, claims map[string]any) string {
+	t.Helper()
+	headerJSON, err := json.Marshal(map[string]string{"alg": "HS256", "typ": "JWT"}, json.Deterministic(true))
+	require.NoError(t, err)
+	claimsJSON, err := json.Marshal(claims, json.Deterministic(true))
+	require.NoError(t, err)
+
+	signingInput := base64.RawURLEncoding.EncodeToString(headerJSON) + "." + base64.RawURLEncoding.EncodeToString(claimsJSON)
+	mac := hmac.New(sha256.New, []byte(secret))
+	_, _ = mac.Write([]byte(signingInput))
+	return signingInput + "." + base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
 }
 
 // TestHTTPStaticFile verifies that the static middleware serves files from disk,
