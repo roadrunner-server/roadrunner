@@ -1,0 +1,28 @@
+version: '3'
+
+rpc:
+  listen: tcp://127.0.0.1:6210
+
+server:
+  command: "php php_test_files/http/client.php jwt pipes"
+  relay: pipes
+
+logs:
+  level: error
+
+http:
+  address: 127.0.0.1:18954
+  middleware: ["jwt"]
+  jwt:
+    algorithms: ["HS256"]
+    secret: "roadrunner-e2e-jwt-secret"
+    strip_token: true
+    skip_paths: ["/health"]
+    attributes:
+      jwt_sub: sub
+    headers:
+      X-Auth-Sub: sub
+  pool:
+    num_workers: 1
+    allocate_timeout: 10s
+    destroy_timeout: 5s

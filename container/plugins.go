@@ -14,6 +14,7 @@ import (
 	httpPlugin "github.com/roadrunner-server/http/v6"
 	"github.com/roadrunner-server/informer/v6"
 	"github.com/roadrunner-server/jobs/v6"
+	"github.com/roadrunner-server/jwt/v6"
 	"github.com/roadrunner-server/kafka/v6"
 	"github.com/roadrunner-server/kv/v6"
 	"github.com/roadrunner-server/lock/v6"
@@ -88,6 +89,7 @@ func Plugins() []any { //nolint:funlen
 		&send.Plugin{},
 		&proxyIP.Plugin{},
 		&ratelimiter.Plugin{},
+		&jwt.Plugin{},
 		&rrOtel.Plugin{},
 		&fileserver.Plugin{},
 		// ===================

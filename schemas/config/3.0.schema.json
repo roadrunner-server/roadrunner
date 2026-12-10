@@ -578,7 +578,8 @@
               "cache",
               "proxy_ip_parser",
               "otel",
-              "rate_limiter"
+              "rate_limiter",
+              "jwt"
             ]
           }
         },
@@ -662,6 +663,464 @@
             "properties": {
               "header": {
                 "const": ""
+              }
+            }
+          }
+        },
+        "jwt": {
+          "description": "HTTP JWT authentication settings. Add jwt to http.middleware to apply it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithms"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "secret"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "HS256",
+                      "HS384",
+                      "HS512"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "public_key"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "RS256",
+                      "RS384",
+                      "RS512",
+                      "PS256",
+                      "PS384",
+                      "PS512",
+                      "ES256",
+                      "ES384",
+                      "ES512",
+                      "EdDSA"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "public_key_file"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "RS256",
+                      "RS384",
+                      "RS512",
+                      "PS256",
+                      "PS384",
+                      "PS512",
+                      "ES256",
+                      "ES384",
+                      "ES512",
+                      "EdDSA"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "jwks_file"
+              ]
+            },
+            {
+              "required": [
+                "jwks_uri"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "RS256",
+                      "RS384",
+                      "RS512",
+                      "PS256",
+                      "PS384",
+                      "PS512",
+                      "ES256",
+                      "ES384",
+                      "ES512",
+                      "EdDSA"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "secret_base64": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "secret_base64"
+                ]
+              },
+              "then": {
+                "type": "object",
+                "required": [
+                  "secret"
+                ]
+              }
+            },
+            {
+              "if": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "not": {
+                      "type": "object",
+                      "required": [
+                        "claims_attribute"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "claims_attribute": {
+                        "type": "string",
+                        "const": "jwt_claims"
+                      }
+                    },
+                    "required": [
+                      "claims_attribute"
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "not": {
+                      "type": "object",
+                      "required": [
+                        "jwt_claims"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "dependentRequired": {
+            "jwks_refresh_interval": [
+              "jwks_uri"
+            ],
+            "jwks_timeout": [
+              "jwks_uri"
+            ],
+            "jwks_unknown_kid_rate_limit": [
+              "jwks_uri"
+            ],
+            "jwks_root_ca": [
+              "jwks_uri"
+            ]
+          },
+          "properties": {
+            "algorithms": {
+              "description": "Explicit JWS signature algorithms allowed during token verification.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "HS256",
+                  "HS384",
+                  "HS512",
+                  "RS256",
+                  "RS384",
+                  "RS512",
+                  "PS256",
+                  "PS384",
+                  "PS512",
+                  "ES256",
+                  "ES384",
+                  "ES512",
+                  "EdDSA"
+                ]
+              }
+            },
+            "secret": {
+              "description": "Shared HMAC secret for HS256, HS384, or HS512 tokens.",
+              "type": "string",
+              "minLength": 1
+            },
+            "secret_base64": {
+              "description": "Whether secret is Base64 encoded.",
+              "type": "boolean",
+              "default": false
+            },
+            "public_key": {
+              "description": "Inline PEM public key or X.509 certificate for asymmetric token verification.",
+              "type": "string",
+              "minLength": 1
+            },
+            "public_key_file": {
+              "description": "Path to a PEM public key or X.509 certificate file.",
+              "type": "string",
+              "minLength": 1
+            },
+            "jwks_file": {
+              "description": "Path to a local RFC 7517 JWK Set JSON file.",
+              "type": "string",
+              "minLength": 1
+            },
+            "jwks_uri": {
+              "description": "Remote HTTP or HTTPS JWK Set endpoint URL.",
+              "type": "string",
+              "pattern": "^https?://[^/\\s]+"
+            },
+            "jwks_refresh_interval": {
+              "description": "Background refresh interval for remote JWKS endpoints.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "1h"
+            },
+            "jwks_timeout": {
+              "description": "HTTP timeout for remote JWKS requests.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "5s"
+            },
+            "jwks_unknown_kid_rate_limit": {
+              "description": "Minimum interval between remote JWKS refreshes triggered by unknown kid headers.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "5m"
+            },
+            "jwks_root_ca": {
+              "description": "Path to a PEM CA certificate bundle for remote HTTPS JWKS endpoints.",
+              "type": "string",
+              "minLength": 1
+            },
+            "sources": {
+              "description": "Ordered list of token extraction sources.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "header": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
+                  },
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "cookie": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "header"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "cookie"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "query"
+                    ]
+                  }
+                ],
+                "dependentRequired": {
+                  "prefix": [
+                    "header"
+                  ]
+                }
+              }
+            },
+            "strip_token": {
+              "description": "Whether to remove the accepted credential before calling downstream handlers.",
+              "type": "boolean",
+              "default": false
+            },
+            "issuers": {
+              "description": "Optional allow-list of expected iss claim values.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "audiences": {
+              "description": "Optional allow-list of expected aud claim values.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "types": {
+              "description": "Optional allow-list of expected JOSE typ header values.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "leeway": {
+              "description": "Clock skew leeway for exp, nbf, and iat validation.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "0s"
+            },
+            "require_exp": {
+              "description": "Whether the exp claim is required.",
+              "type": "boolean",
+              "default": true
+            },
+            "require_nbf": {
+              "description": "Whether the nbf claim is required.",
+              "type": "boolean",
+              "default": false
+            },
+            "require_sub": {
+              "description": "Whether a non-empty sub claim is required.",
+              "type": "boolean",
+              "default": false
+            },
+            "mode": {
+              "description": "Handling mode when no token is present: required rejects with 401; optional passes through unauthenticated.",
+              "type": "string",
+              "enum": [
+                "required",
+                "optional"
+              ],
+              "default": "required"
+            },
+            "include_paths": {
+              "description": "Optional doublestar glob patterns matching cleaned paths that require JWT authentication.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/"
+              }
+            },
+            "skip_paths": {
+              "description": "Optional doublestar glob patterns matching cleaned paths that bypass JWT authentication.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/"
+              }
+            },
+            "skip_methods": {
+              "description": "Uppercase HTTP methods that bypass JWT authentication.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[!#$%&'*+.^_`|~0-9A-Z-]+$"
+              },
+              "default": [
+                "OPTIONS"
+              ]
+            },
+            "claims_attribute": {
+              "description": "PSR-7 attribute name storing full verified claims JSON, or empty string to disable.",
+              "type": "string",
+              "pattern": "^$|^[a-z0-9_.-]+$",
+              "not": {
+                "const": "rr_parsed_body"
+              },
+              "default": "jwt_claims"
+            },
+            "attributes": {
+              "description": "Mapping of lowercase PSR-7 attribute names to JWT claim paths.",
+              "type": "object",
+              "additionalProperties": false,
+              "not": {
+                "required": [
+                  "rr_parsed_body"
+                ]
+              },
+              "patternProperties": {
+                "^[a-z0-9_.-]+$": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "headers": {
+              "description": "Mapping of HTTP headers to JWT claim paths. Configured headers are stripped on every request first.",
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
               }
             }
           }

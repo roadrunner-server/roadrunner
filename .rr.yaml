@@ -639,6 +639,7 @@ http:
 
   # Select HTTP middleware. Requests pass through this list from left to right.
   # Add "zstd" to enable Zstandard response compression.
+  # Add "jwt" to validate JSON Web Tokens before downstream middleware or PHP workers.
   #
   # Default value: []
   middleware: [ "headers", "gzip" ]
@@ -675,6 +676,114 @@ http:
     #
     # Default: 10000
     max_entries: 10000
+
+  # HTTP JWT authentication policy. Add "jwt" to http.middleware to apply it.
+  # Place "headers" before "jwt" for CORS preflight, and "jwt" before "rate_limiter" for per-user limits.
+  jwt:
+    # Required explicit JWS algorithm allow-list ("none" is always rejected).
+    # Supported: HS256, HS384, HS512, RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, ES512, EdDSA
+    algorithms: [ "RS256" ]
+
+    # Configure exactly one key source:
+    # secret: "${JWT_SECRET}"
+    # public_key: "${JWT_PUBLIC_KEY}"
+    # public_key_file: "/etc/rr/jwt.pem"
+    # jwks_file: "/etc/rr/jwks.json"
+    jwks_uri: "https://auth.example.com/.well-known/jwks.json"
+
+    # Decode secret using standard Base64 when true. Valid only with secret.
+    #
+    # Default: false
+    # secret_base64: false
+
+    # Remote JWKS refresh interval. Valid only with jwks_uri.
+    #
+    # Default: 1h
+    jwks_refresh_interval: 1h
+
+    # Timeout for remote JWKS HTTP requests. Valid only with jwks_uri.
+    #
+    # Default: 5s
+    jwks_timeout: 5s
+
+    # Cooldown interval between unknown-kid remote JWKS refreshes. Valid only with jwks_uri.
+    #
+    # Default: 5m
+    jwks_unknown_kid_rate_limit: 5m
+
+    # Optional PEM CA bundle for private HTTPS jwks_uri endpoints. Valid only with jwks_uri.
+    # jwks_root_ca: "/etc/ssl/idp-ca.pem"
+
+    # Ordered token extraction sources. Defaults to Authorization: Bearer <token>.
+    sources:
+      - header: "Authorization"
+        prefix: "Bearer "
+      # - cookie: "access_token"
+      # - query: "token"
+
+    # Remove the matched credential from the request before calling downstream handlers.
+    #
+    # Default: false
+    strip_token: false
+
+    # Optional expected iss values.
+    # issuers: [ "https://auth.example.com" ]
+
+    # Optional expected aud values (at least one must match).
+    # audiences: [ "https://api.example.com" ]
+
+    # Optional expected JOSE typ header values (case-insensitive).
+    # types: [ "at+jwt", "JWT" ]
+
+    # Clock skew tolerance for exp, nbf, and iat checks.
+    #
+    # Default: 0s
+    leeway: 0s
+
+    # Require the exp claim on every token.
+    #
+    # Default: true
+    require_exp: true
+
+    # Require the nbf claim on every token (validated when present).
+    #
+    # Default: false
+    require_nbf: false
+
+    # Require a non-empty sub claim on every token.
+    #
+    # Default: false
+    require_sub: false
+
+    # Mode for missing tokens: required (401) or optional (pass through without JWT claims).
+    # Invalid or expired tokens always return 401.
+    #
+    # Default: required
+    mode: required
+
+    # Optional doublestar globs matching cleaned paths to protect.
+    # include_paths: [ "/api/**" ]
+
+    # Optional doublestar globs matching cleaned paths to bypass (overrides include_paths).
+    # skip_paths: [ "/api/health", "/api/login" ]
+
+    # HTTP methods that bypass JWT authentication.
+    #
+    # Default: [ "OPTIONS" ]
+    skip_methods: [ "OPTIONS" ]
+
+    # PSR-7 attribute name receiving deterministic JSON claims. Set "" to disable.
+    #
+    # Default: "jwt_claims"
+    claims_attribute: "jwt_claims"
+
+    # Optional map of lowercase PSR-7 attribute names to claim paths.
+    # attributes:
+    #   jwt_sub: "sub"
+
+    # Optional map of HTTP headers to claim paths. Configured headers are stripped on every request first.
+    # headers:
+    #   X-Auth-Sub: "sub"
 
   # Allow incoming requests only from the following subnets (https://en.wikipedia.org/wiki/Reserved_IP_addresses).
   #
