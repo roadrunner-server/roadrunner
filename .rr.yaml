@@ -204,30 +204,37 @@ temporal:
       prefix: "foobar"
 
     # ---- Statsd (uncomment)
-    # Statsd host and port
     #statsd:
-    #  Optional
-    #  default: 127.0.0.1:8125
+    #  # Statsd host and port
+    #  # Optional, default: 127.0.0.1:8125
     #  host_port: "127.0.0.1:8125"
     #
-    #  Prefix for the metrics
-    #  Optional, default: empty
+    #  # Prefix for the metrics
+    #  # Optional, default: empty
     #  prefix: "samples"
     #
-    #  Flush interval is the maximum interval for sending packets.
-    #  Optional, default: 1s
+    #  # Flush interval is the maximum interval for sending packets.
+    #  # Optional, default: 1s
     #  flush_interval: 1s
     #
-    #  Flush bytes specifies the maximum udp packet size you wish to send.
-    #  If FlushBytes is unspecified, it defaults  to 1432 bytes, which is
-    #  considered safe for local traffic
-    #  Optional, default: 1432
+    #  # Flush bytes specifies the maximum udp packet size you wish to send.
+    #  # If flush_bytes is unspecified, it defaults to 1432 bytes, which is
+    #  # considered safe for local traffic.
+    #  # Optional, default: 1432
     #  flush_bytes: 1432
     #
-    #  Tags passed to the statsd on init
-    #  Optional, default: empty
-    #tags:
-    #  foo: bar
+    #  # Wire format for StatsD tags: datadog (|#key:value), influxdb (,key=value), or graphite (;key=value).
+    #  # Optional, default: empty (embeds tags in metric names). Cannot be combined with tag_separator.
+    #  tag_format: "datadog"
+    #
+    #  # Legacy separator to append tags to metric names when tag_format is not set.
+    #  # Optional, default: empty (embeds tags with dots).
+    #  #tag_separator: ","
+    #
+    #  # Static tags passed to StatsD on init
+    #  # Optional, default: empty
+    #  tags:
+    #    foo: bar
 
   # Temporal TLS configuration
   #
