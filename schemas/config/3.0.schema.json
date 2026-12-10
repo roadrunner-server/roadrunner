@@ -2633,8 +2633,17 @@
               "type": "string"
             },
             "tag_separator": {
-              "description": "The tag separator allows tags to be appended with a separator. If not specified, tag keys and values are embedded in the stat name directly.",
+              "description": "Separator used to append tags to the metric name when tag_format is not set. If omitted, tags are embedded with dots.",
               "type": "string"
+            },
+            "tag_format": {
+              "description": "Wire format for StatsD tags: datadog (|#key:value), influxdb (,key=value), or graphite (;key=value).",
+              "type": "string",
+              "enum": [
+                "datadog",
+                "influxdb",
+                "graphite"
+              ]
             }
           }
         },
