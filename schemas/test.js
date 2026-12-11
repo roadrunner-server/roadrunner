@@ -89,6 +89,10 @@ const cases = [
 	{ name: 'HTTP JWT hostless jwks_uri rejected', config: { version: '3', http: { middleware: ['jwt'], jwt: { algorithms: ['RS256'], jwks_uri: 'https:///' } } }, valid: false },
 	{ name: 'HTTP JWT whitespace issuer rejected', config: { version: '3', http: { middleware: ['jwt'], jwt: { algorithms: ['HS256'], secret: 'test-secret', issuers: ['   '] } } }, valid: false },
 	{ name: 'HTTP JWT default claims_attribute collision rejected', config: { version: '3', http: { middleware: ['jwt'], jwt: { algorithms: ['HS256'], secret: 'test-secret', attributes: { jwt_claims: 'sub' } } } }, valid: false },
+	{ name: 'AMQP pipeline with string, integer, and boolean consumer_args', config: { version: '3', amqp: { default: { addr: 'amqp://127.0.0.1:5672' } }, jobs: { pipelines: { events: { driver: 'amqp', config: { connection: 'default', queue: { name: 'events', consumer_args: { 'x-stream-offset': 'first', 'x-max-length': 1000, 'x-single-active-consumer': true } } } } } } }, valid: true },
+	{ name: 'AMQP pipeline with empty consumer_args rejected', config: { version: '3', amqp: { default: { addr: 'amqp://127.0.0.1:5672' } }, jobs: { pipelines: { events: { driver: 'amqp', config: { connection: 'default', queue: { name: 'events', consumer_args: {} } } } } } }, valid: false },
+	{ name: 'AMQP pipeline with float consumer_args value rejected', config: { version: '3', amqp: { default: { addr: 'amqp://127.0.0.1:5672' } }, jobs: { pipelines: { events: { driver: 'amqp', config: { connection: 'default', queue: { name: 'events', consumer_args: { 'x-val': 1.5 } } } } } } }, valid: false },
+	{ name: 'AMQP pipeline with array consumer_args value rejected', config: { version: '3', amqp: { default: { addr: 'amqp://127.0.0.1:5672' } }, jobs: { pipelines: { events: { driver: 'amqp', config: { connection: 'default', queue: { name: 'events', consumer_args: { 'x-val': ['first'] } } } } } } }, valid: false },
 	{ name: '.rr.yaml', config: yaml.load(data), valid: true },
 ];
 
