@@ -2,16 +2,44 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
-## [3.4.0](https://github.com/roadrunner-server/roadrunner/compare/v3.3.2...v3.4.0) (2026-12-11)
+## 3.4.0 (2026-12-11)
 
+### 🎯 Core
 
-### Features
+- ✨ **Multi-address binding**: Accept a single listen address string or a list of addresses across `rpc.listen`, `http.address`, `http.ssl.address`, `http.fcgi.address`, `http.http3.address`, `grpc.listen`, `fileserver.address`, `centrifuge.proxy_address`, `metrics.address`, and `status.address` (`tcplisten` `v1.7.0`, `http` `v6.2.0`, `grpc` `v6.1.0`, `rpc` `v6.1.0`, `server` `v6.1.0`, `fileserver` `v6.2.0`, `centrifuge` `v6.1.0`, `metrics` `v6.2.0`, and `status` `v6.1.0`). RoadRunner CLI RPC commands dial configured addresses in order. See [FR #2448](https://github.com/roadrunner-server/roadrunner/issues/2448), [PR #2487](https://github.com/roadrunner-server/roadrunner/pull/2487), and [tcplisten PR #82](https://github.com/roadrunner-server/tcplisten/pull/82).
+- ✨ **Dedicated worker log channel**: Configure `logs.channels.worker` in `server` (`v6.2.0`) and `pool` (`v2.1.0`) to separate PHP worker stderr output from internal server and pool logs. RoadRunner falls back to the `server` channel when `logs.channels.worker` is omitted. See [FR #2423](https://github.com/roadrunner-server/roadrunner/issues/2423) and [PR #2492](https://github.com/roadrunner-server/roadrunner/pull/2492).
+- 🐛 **Configuration schema, dependencies, and toolchain**: Update Go in `go.mod`, `go.work`, and `tests/go.mod` to `1.27.5` and update bundled and transitive Go dependencies. Add commented `amqp.queue.consumer_args` and Kafka consumer-group and `max_poll_interval` examples to `.rr.yaml`, update Redis schema references in `schemas/config/3.0.schema.json`, and add `consumer_args` schema tests. See [PR #2495](https://github.com/roadrunner-server/roadrunner/pull/2495) and [commit `29d6734e`](https://github.com/roadrunner-server/roadrunner/commit/29d6734e5a9467493b1bb8a3bf725ca07ef9e8a7).
 
-* bundle the HTTP JWT authentication middleware ([#2493](https://github.com/roadrunner-server/roadrunner/issues/2493)) ([c4bc27d](https://github.com/roadrunner-server/roadrunner/commit/c4bc27d86b052db25761b1f5b76b4bbdea6af2d7))
-* **schema:** add kafka group timing, balancer, and poll health options ([#2485](https://github.com/roadrunner-server/roadrunner/issues/2485)) ([08e172b](https://github.com/roadrunner-server/roadrunner/commit/08e172b6cc11f2838912fe5266da86c3dd78298e))
-* **server:** support dedicated worker log channel ([#2492](https://github.com/roadrunner-server/roadrunner/issues/2492)) ([f088473](https://github.com/roadrunner-server/roadrunner/commit/f0884730d557155cdcb5afe894ab56418324a226))
-* support multi-address RPC client, config schema, and e2e tests ([#2487](https://github.com/roadrunner-server/roadrunner/issues/2487)) ([7e5cf46](https://github.com/roadrunner-server/roadrunner/commit/7e5cf46981834ed9df87902a32c2090eddc4b2e4))
-* **temporal:** update roadrunner-temporal to v6.3.0 and add StatsD tag_format ([#2494](https://github.com/roadrunner-server/roadrunner/issues/2494)) ([a746b78](https://github.com/roadrunner-server/roadrunner/commit/a746b788178d02bb4b5df3c21b746e7eea58a47b))
+### 📦 `http` plugin
+
+- ✨ **Bundled JWT authentication middleware**: Bundle `jwt` (`v6.0.1`) as the `http.jwt` middleware. Validate bearer tokens with symmetric secrets, static public keys, or remote JWKS endpoints, scope routes with `include_paths` and `skip_paths`, and forward claims to PHP via PSR-7 attributes and headers. See [FR #912](https://github.com/roadrunner-server/roadrunner/issues/912), [PR #2493](https://github.com/roadrunner-server/roadrunner/pull/2493), and [jwt v6.0.1](https://github.com/roadrunner-server/jwt/releases/tag/v6.0.1).
+- 🐛 **Form and upload UTF-8 and JSON handling**: `http` (`v6.2.2`) preserves Go `json.DefaultOptionsV1()` serialization for parsed form bodies and uploaded file trees so invalid UTF-8 and empty values match v1 expectations, and aligns OpenTelemetry semantic conventions to `semconv/v1.45.0` alongside `otel` (`v6.0.1`). See [BUG #2488](https://github.com/roadrunner-server/roadrunner/issues/2488), [PR #2493](https://github.com/roadrunner-server/roadrunner/pull/2493), [http PR #327](https://github.com/roadrunner-server/http/pull/327), [http PR #337](https://github.com/roadrunner-server/http/pull/337), and [otel PR #127](https://github.com/roadrunner-server/otel/pull/127).
+
+### 📦 `status` plugin
+
+- 🐛 **Idle-worker readiness**: Restore `/ready` and `/readyz` to require at least one idle worker (`fsm.StateReady`) while keeping `IsActive()` in `Status()` and nil-pool guards across `http` (`v6.2.1`), `grpc` (`v6.1.1`), `jobs` (`v6.2.0`), `centrifuge` (`v6.1.1`), and `temporal` (`v6.3.0`). See [PR #2490](https://github.com/roadrunner-server/roadrunner/pull/2490), [http PR #329](https://github.com/roadrunner-server/http/pull/329), [grpc PR #164](https://github.com/roadrunner-server/grpc/pull/164), [jobs PR #174](https://github.com/roadrunner-server/jobs/pull/174), [centrifuge PR #260](https://github.com/roadrunner-server/centrifuge/pull/260), and [temporal PR #904](https://github.com/temporalio/roadrunner-temporal/pull/904).
+
+### 📦 `jobs` plugin
+
+- ✨ **Optional driver health checks**: `jobs` (`v6.2.0`) queries active drivers that implement `Status() (*status.Status, error)` during `/health` and `/ready` probes and returns `503` with joined driver errors when a driver reports unhealthy. See [jobs PR #172](https://github.com/roadrunner-server/jobs/pull/172) and [PR #2495](https://github.com/roadrunner-server/roadrunner/pull/2495).
+- 🐛 **Case-insensitive OpenTelemetry trace headers**: Propagate job trace headers case-insensitively with lowercase W3C and Jaeger keys on inject, and use `noop.NewTracerProvider()` as the fallback across `jobs` (`v6.2.0`), `amqp` (`v6.1.0`), `beanstalk` (`v6.0.2`), `boltdb` (`v6.0.2`), `google-pub-sub` (`v6.0.2`), `kafka` (`v6.2.0`), `memory` (`v6.0.2`), `nats` (`v6.0.3`), `nsq` (`v6.0.2`), and `sqs` (`v6.0.3`). See [BUG #2491](https://github.com/roadrunner-server/roadrunner/issues/2491), [jobs PR #175](https://github.com/roadrunner-server/jobs/pull/175), [nats PR #320](https://github.com/roadrunner-server/nats/pull/320), and [PR #2495](https://github.com/roadrunner-server/roadrunner/pull/2495).
+
+### 📦 `kafka` driver
+
+- ✨ **Consumer-group options, poll metrics, and health check**: `kafka` (`v6.2.0`) adds `group_options.session_timeout`, `rebalance_timeout`, `heartbeat_interval`, `balancers`, and `consumer_options.max_poll_interval`, exports consumer poll and partition Prometheus metrics, commits marked offsets on partition revoke, and adds an opt-in consumer poll health check. See [FR #2476](https://github.com/roadrunner-server/roadrunner/issues/2476), [FR #2441](https://github.com/roadrunner-server/roadrunner/issues/2441), [FR #2442](https://github.com/roadrunner-server/roadrunner/issues/2442), [FR #2446](https://github.com/roadrunner-server/roadrunner/issues/2446), [PR #2485](https://github.com/roadrunner-server/roadrunner/pull/2485), and [kafka PR #663](https://github.com/roadrunner-server/kafka/pull/663).
+
+### 📦 `amqp` driver
+
+- ✨ **Consumer arguments**: `amqp` (`v6.1.0`) adds `queue.consumer_args` for `basic.consume` arguments such as RabbitMQ stream offsets, normalizes integer values, and preserves arguments across `Run`, `Resume`, and reconnects. See [amqp PR #299](https://github.com/roadrunner-server/amqp/pull/299), [amqp PR #308](https://github.com/roadrunner-server/amqp/pull/308), and [PR #2495](https://github.com/roadrunner-server/roadrunner/pull/2495).
+- 🐛 **Consumer state across redial**: `amqp` (`v6.1.0`) tracks desired consumer state across `Run`, `Pause`, `Resume`, and `Stop` so paused pipelines stay paused and active consumers restore cleanly after redial. See [amqp PR #305](https://github.com/roadrunner-server/amqp/pull/305) and [PR #2495](https://github.com/roadrunner-server/roadrunner/pull/2495).
+
+### 📦 `redis` driver
+
+- 🐛 **Redis 6.2+ and Valkey compatibility**: `redis` (`v6.1.1`) removes the Redis 8.0 server version check in the Redis Jobs driver so Redis 6.2+ and Valkey 8 and 9 run Jobs pipelines without version rejection. See [redis PR #268](https://github.com/roadrunner-server/redis/pull/268) and [PR #2495](https://github.com/roadrunner-server/roadrunner/pull/2495).
+
+### 📦 `temporal` plugin
+
+- ✨ **StatsD tagged metrics**: `temporal` (`v6.3.0`) adds `temporal.metrics.statsd.tag_format` supporting `datadog`, `influxdb`, and `graphite`, fixes duplicate StatsD metric prefixes, and removes the `go.temporal.io/server` dependency. See [FR #1288](https://github.com/roadrunner-server/roadrunner/issues/1288), [PR #2494](https://github.com/roadrunner-server/roadrunner/pull/2494), and [temporal PR #906](https://github.com/temporalio/roadrunner-temporal/pull/906).
 
 ## 3.3.2 (2026-12-03)
 
