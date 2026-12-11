@@ -2,6 +2,17 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.4.0](https://github.com/roadrunner-server/roadrunner/compare/v3.3.2...v3.4.0) (2026-12-11)
+
+
+### Features
+
+* bundle the HTTP JWT authentication middleware ([#2493](https://github.com/roadrunner-server/roadrunner/issues/2493)) ([c4bc27d](https://github.com/roadrunner-server/roadrunner/commit/c4bc27d86b052db25761b1f5b76b4bbdea6af2d7))
+* **schema:** add kafka group timing, balancer, and poll health options ([#2485](https://github.com/roadrunner-server/roadrunner/issues/2485)) ([08e172b](https://github.com/roadrunner-server/roadrunner/commit/08e172b6cc11f2838912fe5266da86c3dd78298e))
+* **server:** support dedicated worker log channel ([#2492](https://github.com/roadrunner-server/roadrunner/issues/2492)) ([f088473](https://github.com/roadrunner-server/roadrunner/commit/f0884730d557155cdcb5afe894ab56418324a226))
+* support multi-address RPC client, config schema, and e2e tests ([#2487](https://github.com/roadrunner-server/roadrunner/issues/2487)) ([7e5cf46](https://github.com/roadrunner-server/roadrunner/commit/7e5cf46981834ed9df87902a32c2090eddc4b2e4))
+* **temporal:** update roadrunner-temporal to v6.3.0 and add StatsD tag_format ([#2494](https://github.com/roadrunner-server/roadrunner/issues/2494)) ([a746b78](https://github.com/roadrunner-server/roadrunner/commit/a746b788178d02bb4b5df3c21b746e7eea58a47b))
+
 ## 3.3.2 (2026-12-03)
 
 ### 📦 `http` plugin
