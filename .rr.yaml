@@ -1597,6 +1597,9 @@ jobs:
           requeue_on_fail: false
           headers:
             x-queue-mode: lazy
+          # Optional AMQP basic.consume arguments (for example RabbitMQ streams).
+          # consumer_args:
+          #   x-stream-offset: first
 
     test-local-3:
       # Driver name
@@ -1894,6 +1897,11 @@ jobs:
             # Optional, default: 0.
             value: 1
 
+          # Maximum time between consumer polls before the opt-in Kafka health check reports unhealthy.
+          #
+          # Optional, default: 0 (disabled).
+          # max_poll_interval: 30s
+
         # group_options sets the consumer group for the client to join and consume in.
         # This option is required if using any other group options.
         #
@@ -1913,6 +1921,22 @@ jobs:
           # InstanceID switches the group member from dynamic to static membership.
           # Optional.
           # instance_id: rr-instance-1
+
+          # Consumer group session timeout.
+          # Optional, default: 45s, minimum: 100ms.
+          # session_timeout: 45s
+
+          # Consumer group rebalance timeout.
+          # Optional, default: 60s, minimum: 100ms.
+          # rebalance_timeout: 60s
+
+          # Consumer group heartbeat interval. Must not exceed session_timeout.
+          # Optional, default: 3s.
+          # heartbeat_interval: 3s
+
+          # Ordered list of partition assignment balancers: range, roundrobin, sticky, cooperative_sticky.
+          # Optional, default: [cooperative_sticky].
+          # balancers: [cooperative_sticky]
 
         # SASL options specific for this pipeline (optional). If omitted, global driver SASL settings are used.
         sasl_options:

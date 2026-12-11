@@ -1,6 +1,6 @@
 module github.com/roadrunner-server/roadrunner/v3
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/buger/goterm v1.0.4
@@ -8,48 +8,48 @@ require (
 	github.com/fatih/color v1.19.0
 	github.com/joho/godotenv v1.5.1
 	github.com/olekukonko/tablewriter v1.1.5
-	github.com/roadrunner-server/amqp/v6 v6.0.2
+	github.com/roadrunner-server/amqp/v6 v6.1.0
 	github.com/roadrunner-server/api-go/v6 v6.1.0
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0
 	github.com/roadrunner-server/app-logger/v6 v6.0.0
-	github.com/roadrunner-server/beanstalk/v6 v6.0.1
-	github.com/roadrunner-server/boltdb/v6 v6.0.1
-	github.com/roadrunner-server/centrifuge/v6 v6.1.0
+	github.com/roadrunner-server/beanstalk/v6 v6.0.2
+	github.com/roadrunner-server/boltdb/v6 v6.0.2
+	github.com/roadrunner-server/centrifuge/v6 v6.1.1
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
 	github.com/roadrunner-server/errors v1.6.0
 	github.com/roadrunner-server/fileserver/v6 v6.2.0
-	github.com/roadrunner-server/google-pub-sub/v6 v6.0.1
+	github.com/roadrunner-server/google-pub-sub/v6 v6.0.2
 	github.com/roadrunner-server/goridge/v4 v4.0.2
-	github.com/roadrunner-server/grpc/v6 v6.1.0
+	github.com/roadrunner-server/grpc/v6 v6.1.1
 	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/headers/v6 v6.0.0
 	github.com/roadrunner-server/http/v6 v6.2.2
 	github.com/roadrunner-server/informer/v6 v6.0.0
-	github.com/roadrunner-server/jobs/v6 v6.1.2
+	github.com/roadrunner-server/jobs/v6 v6.2.0
 	github.com/roadrunner-server/jwt/v6 v6.0.1
-	github.com/roadrunner-server/kafka/v6 v6.1.2
+	github.com/roadrunner-server/kafka/v6 v6.2.0
 	github.com/roadrunner-server/kv/v6 v6.0.0
 	github.com/roadrunner-server/lock/v6 v6.0.0
 	github.com/roadrunner-server/logger/v6 v6.0.1
 	github.com/roadrunner-server/memcached/v6 v6.0.0
-	github.com/roadrunner-server/memory/v6 v6.0.1
+	github.com/roadrunner-server/memory/v6 v6.0.2
 	github.com/roadrunner-server/metrics/v6 v6.2.0
-	github.com/roadrunner-server/nats/v6 v6.0.2
-	github.com/roadrunner-server/nsq/v6 v6.0.1
+	github.com/roadrunner-server/nats/v6 v6.0.3
+	github.com/roadrunner-server/nsq/v6 v6.0.2
 	github.com/roadrunner-server/otel/v6 v6.0.1
 	github.com/roadrunner-server/pool/v2 v2.1.0
 	github.com/roadrunner-server/prometheus/v6 v6.0.0
 	github.com/roadrunner-server/protoreg/v6 v6.0.0
 	github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1
 	github.com/roadrunner-server/rate-limiter/v6 v6.0.0
-	github.com/roadrunner-server/redis/v6 v6.1.0
+	github.com/roadrunner-server/redis/v6 v6.1.1
 	github.com/roadrunner-server/resetter/v6 v6.0.0
 	github.com/roadrunner-server/rpc/v6 v6.1.0
 	github.com/roadrunner-server/send/v6 v6.0.0
 	github.com/roadrunner-server/server/v6 v6.2.0
 	github.com/roadrunner-server/service/v6 v6.0.0
-	github.com/roadrunner-server/sqs/v6 v6.0.2
+	github.com/roadrunner-server/sqs/v6 v6.0.3
 	github.com/roadrunner-server/static/v6 v6.0.0
 	github.com/roadrunner-server/status/v6 v6.1.0
 	github.com/roadrunner-server/tcplisten v1.7.0
@@ -84,7 +84,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.16 // indirect
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.118.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/signin v1.15.0 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sqs v1.53.3 // indirect
+	github.com/aws/aws-sdk-go-v2/service/sqs v1.53.4 // indirect
 	github.com/aws/aws-sdk-go-v2/service/sso v1.40.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.45.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/sts v1.56.0 // indirect
@@ -127,8 +127,8 @@ require (
 	github.com/golang/snappy v1.0.0 // indirect
 	github.com/google/s2a-go v0.1.11 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
-	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
+	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
+	github.com/googleapis/gax-go/v2 v2.27.1 // indirect
 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
@@ -147,7 +147,7 @@ require (
 	github.com/molecule-man/go-brrr v1.3.1 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/nats-io/nats.go v1.56.0 // indirect
-	github.com/nats-io/nkeys v0.4.17 // indirect
+	github.com/nats-io/nkeys v0.4.18 // indirect
 	github.com/nats-io/nuid v1.0.1 // indirect
 	github.com/nexus-rpc/nexus-proto-annotations v0.1.0 // indirect
 	github.com/nexus-rpc/sdk-go v0.8.0 // indirect
@@ -160,7 +160,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/petermattis/goid v0.0.0-20261125140513-578663ba5663 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
-	github.com/pierrec/lz4/v4 v4.1.34 // indirect
+	github.com/pierrec/lz4/v4 v4.1.35 // indirect
 	github.com/pires/go-proxyproto v0.16.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/power-devops/perfstat v0.0.0-20260916203055-22a1a467d9f0 // indirect
@@ -171,10 +171,10 @@ require (
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.66.0 // indirect
 	github.com/rabbitmq/amqp091-go v1.17.0 // indirect
-	github.com/redis/go-redis/extra/rediscmd/v9 v9.24.0 // indirect
-	github.com/redis/go-redis/extra/redisotel/v9 v9.24.0 // indirect
-	github.com/redis/go-redis/extra/redisprometheus/v9 v9.24.0 // indirect
-	github.com/redis/go-redis/v9 v9.24.0 // indirect
+	github.com/redis/go-redis/extra/rediscmd/v9 v9.24.1 // indirect
+	github.com/redis/go-redis/extra/redisotel/v9 v9.24.1 // indirect
+	github.com/redis/go-redis/extra/redisprometheus/v9 v9.24.1 // indirect
+	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/roadrunner-server/context v1.4.0 // indirect
 	github.com/roadrunner-server/events v1.1.0 // indirect
 	github.com/roadrunner-server/priority_queue v1.2.0 // indirect
@@ -192,8 +192,8 @@ require (
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/tklauser/go-sysconf v0.4.0 // indirect
 	github.com/tklauser/numcpus v0.12.0 // indirect
-	github.com/twmb/franz-go v1.22.3 // indirect
-	github.com/twmb/franz-go/pkg/kmsg v1.15.2 // indirect
+	github.com/twmb/franz-go v1.22.4 // indirect
+	github.com/twmb/franz-go/pkg/kmsg v1.15.3 // indirect
 	github.com/twmb/murmur3 v1.2.2 // indirect
 	github.com/uber-go/tally/v4 v4.1.17 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
@@ -201,11 +201,11 @@ require (
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	github.com/zeebo/assert v1.3.1 // indirect
 	github.com/zeebo/blake3 v0.2.4 // indirect
-	go.etcd.io/bbolt v1.5.0 // indirect
+	go.etcd.io/bbolt v1.5.1 // indirect
 	go.opencensus.io v0.24.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
 	go.opentelemetry.io/contrib/instrumentation/github.com/bradfitz/gomemcache/memcache/otelmemcache v0.43.0 // indirect
-	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
+	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.73.0 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0 // indirect
 	go.opentelemetry.io/contrib/propagators/jaeger v1.48.0 // indirect
 	go.opentelemetry.io/otel v1.48.0 // indirect
@@ -237,7 +237,7 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/api v0.317.0 // indirect
-	google.golang.org/genproto v0.0.0-20261130183617-828f6ef09496 // indirect
+	google.golang.org/genproto v0.0.0-20261208174415-ec42e8b014cb // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb // indirect
 	google.golang.org/grpc v1.85.1 // indirect
