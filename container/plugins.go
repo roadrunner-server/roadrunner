@@ -6,10 +6,10 @@ import (
 	"github.com/roadrunner-server/beanstalk/v6"
 	"github.com/roadrunner-server/boltdb/v6"
 	"github.com/roadrunner-server/centrifuge/v6"
+	"github.com/roadrunner-server/compression/v6"
 	"github.com/roadrunner-server/fileserver/v6"
 	gps "github.com/roadrunner-server/google-pub-sub/v6"
 	grpcPlugin "github.com/roadrunner-server/grpc/v6"
-	"github.com/roadrunner-server/gzip/v6"
 	"github.com/roadrunner-server/headers/v6"
 	httpPlugin "github.com/roadrunner-server/http/v6"
 	"github.com/roadrunner-server/informer/v6"
@@ -38,7 +38,6 @@ import (
 	"github.com/roadrunner-server/sqs/v6"
 	"github.com/roadrunner-server/static/v6"
 	"github.com/roadrunner-server/status/v6"
-	"github.com/roadrunner-server/zstd/v6"
 	rrt "github.com/temporalio/roadrunner-temporal/v6"
 )
 
@@ -83,8 +82,7 @@ func Plugins() []any { //nolint:funlen
 		&static.Plugin{},
 		&headers.Plugin{},
 		&status.Plugin{},
-		&gzip.Plugin{},
-		&zstd.Plugin{},
+		&compression.Plugin{},
 		&prometheus.Plugin{},
 		&send.Plugin{},
 		&proxyIP.Plugin{},

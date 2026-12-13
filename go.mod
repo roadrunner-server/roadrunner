@@ -15,6 +15,7 @@ require (
 	github.com/roadrunner-server/beanstalk/v6 v6.0.2
 	github.com/roadrunner-server/boltdb/v6 v6.0.2
 	github.com/roadrunner-server/centrifuge/v6 v6.1.1
+	github.com/roadrunner-server/compression/v6 v6.0.0-20261212230857-0320394e73c4
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
 	github.com/roadrunner-server/errors v1.6.0
@@ -22,7 +23,6 @@ require (
 	github.com/roadrunner-server/google-pub-sub/v6 v6.0.2
 	github.com/roadrunner-server/goridge/v4 v4.0.2
 	github.com/roadrunner-server/grpc/v6 v6.1.1
-	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/headers/v6 v6.0.0
 	github.com/roadrunner-server/http/v6 v6.2.2
 	github.com/roadrunner-server/informer/v6 v6.0.0
@@ -53,7 +53,6 @@ require (
 	github.com/roadrunner-server/static/v6 v6.0.0
 	github.com/roadrunner-server/status/v6 v6.1.0
 	github.com/roadrunner-server/tcplisten v1.7.0
-	github.com/roadrunner-server/zstd/v6 v6.0.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
@@ -69,6 +68,7 @@ require (
 	cloud.google.com/go/pubsub/v2 v2.9.0 // indirect
 	github.com/MicahParks/jwkset v0.12.0 // indirect
 	github.com/MicahParks/keyfunc/v3 v3.9.2 // indirect
+	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/aws/aws-lambda-go v1.55.1 // indirect
 	github.com/aws/aws-sdk-go-v2 v1.49.1 // indirect
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 // indirect
@@ -134,7 +134,7 @@ require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/jhump/protoreflect v1.19.0 // indirect
 	github.com/jhump/protoreflect/v2 v2.0.1 // indirect
-	github.com/klauspost/compress v1.20.5 // indirect
+	github.com/klauspost/compress v1.20.6-0.20261211150110-494685acfab5 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/libdns/libdns v1.1.1 // indirect
 	github.com/lufia/plan9stats v0.0.0-20261101121723-be84dd9509a0 // indirect
