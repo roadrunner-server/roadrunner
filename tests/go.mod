@@ -3,14 +3,15 @@ module tests
 go 1.27.5
 
 require (
+	github.com/andybalholm/brotli v1.3.0
 	github.com/google/uuid v1.6.0
-	github.com/klauspost/compress v1.20.5
+	github.com/klauspost/compress v1.20.6-0.20261211150110-494685acfab5
 	github.com/roadrunner-server/api-go/v6 v6.1.0
+	github.com/roadrunner-server/compression/v6 v6.0.0-20261212230857-0320394e73c4
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
 	github.com/roadrunner-server/goridge/v4 v4.0.2
 	github.com/roadrunner-server/grpc/v6 v6.1.1
-	github.com/roadrunner-server/gzip/v6 v6.0.0
 	github.com/roadrunner-server/http/v6 v6.2.2
 	github.com/roadrunner-server/informer/v6 v6.0.0
 	github.com/roadrunner-server/jobs/v6 v6.2.0
@@ -165,7 +166,6 @@ require (
 	github.com/roadrunner-server/sqs/v6 v6.0.3 // indirect
 	github.com/roadrunner-server/status/v6 v6.1.0 // indirect
 	github.com/roadrunner-server/tcplisten v1.7.0 // indirect
-	github.com/roadrunner-server/zstd/v6 v6.0.0 // indirect
 	github.com/robfig/cron v1.2.0 // indirect
 	github.com/rs/cors v1.11.1 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect

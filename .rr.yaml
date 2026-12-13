@@ -645,11 +645,17 @@ http:
   raw_body: false
 
   # Select HTTP middleware. Requests pass through this list from left to right.
-  # Add "zstd" to enable Zstandard response compression.
+  # Use "compression" in place of "gzip" or "zstd" for HTTP responses.
   # Add "jwt" to validate JSON Web Tokens before downstream middleware or PHP workers.
   #
   # Default value: []
-  middleware: [ "headers", "gzip" ]
+  middleware: [ "headers", "compression" ]
+
+  # Optional. Enable only the listed encodings. For example, use [ "gzip" ] for gzip only.
+  # The highest positive client quality takes priority. Equal values use the list order.
+  compression:
+    # Default: [ "zstd", "br", "gzip" ]
+    encodings: [ "zstd", "br", "gzip" ]
 
   # One rate-limit policy per RoadRunner process. Add "rate_limiter" to http.middleware to apply it.
   # Place "proxy_ip_parser" before "rate_limiter" to use forwarded client IPs.

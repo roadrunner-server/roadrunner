@@ -1,7 +1,7 @@
 package tests
 
 import (
-	compressGzip "compress/gzip"
+	"compress/gzip"
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/base64"
@@ -25,10 +25,11 @@ import (
 
 	mocklogger "tests/mock"
 
-	compressZstd "github.com/klauspost/compress/zstd"
+	"github.com/andybalholm/brotli"
+	"github.com/klauspost/compress/zstd"
+	"github.com/roadrunner-server/compression/v6"
 	"github.com/roadrunner-server/config/v6"
 	"github.com/roadrunner-server/endure/v2"
-	gzipPlugin "github.com/roadrunner-server/gzip/v6"
 	httpPlugin "github.com/roadrunner-server/http/v6"
 	rrOtel "github.com/roadrunner-server/otel/v6"
 	"github.com/roadrunner-server/roadrunner/v3/container"
@@ -102,17 +103,24 @@ func TestHTTPWithMiddleware(t *testing.T) {
 	time.Sleep(time.Second)
 
 	for _, tc := range []struct {
-		name     string
-		encoding string
+		name           string
+		acceptEncoding string
+		encoding       string
 	}{
-		{name: "Gzip", encoding: "gzip"},
-		{name: "Zstd", encoding: "zstd"},
+		{name: "Gzip", acceptEncoding: "gzip", encoding: "gzip"},
+		{name: "Zstd", acceptEncoding: "zstd", encoding: "zstd"},
+		{name: "Brotli", acceptEncoding: "br", encoding: "br"},
+		{name: "DefaultOrder", acceptEncoding: "gzip, br, zstd", encoding: "zstd"},
+		{name: "ClientQuality", acceptEncoding: "gzip;q=0.3, br, zstd;q=0.8", encoding: "br"},
+		{name: "FirstValueWins", acceptEncoding: "zstd;q=0, br;q=0.5, zstd", encoding: "br"},
+		{name: "Wildcard", acceptEncoding: "zstd;q=0, *", encoding: "br"},
+		{name: "AllRefused", acceptEncoding: "gzip;q=0, br;q=0, zstd;q=0"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			payload := strings.Repeat("world", 500)
 			req, errReq := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://127.0.0.1:18950/?hello="+payload, nil)
 			require.NoError(t, errReq)
-			req.Header.Set("Accept-Encoding", tc.encoding)
+			req.Header.Set("Accept-Encoding", tc.acceptEncoding)
 
 			resp, errDo := newHTTPClient().Do(req)
 			require.NoError(t, errDo)
@@ -120,19 +128,26 @@ func TestHTTPWithMiddleware(t *testing.T) {
 
 			assert.Equal(t, http.StatusCreated, resp.StatusCode)
 			assert.Equal(t, "e2e-roadrunner", resp.Header.Get("X-Test"))
+			assert.Contains(t, resp.Header.Values("Vary"), "Accept-Encoding")
 			require.Equal(t, tc.encoding, resp.Header.Get("Content-Encoding"))
 
-			var reader io.ReadCloser
-			if tc.encoding == "gzip" {
-				gr, err := compressGzip.NewReader(resp.Body)
+			var reader io.Reader
+			switch tc.encoding {
+			case "gzip":
+				gr, err := gzip.NewReader(resp.Body)
 				require.NoError(t, err)
+				defer func() { _ = gr.Close() }()
 				reader = gr
-			} else {
-				zr, err := compressZstd.NewReader(resp.Body)
+			case "br":
+				reader = brotli.NewReader(resp.Body)
+			case "zstd":
+				zr, err := zstd.NewReader(resp.Body)
 				require.NoError(t, err)
-				reader = zr.IOReadCloser()
+				defer zr.Close()
+				reader = zr
+			default:
+				reader = resp.Body
 			}
-			defer func() { _ = reader.Close() }()
 
 			body, errRead := io.ReadAll(reader)
 			require.NoError(t, errRead)
@@ -334,7 +349,7 @@ func TestHTTPStaticFile(t *testing.T) {
 		&rpcPlugin.Plugin{},
 		&httpPlugin.Plugin{},
 		&static.Plugin{},
-		&gzipPlugin.Plugin{},
+		&compression.Plugin{},
 		l,
 	)
 	assert.NoError(t, err)
@@ -391,6 +406,7 @@ func TestHTTPStaticFile(t *testing.T) {
 		defer func() { _ = resp.Body.Close() }()
 
 		assert.Equal(t, http.StatusOK, resp.StatusCode)
+		assert.Contains(t, resp.Header.Values("Vary"), "Accept-Encoding")
 
 		body, errRead := io.ReadAll(resp.Body)
 		require.NoError(t, errRead)
@@ -422,10 +438,7 @@ func TestHTTPStaticFile(t *testing.T) {
 	}
 }
 
-// TestHTTPWithOtel verifies HTTP + real OTEL plugin integration.
-// The OTEL plugin is registered as an HTTP middleware alongside gzip.
-// This test exercises the full OTEL plugin lifecycle (Init/Serve/Stop)
-// with stdout exporter (no external collector needed).
+// TestHTTPWithOtel checks the configured encoding order with the OpenTelemetry stdout exporter.
 func TestHTTPWithOtel(t *testing.T) {
 	cont := endure.New(slog.LevelDebug)
 
@@ -441,7 +454,7 @@ func TestHTTPWithOtel(t *testing.T) {
 		&server.Plugin{},
 		&rpcPlugin.Plugin{},
 		&httpPlugin.Plugin{},
-		&gzipPlugin.Plugin{},
+		&compression.Plugin{},
 		&rrOtel.Plugin{},
 		l,
 	)
@@ -489,14 +502,15 @@ func TestHTTPWithOtel(t *testing.T) {
 	t.Run("EchoWithOtel", func(t *testing.T) {
 		req, errReq := http.NewRequestWithContext(t.Context(), http.MethodGet, "http://127.0.0.1:18952/?hello=world", nil)
 		require.NoError(t, errReq)
+		req.Header.Set("Accept-Encoding", "gzip, zstd;q=0.8, br;q=0.8")
 
 		resp, errDo := newHTTPClient().Do(req)
 		require.NoError(t, errDo)
 		defer func() { _ = resp.Body.Close() }()
 
 		assert.Equal(t, http.StatusCreated, resp.StatusCode)
-
-		body, errRead := io.ReadAll(resp.Body)
+		require.Equal(t, "br", resp.Header.Get("Content-Encoding"))
+		body, errRead := io.ReadAll(brotli.NewReader(resp.Body))
 		require.NoError(t, errRead)
 		assert.Equal(t, "WORLD", string(body))
 	})

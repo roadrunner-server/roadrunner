@@ -570,8 +570,7 @@
             "type": "string",
             "enum": [
               "headers",
-              "gzip",
-              "zstd",
+              "compression",
               "static",
               "sendfile",
               "http_metrics",
@@ -581,6 +580,32 @@
               "rate_limiter",
               "jwt"
             ]
+          }
+        },
+        "compression": {
+          "description": "HTTP response compression. Add compression to http.middleware to enable it.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "encodings": {
+              "description": "Enabled encodings in order of preference for equal client quality values.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "zstd",
+                  "br",
+                  "gzip"
+                ]
+              },
+              "default": [
+                "zstd",
+                "br",
+                "gzip"
+              ]
+            }
           }
         },
         "rate_limiter": {

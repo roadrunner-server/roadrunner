@@ -28,7 +28,7 @@ It supports running as a service with the ability to extend its functionality on
 - OpenTelemetry protocol support (`gRPC`, `http`, `jaeger`).
 - [Workflow engine](https://github.com/temporalio/sdk-php) via [Temporal](https://temporal.io).
 - `gRPC` server. For increased speed, the `protobuf` extension can be used.
-- `HTTP(S)/2/3` and `fCGI` servers features **automatic TLS management**, **103 Early Hints** support and middleware like: Static, Headers, gzip, prometheus (metrics), send (x-sendfile), OTEL, proxy_ip_parser, etc.
+- `HTTP(S)/2/3` and `fCGI` servers support **automatic TLS management**, **103 Early Hints**, and middleware for static files, headers, [response compression](https://github.com/roadrunner-server/compression) (Zstandard, Brotli and gzip), metrics, X-Sendfile, OpenTelemetry and proxy IP parsing.
 - Embedded distribute lock plugin which manages access to shared resources.
 - Metrics server (you might easily expose your own).
 - WebSockets and Broadcast via [Centrifugo](https://centrifugal.dev) server.
