@@ -7,7 +7,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/klauspost/compress v1.21.0
 	github.com/roadrunner-server/api-go/v6 v6.1.0
-	github.com/roadrunner-server/compression/v6 v6.0.0-20261214205552-cd74f6aaef30
+	github.com/roadrunner-server/compression/v6 v6.0.0
 	github.com/roadrunner-server/config/v6 v6.0.1
 	github.com/roadrunner-server/endure/v2 v2.7.2
 	github.com/roadrunner-server/goridge/v4 v4.0.2
@@ -135,7 +135,7 @@ require (
 	github.com/redis/go-redis/extra/redisprometheus/v9 v9.24.1 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/roadrunner-server/amqp/v6 v6.1.0 // indirect
-	github.com/roadrunner-server/amqp1/v6 v6.0.0-20261215125955-ec3ddfbf9f7f // indirect
+	github.com/roadrunner-server/amqp1/v6 v6.1.0 // indirect
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/app-logger/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/beanstalk/v6 v6.0.2 // indirect
