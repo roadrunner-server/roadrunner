@@ -332,8 +332,8 @@ github.com/redis/go-redis/v9 v9.24.1 h1:WZ9a1QO2mkLFLYyQ1IPFvS4xBuCuZy9eXtIxppdj
 github.com/redis/go-redis/v9 v9.24.1/go.mod h1:ted97kpLnB4S2KJkTkw+7GzRjgkFnU909IIrksu+ut4=
 github.com/roadrunner-server/amqp/v6 v6.1.0 h1:V5csILhnsbn/CYIaZdmOdKYdu/8k3NG0C0RQEs26FZs=
 github.com/roadrunner-server/amqp/v6 v6.1.0/go.mod h1:U58sJJzbimh2S3NPFLapw8QEv4XhdBfN8BdGav0hFdY=
-github.com/roadrunner-server/amqp1/v6 v6.0.0-20261215125955-ec3ddfbf9f7f h1:lLG2Ugioa71MROIS7J8uDm1HGBTFDUN/nFJubNvMlI4=
-github.com/roadrunner-server/amqp1/v6 v6.0.0-20261215125955-ec3ddfbf9f7f/go.mod h1:ICvpE5kJsFfAZm/Ix9TapUjTXpTtOA+Zb/GAs5s4P/4=
+github.com/roadrunner-server/amqp1/v6 v6.1.0 h1:qFN7agljuWv6LHjn/EnQ4ayzl0LHrVhhiw7RJE8oSoQ=
+github.com/roadrunner-server/amqp1/v6 v6.1.0/go.mod h1:ICvpE5kJsFfAZm/Ix9TapUjTXpTtOA+Zb/GAs5s4P/4=
 github.com/roadrunner-server/api-go/v6 v6.1.0 h1:kFgtRcHEqP0sMoEHoowy/7sfcIcKtmxdA2J1mTbS4qg=
 github.com/roadrunner-server/api-go/v6 v6.1.0/go.mod h1:UceM+mFs0NIS8uIN1zKAZODTsdttlW3vGlMre8F7qrI=
 github.com/roadrunner-server/api-plugins/v6 v6.0.0 h1:a8s4271vIeN+p7jXi+zsXjjjBPAuQ53Ki9Vf/BBEOyk=
@@ -346,8 +346,8 @@ github.com/roadrunner-server/boltdb/v6 v6.0.2 h1:S0UStfZMPKdPJIFCnVzVy3lQ1RmPCcF
 github.com/roadrunner-server/boltdb/v6 v6.0.2/go.mod h1:wNg6dTUEZWSjnrLhlapvS9/21RdCAE/rbOSqatnX3v0=
 github.com/roadrunner-server/centrifuge/v6 v6.1.1 h1:zdxK8rj89+fr7J90QrY3RRJW21uHykCzfWzYTpZWZQQ=
 github.com/roadrunner-server/centrifuge/v6 v6.1.1/go.mod h1:zVj8oFNqpDQVJ0/gca+ehvKQyJw6AkfH/JCDkFYXX6M=
-github.com/roadrunner-server/compression/v6 v6.0.0-20261214205552-cd74f6aaef30 h1:EvDaJSaXQXDl0Q7d5vgCnpJ+HZMbq4NjaG8obrgp9o8=
-github.com/roadrunner-server/compression/v6 v6.0.0-20261214205552-cd74f6aaef30/go.mod h1:Le8bc6XjmT/SVmuFDOQQ23uN1BouJFYnKlISO5aSlYE=
+github.com/roadrunner-server/compression/v6 v6.0.0 h1:G7YZ8OQyrw0tqOQXe2ybbYqojuqHjDeXUnOhxnqZOOw=
+github.com/roadrunner-server/compression/v6 v6.0.0/go.mod h1:Le8bc6XjmT/SVmuFDOQQ23uN1BouJFYnKlISO5aSlYE=
 github.com/roadrunner-server/config/v6 v6.0.1 h1:HczeufBhNe2P7XA7EZ1f9iFA5wpJ4fb8LbfEjOFXLAY=
 github.com/roadrunner-server/config/v6 v6.0.1/go.mod h1:FFS0xGaPdT3tkC9MvBjC7FLEb6zm9HEqoF1M3DVqc4E=
 github.com/roadrunner-server/context v1.4.0 h1:ArrbMSoYexbmNGvgr5haamuIXwtALugqDm/OSHsy0ww=
