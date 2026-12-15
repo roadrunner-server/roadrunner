@@ -2,14 +2,27 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
-## [3.5.0](https://github.com/roadrunner-server/roadrunner/compare/v3.4.0...v3.5.0) (2026-12-15)
+## 3.5.0 (2026-12-15)
 
+### 🎯 Core
 
-### Features
+- 📦 **Velox v3.5.0** includes `compression` and `amqp1` in the full sample. See [custom build settings](https://github.com/roadrunner-server/docs/blob/cac2782bb386f02308c7befec193b8a4a35ce357/customization/build.md#plugins-in-v350), the [v3.4 to v3.5 upgrade steps](https://github.com/roadrunner-server/docs/blob/cac2782bb386f02308c7befec193b8a4a35ce357/intro/compatibility.md#upgrade-from-v34-to-v35) and [Velox PR #390](https://github.com/roadrunner-server/velox/pull/390).
+- 📦 **Go dependencies** include `klauspost/compress` `v1.21.0` and `andybalholm/brotli` `v1.3.0`. The [JWT middleware](https://github.com/roadrunner-server/docs/blob/cac2782bb386f02308c7befec193b8a4a35ce357/http/jwt.md) stays at `v6.0.1` and uses `MicahParks/jwkset` `v0.13.0`. See [PR #2497](https://github.com/roadrunner-server/roadrunner/pull/2497) and [commit `dab8c495`](https://github.com/roadrunner-server/roadrunner/commit/dab8c495b93acce6fd99e84ee89452a97234e29f).
 
-* **http:** replace gzip and zstd middleware with compression ([fb84033](https://github.com/roadrunner-server/roadrunner/commit/fb840333d91d541606349be84d2b3c2d32bb84ae))
-* **jobs:** bundle the AMQP 1.0 driver ([53edd06](https://github.com/roadrunner-server/roadrunner/commit/53edd06df6992a54e506fc7585b9ee47400dd61c))
-* **jobs:** bundle the AMQP 1.0 driver ([ca8cee0](https://github.com/roadrunner-server/roadrunner/commit/ca8cee099f93b4387e827406febaf6e956518e8c))
+### 📦 `http` plugin
+
+- ⚠️ **Replace `gzip`, `zstd` or both** in `http.middleware` with a single `compression` entry. The default RoadRunner build logs a warning and skips each old name. See [Migration from gzip and zstd](https://github.com/roadrunner-server/docs/blob/aab16a8caedfde01cbc048b28103910c64a7dd95/http/compression.md#migration-from-gzip-and-zstd) and [PR #2497](https://github.com/roadrunner-server/roadrunner/pull/2497).
+- ✨ **HTTP response compression** now supports Brotli. For each eligible response, [`compression`](https://github.com/roadrunner-server/compression/releases/tag/v6.0.0) selects the enabled encoding with the highest positive quality value in `Accept-Encoding`. If values match, RoadRunner prefers Zstandard (`zstd`), then Brotli (`br`), then gzip (`gzip`). Set `http.compression.encodings` to limit the encodings or change their order. See [Response compression](https://github.com/roadrunner-server/docs/blob/aab16a8caedfde01cbc048b28103910c64a7dd95/http/compression.md), [FR #1322](https://github.com/roadrunner-server/roadrunner/issues/1322) and [compression PR #1](https://github.com/roadrunner-server/compression/pull/1).
+
+### 📦 `amqp1` driver
+
+- ✨ Use the **AMQP 1.0 Jobs driver** ([`amqp1` v6.1.0](https://github.com/roadrunner-server/amqp1/releases/tag/v6.1.0)) with ActiveMQ Artemis or RabbitMQ 4.x. Define a named connection under `amqp1`. Set `driver: amqp1` in the pipeline and select the connection with `config.connection`. For AMQP 0.9.1, keep `driver: amqp`. See [AMQP 1.0](https://github.com/roadrunner-server/docs/blob/34fd1dd7eff49567e75e10ca848d26b9f75292c7/queues/amqp1.md), [FR #1990](https://github.com/roadrunner-server/roadrunner/issues/1990), [PR #2500](https://github.com/roadrunner-server/roadrunner/pull/2500) and [amqp1 PR #1](https://github.com/roadrunner-server/amqp1/pull/1).
+- `spiral/roadrunner-jobs` v4.8.0 reports `Driver::Unknown` for AMQP 1.0 tasks. You can still receive and acknowledge these tasks. Use `getPipeline()` to identify the pipeline. See the [PHP driver list](https://github.com/roadrunner-php/jobs/blob/v4.8.0/src/Queue/Driver.php) and the [task factory](https://github.com/roadrunner-php/jobs/blob/v4.8.0/src/Task/Factory/ReceivedTaskFactory.php).
+
+### 📚 Documentation and examples
+
+- 📖 The [worker pool guide](https://github.com/roadrunner-server/docs/blob/master/php/pool.md#timeouts-and-admission) explains how the **worker allocation timeout** (`pool.allocate_timeout`) controls worker startup, the wait for a free worker and the trigger for automatic scaling. See [Issue #2111](https://github.com/roadrunner-server/roadrunner/issues/2111) and [docs PR #99](https://github.com/roadrunner-server/docs/pull/99).
+- ✨ The [standalone AWS Lambda example](https://github.com/roadrunner-server/aws-lambda#forms-and-file-uploads) passes **form fields** from URL-encoded and multipart requests to PHP workers. It also passes **uploaded files** from multipart requests. It removes temporary files after each invocation. See [FR #2267](https://github.com/roadrunner-server/roadrunner/issues/2267) and [aws-lambda PR #6](https://github.com/roadrunner-server/aws-lambda/pull/6).
 
 ## 3.4.0 (2026-12-11)
 
