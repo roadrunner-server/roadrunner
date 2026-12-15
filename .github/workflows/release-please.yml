@@ -27,7 +27,7 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
       - name: Update release
-        uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ steps.token.outputs.token }}
           target-branch: master
