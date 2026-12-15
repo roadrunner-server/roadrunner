@@ -1261,7 +1261,7 @@ reload:
 nats:
   addr: "demo.nats.io"
 
-# Named AMQP connections: https://github.com/roadrunner-server/docs/blob/release/v3/queues/amqp.md
+# Named AMQP 0.9.1 connections (https://github.com/roadrunner-server/docs/blob/master/queues/amqp.md)
 amqp:
   local:
     addr: amqps://guest:guest@127.0.0.1:5671/
@@ -1272,6 +1272,11 @@ amqp:
       cert: "/ssl/cert.crt"
       root_ca: "/ssl/ca.crt"
       client_auth_type: no_client_certs
+
+# Named AMQP 1.0 connections (https://github.com/roadrunner-server/amqp1#configuration-examples)
+amqp1:
+  artemis:
+    addr: "${AMQP1_ADDR:-amqp://127.0.0.1:5672}"
 
 # Beanstalk jobs driver
 #
@@ -1506,7 +1511,7 @@ jobs:
 
       # Driver associated with the pipeline
       #
-      # This option is required. Possible values: amqp, memory, sqs, beanstalk, boltdb
+      # This option is required.
       driver: memory
 
       # Driver's configuration
@@ -1529,7 +1534,7 @@ jobs:
     test-local-1:
       # Driver associated with the pipeline
       #
-      # This option is required. Possible values: amqp, memory, sqs, beanstalk, boltdb
+      # This option is required.
       driver: boltdb
 
       # Driver's configuration
@@ -1555,6 +1560,13 @@ jobs:
         #
         # This option is optional. Default: 0755
         permissions: 0755
+
+    test-amqp1:
+      driver: amqp1
+      config:
+        connection: artemis
+        # The sender and receiver use this address.
+        address: tasks
 
     test-local-2:
       # Driver name
@@ -1956,6 +1968,7 @@ jobs:
       "test-redis",
       "test-local",
       "test-local-1",
+      "test-amqp1",
       "test-local-2",
       "test-local-3",
       "test-local-4",

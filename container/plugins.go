@@ -2,6 +2,7 @@ package container
 
 import (
 	"github.com/roadrunner-server/amqp/v6"
+	"github.com/roadrunner-server/amqp1/v6"
 	appLogger "github.com/roadrunner-server/app-logger/v6"
 	"github.com/roadrunner-server/beanstalk/v6"
 	"github.com/roadrunner-server/boltdb/v6"
@@ -69,6 +70,7 @@ func Plugins() []any { //nolint:funlen
 		// ========= JOBS bundle
 		&jobs.Plugin{},
 		&amqp.Plugin{},
+		&amqp1.Plugin{},
 		&sqs.Plugin{},
 		&nats.Plugin{},
 		&kafka.Plugin{},

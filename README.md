@@ -23,7 +23,7 @@ It supports running as a service with the ability to extend its functionality on
 # Features
 
 **RoadRunner** features a range of plugins, including `HTTP(S)/2/3` and `fCGI` servers that are compatible with PSR-7/PSR-17 standards. This is just one of its many capabilities. It serves as an effective alternative to the traditional Nginx+FPM setup, providing improved performance and more flexibility. Its extensive plugin options go far beyond just `HTTP(S)/2/3` and `fCGI` servers, offering a broad range of functionalities:
-- Queue drivers: RabbitMQ, Kafka, SQS, Beanstalk, NATS, In-Memory.
+- Queue drivers include [AMQP 0.9.1](https://github.com/roadrunner-server/amqp) for RabbitMQ, [AMQP 1.0](https://github.com/roadrunner-server/amqp1) for ActiveMQ Artemis and RabbitMQ 4.x, Kafka, SQS, Beanstalk, NATS and in-memory queues.
 - KV drivers: Redis, Memcached, BoltDB, In-Memory.
 - OpenTelemetry protocol support (`gRPC`, `http`, `jaeger`).
 - [Workflow engine](https://github.com/temporalio/sdk-php) via [Temporal](https://temporal.io).

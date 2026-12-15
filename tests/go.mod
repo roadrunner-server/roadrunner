@@ -34,6 +34,7 @@ require (
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	cloud.google.com/go/iam v1.15.1 // indirect
 	cloud.google.com/go/pubsub/v2 v2.9.0 // indirect
+	github.com/Azure/go-amqp v1.7.0 // indirect
 	github.com/MicahParks/jwkset v0.13.0 // indirect
 	github.com/MicahParks/keyfunc/v3 v3.9.2 // indirect
 	github.com/aws/aws-lambda-go v1.55.1 // indirect
@@ -134,6 +135,7 @@ require (
 	github.com/redis/go-redis/extra/redisprometheus/v9 v9.24.1 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/roadrunner-server/amqp/v6 v6.1.0 // indirect
+	github.com/roadrunner-server/amqp1/v6 v6.0.0-20261215125955-ec3ddfbf9f7f // indirect
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/app-logger/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/beanstalk/v6 v6.0.2 // indirect
