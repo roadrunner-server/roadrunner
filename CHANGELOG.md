@@ -2,6 +2,15 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.5.0](https://github.com/roadrunner-server/roadrunner/compare/v3.4.0...v3.5.0) (2026-12-15)
+
+
+### Features
+
+* **http:** replace gzip and zstd middleware with compression ([fb84033](https://github.com/roadrunner-server/roadrunner/commit/fb840333d91d541606349be84d2b3c2d32bb84ae))
+* **jobs:** bundle the AMQP 1.0 driver ([53edd06](https://github.com/roadrunner-server/roadrunner/commit/53edd06df6992a54e506fc7585b9ee47400dd61c))
+* **jobs:** bundle the AMQP 1.0 driver ([ca8cee0](https://github.com/roadrunner-server/roadrunner/commit/ca8cee099f93b4387e827406febaf6e956518e8c))
+
 ## 3.4.0 (2026-12-11)
 
 ### 🎯 Core
