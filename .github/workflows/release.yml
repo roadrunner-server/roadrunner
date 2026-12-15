@@ -138,6 +138,21 @@ jobs:
           file: ${{ steps.dist-arch.outputs.name }}
           asset_name: ${{ steps.dist-arch.outputs.name }}
           tag: ${{ github.ref }}
+  winget:
+    name: Submit WinGet manifest
+    runs-on: windows-latest
+    needs: build
+    if: ${{ !github.event.release.prerelease }}
+    steps:
+      - name: Submit manifest using wingetcreate
+        env:
+          # Classic PAT with the public_repo scope: <https://github.com/microsoft/winget-create/blob/main/doc/token.md>
+          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          $url = "https://github.com/roadrunner-server/roadrunner/releases/download/$env:GITHUB_REF_NAME/roadrunner-$version-windows-amd64.zip"
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          .\wingetcreate.exe update SpiralScout.RoadRunner --version $version --urls $url --submit
   docker:
     name: Build docker image
     runs-on: ubuntu-latest
