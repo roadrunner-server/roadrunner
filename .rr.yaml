@@ -17,7 +17,7 @@ version: '3'
 # Remote Procedures Calling (docs: https://roadrunner.dev/docs/plugins-rpc/2.x/en)
 # Is used for connecting to RoadRunner server from your PHP workers.
 rpc:
-  # TCP address:port for listening.
+  # One or more TCP or UNIX socket addresses for listening (string or list of strings).
   #
   # Default: "tcp://127.0.0.1:6001"
   listen: tcp://127.0.0.1:6001
@@ -79,17 +79,14 @@ server:
   # Default: "pipes"
   relay: pipes
 
-# Logging settings (docs: https://roadrunner.dev/docs/plugins-logger/2.x/en)
+# Logging settings: https://github.com/roadrunner-server/docs/blob/release/v3/lab/logger.md
 logs:
-  # Logging mode can be "development", "production" or "raw". Do not forget to change this value for production environment.
-  #
-  # Development mode (which makes DPanicLevel logs panic), uses a console encoder, writes to standard error, and
-  # disables sampling. Stacktraces are automatically included on logs of WarnLevel and above.
+  # Logging mode: "development", "production", "raw", "off", or "none".
   #
   # Default: "development"
   mode: development
 
-  # Logging level can be "panic", "error", "warn", "info", "debug".
+  # Logging level: "error", "warn", "info", or "debug".
   #
   # Default: "debug"
   level: debug
@@ -114,35 +111,11 @@ logs:
   # Default: ["stderr"]
   err_output: ["stderr"]
 
-  # File logger options
-  #
-  # Default: null
-  file_logger_options:
+  # Optional format for log records.
+  # format: "%time% [%level%] %message% %attrs%"
 
-    # Path to the file
-    #
-    # Default: It uses <processname>-lumberjack.log name in the os tempdir if empty.
-    log_output: "/tmp/my.log"
-
-    # Max file size in MB
-    #
-    # Default: 100
-    max_size: 100
-
-    # max_age is the maximum number of days to retain old log files based on the timestamp encoded in their filename.
-    #
-    # Default: 1 (day)
-    max_age: 1
-
-    # max_backups is the maximum number of old log files to retain.
-    #
-    # Default: retain all (if set to 0)
-    max_backups: 5
-
-    # Compress determines if the rotated log files should be compressed using gzip.
-    #
-    # Default: false
-    compress: false
+  # Optional time format for the %time% placeholder.
+  # time_format: "15:04:05"
 
   # You can configure each plugin log messages individually (key is plugin name, and value is logging options in same
   # format as above).
@@ -151,7 +124,7 @@ logs:
   channels:
     http:
       mode: development
-      level: panic
+      level: error
       encoding: console
       output: ["stdout"]
       err_output: ["stderr"]
@@ -161,6 +134,11 @@ logs:
       encoding: json
       output: ["stdout"]
       err_output: ["stdout"]
+    # Optional channel for PHP worker standard error. When omitted, worker standard error uses the server channel.
+    # worker:
+    #   mode: raw
+    #   level: info
+    #   output: ["stdout"]
     rpc:
       mode: raw
       level: debug
@@ -185,6 +163,19 @@ temporal:
   #
   # Default: 10_000
   cache_size: 10000
+
+  # Interval for worker heartbeats to the server. Values below 1s or above 60s are clamped.
+  #
+  # Default: 60s
+  # worker_heartbeat_interval: 60s
+
+  # Ordered list of enabled worker interceptor plugin names. Omit to apply all registered interceptors.
+  #
+  # interceptors: [ "otel" ]
+
+  # Ordered list of enabled custom data converter encodings. Omit to apply all registered converters.
+  #
+  # data_converters: [ "json/custom" ]
 
   # Namespace name for this client to work with
   #
@@ -213,30 +204,37 @@ temporal:
       prefix: "foobar"
 
     # ---- Statsd (uncomment)
-    # Statsd host and port
     #statsd:
-    #  Optional
-    #  default: 127.0.0.1:8125
+    #  # Statsd host and port
+    #  # Optional, default: 127.0.0.1:8125
     #  host_port: "127.0.0.1:8125"
     #
-    #  Prefix for the metrics
-    #  Optional, default: empty
+    #  # Prefix for the metrics
+    #  # Optional, default: empty
     #  prefix: "samples"
     #
-    #  Flush interval is the maximum interval for sending packets.
-    #  Optional, default: 1s
+    #  # Flush interval is the maximum interval for sending packets.
+    #  # Optional, default: 1s
     #  flush_interval: 1s
     #
-    #  Flush bytes specifies the maximum udp packet size you wish to send.
-    #  If FlushBytes is unspecified, it defaults  to 1432 bytes, which is
-    #  considered safe for local traffic
-    #  Optional, default: 1432
+    #  # Flush bytes specifies the maximum udp packet size you wish to send.
+    #  # If flush_bytes is unspecified, it defaults to 1432 bytes, which is
+    #  # considered safe for local traffic.
+    #  # Optional, default: 1432
     #  flush_bytes: 1432
     #
-    #  Tags passed to the statsd on init
-    #  Optional, default: empty
-    #tags:
-    #  foo: bar
+    #  # Wire format for StatsD tags: datadog (|#key:value), influxdb (,key=value), or graphite (;key=value).
+    #  # Optional, default: empty (embeds tags in metric names). Cannot be combined with tag_separator.
+    #  tag_format: "datadog"
+    #
+    #  # Legacy separator to append tags to metric names when tag_format is not set.
+    #  # Optional, default: empty (embeds tags with dots).
+    #  #tag_separator: ","
+    #
+    #  # Static tags passed to StatsD on init
+    #  # Optional, default: empty
+    #  tags:
+    #    foo: bar
 
   # Temporal TLS configuration
   #
@@ -343,6 +341,26 @@ temporal:
       #
       # Default: 0s
       exec_ttl: 60s
+
+  # External payload storage settings. Offload large payloads from workflow history to S3 or a custom StorageDriver plugin.
+  #
+  # external_storage:
+  #   driver: "s3"
+  #   payload_size_threshold: 262144
+  #   s3:
+  #     driver_name: "aws.s3driver"
+  #     bucket: "temporal-payloads"
+  #     region: "us-east-1"
+  #     endpoint: "http://127.0.0.1:9000"
+  #     force_path_style: true
+  #     key: "${AWS_ACCESS_KEY_ID}"
+  #     secret: "${AWS_SECRET_ACCESS_KEY}"
+
+  # Settings for AWS Lambda Runtime API mode. Active when AWS_LAMBDA_RUNTIME_API is set.
+  #
+  # lambda:
+  #   graceful_timeout: 5s
+  #   shutdown_buffer: 6s
 
 
 # KV plugin settings. Available drivers: boltdb, redis, memcached, memory.
@@ -601,9 +619,9 @@ otel:
 
 # HTTP plugin settings.
 http:
-  # Host and port to listen on (eg.: `127.0.0.1:8080`).
+  # One or more host and port pairs or UNIX socket paths to listen on (string or list of strings).
   #
-  # This option is required.
+  # Empty or omitted disables plain HTTP.
   address: 127.0.0.1:8080
 
   # override http error code for the internal RR errors
@@ -627,10 +645,17 @@ http:
   raw_body: false
 
   # Select HTTP middleware. Requests pass through this list from left to right.
-  # Add "zstd" to enable Zstandard response compression.
+  # Use "compression" in place of "gzip" or "zstd" for HTTP responses.
+  # Add "jwt" to validate JSON Web Tokens before downstream middleware or PHP workers.
   #
   # Default value: []
-  middleware: [ "headers", "gzip" ]
+  middleware: [ "headers", "compression" ]
+
+  # Optional. Enable only the listed encodings. For example, use [ "gzip" ] for gzip only.
+  # The highest positive client quality takes priority. Equal values use the list order.
+  compression:
+    # Default: [ "zstd", "br", "gzip" ]
+    encodings: [ "zstd", "br", "gzip" ]
 
   # One rate-limit policy per RoadRunner process. Add "rate_limiter" to http.middleware to apply it.
   # Place "proxy_ip_parser" before "rate_limiter" to use forwarded client IPs.
@@ -664,6 +689,114 @@ http:
     #
     # Default: 10000
     max_entries: 10000
+
+  # HTTP JWT authentication policy. Add "jwt" to http.middleware to apply it.
+  # Place "headers" before "jwt" for CORS preflight, and "jwt" before "rate_limiter" for per-user limits.
+  jwt:
+    # Required explicit JWS algorithm allow-list ("none" is always rejected).
+    # Supported: HS256, HS384, HS512, RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, ES512, EdDSA
+    algorithms: [ "RS256" ]
+
+    # Configure exactly one key source:
+    # secret: "${JWT_SECRET}"
+    # public_key: "${JWT_PUBLIC_KEY}"
+    # public_key_file: "/etc/rr/jwt.pem"
+    # jwks_file: "/etc/rr/jwks.json"
+    jwks_uri: "https://auth.example.com/.well-known/jwks.json"
+
+    # Decode secret using standard Base64 when true. Valid only with secret.
+    #
+    # Default: false
+    # secret_base64: false
+
+    # Remote JWKS refresh interval. Valid only with jwks_uri.
+    #
+    # Default: 1h
+    jwks_refresh_interval: 1h
+
+    # Timeout for remote JWKS HTTP requests. Valid only with jwks_uri.
+    #
+    # Default: 5s
+    jwks_timeout: 5s
+
+    # Cooldown interval between unknown-kid remote JWKS refreshes. Valid only with jwks_uri.
+    #
+    # Default: 5m
+    jwks_unknown_kid_rate_limit: 5m
+
+    # Optional PEM CA bundle for private HTTPS jwks_uri endpoints. Valid only with jwks_uri.
+    # jwks_root_ca: "/etc/ssl/idp-ca.pem"
+
+    # Ordered token extraction sources. Defaults to Authorization: Bearer <token>.
+    sources:
+      - header: "Authorization"
+        prefix: "Bearer "
+      # - cookie: "access_token"
+      # - query: "token"
+
+    # Remove the matched credential from the request before calling downstream handlers.
+    #
+    # Default: false
+    strip_token: false
+
+    # Optional expected iss values.
+    # issuers: [ "https://auth.example.com" ]
+
+    # Optional expected aud values (at least one must match).
+    # audiences: [ "https://api.example.com" ]
+
+    # Optional expected JOSE typ header values (case-insensitive).
+    # types: [ "at+jwt", "JWT" ]
+
+    # Clock skew tolerance for exp, nbf, and iat checks.
+    #
+    # Default: 0s
+    leeway: 0s
+
+    # Require the exp claim on every token.
+    #
+    # Default: true
+    require_exp: true
+
+    # Require the nbf claim on every token (validated when present).
+    #
+    # Default: false
+    require_nbf: false
+
+    # Require a non-empty sub claim on every token.
+    #
+    # Default: false
+    require_sub: false
+
+    # Mode for missing tokens: required (401) or optional (pass through without JWT claims).
+    # Invalid or expired tokens always return 401.
+    #
+    # Default: required
+    mode: required
+
+    # Optional doublestar globs matching cleaned paths to protect.
+    # include_paths: [ "/api/**" ]
+
+    # Optional doublestar globs matching cleaned paths to bypass (overrides include_paths).
+    # skip_paths: [ "/api/health", "/api/login" ]
+
+    # HTTP methods that bypass JWT authentication.
+    #
+    # Default: [ "OPTIONS" ]
+    skip_methods: [ "OPTIONS" ]
+
+    # PSR-7 attribute name receiving deterministic JSON claims. Set "" to disable.
+    #
+    # Default: "jwt_claims"
+    claims_attribute: "jwt_claims"
+
+    # Optional map of lowercase PSR-7 attribute names to claim paths.
+    # attributes:
+    #   jwt_sub: "sub"
+
+    # Optional map of HTTP headers to claim paths. Configured headers are stripped on every request first.
+    # headers:
+    #   X-Auth-Sub: "sub"
 
   # Allow incoming requests only from the following subnets (https://en.wikipedia.org/wiki/Reserved_IP_addresses).
   #
@@ -875,9 +1008,9 @@ http:
 
   # SSL (Secure Sockets Layer) (TLS) settings (docs: https://roadrunner.dev/docs/app-server-https/2.x/en).
   ssl:
-    # Host and port to listen on (eg.: `127.0.0.1:443`).
+    # One or more host and port pairs to listen on (string or list of strings).
     #
-    # Default: ":443"
+    # Default: "127.0.0.1:443"
     address: "127.0.0.1:443"
 
     # Use ACME certificates provider (Let's encrypt)
@@ -949,7 +1082,7 @@ http:
 
   # FastCGI frontend support.
   fcgi:
-    # FastCGI connection DSN. Supported TCP and Unix sockets. An empty value disables this.
+    # One or more FastCGI connection DSNs (string or list of strings). Supported TCP and Unix sockets.
     #
     # Default: ""
     address: tcp://0.0.0.0:7921
@@ -969,7 +1102,7 @@ http:
   # HTTP/3 settings. Enable QUIC + HTTP/3 on a separate (optional) address.
   # Provide key+cert here if ACME is not configured (same as for the TLS section above).
   http3:
-    # Host and port to listen on for HTTP/3.
+    # One or more UDP host and port pairs to listen on for HTTP/3 (string or list of strings).
     #
     # Default: disabled (section absent)
     address: 127.0.0.1:8443
@@ -992,7 +1125,10 @@ redis:
   master_name: ""
   username: ""
   password: ""
-  db: 0
+  # On one Redis server, Jobs uses database 1 and fast-kv-fr uses database 0.
+  # With Redis Cluster, use database 0 and separate clusters for Jobs and KV.
+  # See https://redis.io/docs/latest/commands/select/
+  db: 1
   sentinel_password: ""
   route_by_latency: false
   route_randomly: false
@@ -1022,7 +1158,7 @@ redis:
 # Application metrics in Prometheus format (docs: https://roadrunner.dev/docs/plugins-metrics/2.x/en). Drop this section
 # for this feature disabling.
 metrics:
-  # Prometheus client address (path /metrics added automatically).
+  # One or more Prometheus client addresses (path /metrics added automatically, string or list of strings).
   #
   # Default: "127.0.0.1:2112"
   address: "127.0.0.1:2112"
@@ -1057,25 +1193,24 @@ metrics:
       labels: [ "type" ]
       buckets: [ 0.1, 0.2, 0.3, 1.0 ]
 
-# Health check endpoint (docs: https://roadrunner.dev/docs/app-server-health/2.x/en). If response code is 200 - it means at
-# least one worker ready to serve requests. 500 - there are no workers ready to service requests.
-# Drop this section for this feature disabling.
+# Health and readiness endpoints (docs: https://roadrunner.dev/docs/app-server-health/2.x/en). Status code 200 means at
+# least one active worker for `/health` and `/livez`, or at least one idle worker ready to serve requests for `/ready`
+# and `/readyz`. `unavailable_status_code` (503 by default) means the check failed or `/ready`, `/readyz`, or `/jobs`
+# runs during shutdown. Drop this section to disable this feature.
 status:
-  # Host and port to listen on (eg.: `127.0.0.1:2114`). Use the following URL: http://127.0.0.1:2114/health?plugin=http
-  # Multiple plugins must be separated using "&" - http://127.0.0.1:2114/health?plugin=http&plugin=rpc where "http" and
-  # "rpc" are active (connected) plugins.
+  # One or more host and port pairs or UNIX socket paths to listen on (string or list of strings).
+  # Use http://127.0.0.1:2114/health?plugin=http (or ?plugin=http&plugin=rpc for multiple plugins).
   #
   # This option is required.
   address: 127.0.0.1:2114
 
-  # Response status code if a requested plugin not ready to handle requests
-  # Valid for both /health and /ready endpoints
+  # Response status code if a checked plugin is unavailable, and for /ready, /readyz, and /jobs during shutdown.
+  # Valid for /health, /livez, /ready, /readyz, and /jobs (/health and /livez return 200 during shutdown).
   #
   # Default: 503
   unavailable_status_code: 503
 
-  # Maximum duration (in seconds) to wait for a complete response from the queried plugin(s).
-  # If the plugin does not respond within this time RR returns `unavailable_status_code`.
+  # HTTP request and header read timeout for the status server, in seconds.
   #
   # Default: 60
   check_timeout: 60
@@ -1126,38 +1261,22 @@ reload:
 nats:
   addr: "demo.nats.io"
 
-# AMQP jobs driver
-#
-# This option is required to use AMQP driver
+# Named AMQP 0.9.1 connections (https://github.com/roadrunner-server/docs/blob/master/queues/amqp.md)
 amqp:
-  # AMQP Uri to connect to the rabbitmq server https://www.rabbitmq.com/uri-spec.html
-  #
-  # This option is required for the production. Default: amqp(s)://guest:guest@127.0.0.1:5672
-  addr: amqp://guest:guest@127.0.0.1:5672/
+  local:
+    addr: amqps://guest:guest@127.0.0.1:5671/
 
-  # AMQPS TLS configuration
-  #
-  # This section is optional
-  tls:
-    # Path to the key file
-    #
-    # This option is required
-    key: "/ssl/key.pem"
+    # The optional TLS section requires both key and cert.
+    tls:
+      key: "/ssl/key.pem"
+      cert: "/ssl/cert.crt"
+      root_ca: "/ssl/ca.crt"
+      client_auth_type: no_client_certs
 
-    # Path to the certificate
-    #
-    # This option is required
-    cert: "/ssl/cert.crt"
-
-    # Path to the CA certificate, defines the set of root certificate authorities that servers use if required to verify a client certificate. Used with the `client_auth_type` option.
-    #
-    # This option is optional
-    root_ca: "/ssl/ca.crt"
-
-    # Client auth type (mTLS, peer verification).
-    #
-    # This option is optional. Default value: no_client_certs. Possible values: request_client_cert, require_any_client_cert, verify_client_cert_if_given, require_and_verify_client_cert, no_client_certs
-    client_auth_type: no_client_certs
+# Named AMQP 1.0 connections (https://github.com/roadrunner-server/amqp1#configuration-examples)
+amqp1:
+  artemis:
+    addr: "${AMQP1_ADDR:-amqp://127.0.0.1:5672}"
 
 # Beanstalk jobs driver
 #
@@ -1376,6 +1495,15 @@ jobs:
   #
   # This option is not required since you can declare pipelines in the runtime. Pipeline driver should exist.
   pipelines:
+    test-redis:
+      driver: redis
+      config:
+        # Uses the connection settings in the redis section.
+        queue: mail
+        prefetch: 10
+        # Includes time waiting for a worker and execution time.
+        visibility_timeout: 5m
+
     # Pipeline name
     #
     # This option is required when defining pipelines via configuration.
@@ -1383,7 +1511,7 @@ jobs:
 
       # Driver associated with the pipeline
       #
-      # This option is required. Possible values: amqp, memory, sqs, beanstalk, boltdb
+      # This option is required.
       driver: memory
 
       # Driver's configuration
@@ -1406,7 +1534,7 @@ jobs:
     test-local-1:
       # Driver associated with the pipeline
       #
-      # This option is required. Possible values: amqp, memory, sqs, beanstalk, boltdb
+      # This option is required.
       driver: boltdb
 
       # Driver's configuration
@@ -1433,6 +1561,13 @@ jobs:
         # This option is optional. Default: 0755
         permissions: 0755
 
+    test-amqp1:
+      driver: amqp1
+      config:
+        connection: artemis
+        # The sender and receiver use this address.
+        address: tasks
+
     test-local-2:
       # Driver name
       #
@@ -1443,6 +1578,8 @@ jobs:
       #
       # Should not be empty
       config:
+        # Name of the connection in the amqp section.
+        connection: local
 
         # QoS - prefetch.
         #
@@ -1454,83 +1591,33 @@ jobs:
         # If the job has priority set to 0, it will inherit the pipeline's priority. Default: 10.
         priority: 1
 
-        # Durable queue
-        #
-        # Default: false
-        durable: false
-
-        # Durable exchange (rabbitmq option: https://www.rabbitmq.com/tutorials/amqp-concepts.html#exchanges)
-        #
-        # Default: false
-        exchange_durable: false
-
-        # Auto-delete (exchange is deleted when last queue is unbound from it): https://www.rabbitmq.com/tutorials/amqp-concepts.html#exchanges
-        #
-        # Default: false
-        exchange_auto_delete: false
-
-        # Auto-delete (queue that has had at least one consumer is deleted when last consumer unsubscribes) (rabbitmq option: https://www.rabbitmq.com/queues.html#properties)
-        #
-        # Default: false
-        queue_auto_delete: false
-
-        # Delete queue when stopping the pipeline
-        #
-        # Default: false
-        delete_queue_on_stop: false
-
-        # Queue name
-        #
-        # Default: default
-        queue: test-1-queue
-
-        # Exchange name
-        #
-        # Default: amqp.default
-        exchange: default
-
         # Redial timeout (in seconds). How long to try to reconnect to the AMQP server.
         #
         # Default: 60
         redial_timeout: 60
 
-        # Exchange type
-        #
-        # Default: direct.
-        exchange_type: direct
+        exchange:
+          name: default
+          type: direct
+          durable: false
+          auto_delete: false
 
-        # Routing key for the queue
-        #
-        # Default: empty.
-        routing_key: test
-
-        # Declare a queue exclusive at the exchange
-        #
-        # Default: false
-        exclusive: false
-
-        # When multiple is true, this delivery and all prior unacknowledged deliveries
-        # on the same channel will be acknowledged.  This is useful for batch processing
-        # of deliveries
-        #
-        # Default: false
-        multiple_ack: false
-
-        # The consumer_id is identified by a string that is unique and scoped for all consumers on this channel.
-        #
-        # Default: "roadrunner" + uuid.
-        consumer_id: "roadrunner-uuid"
-
-        # Use rabbitmq mechanism to requeue the job on fail
-        #
-        # Default: false
-        requeue_on_fail: false
-
-        # Queue headers
-        #
-        # Default: null
-        queue_headers:
-          x-queue-mode: lazy
+        queue:
+          name: test-1-queue
+          routing_key: test
+          durable: false
+          auto_delete: false
+          exclusive: false
+          delete_on_stop: false
+          consumer_id: "roadrunner-uuid"
+          # Also acknowledge earlier deliveries on this channel.
+          multiple_ack: false
+          requeue_on_fail: false
+          headers:
+            x-queue-mode: lazy
+          # Optional AMQP basic.consume arguments (for example RabbitMQ streams).
+          # consumer_args:
+          #   x-stream-offset: first
 
     test-local-3:
       # Driver name
@@ -1828,6 +1915,11 @@ jobs:
             # Optional, default: 0.
             value: 1
 
+          # Maximum time between consumer polls before the opt-in Kafka health check reports unhealthy.
+          #
+          # Optional, default: 0 (disabled).
+          # max_poll_interval: 30s
+
         # group_options sets the consumer group for the client to join and consume in.
         # This option is required if using any other group options.
         #
@@ -1848,6 +1940,22 @@ jobs:
           # Optional.
           # instance_id: rr-instance-1
 
+          # Consumer group session timeout.
+          # Optional, default: 45s, minimum: 100ms.
+          # session_timeout: 45s
+
+          # Consumer group rebalance timeout.
+          # Optional, default: 60s, minimum: 100ms.
+          # rebalance_timeout: 60s
+
+          # Consumer group heartbeat interval. Must not exceed session_timeout.
+          # Optional, default: 3s.
+          # heartbeat_interval: 3s
+
+          # Ordered list of partition assignment balancers: range, roundrobin, sticky, cooperative_sticky.
+          # Optional, default: [cooperative_sticky].
+          # balancers: [cooperative_sticky]
+
         # SASL options specific for this pipeline (optional). If omitted, global driver SASL settings are used.
         sasl_options:
           mechanism: plain
@@ -1857,8 +1965,10 @@ jobs:
   # list of pipelines to be consumed by the server automatically at the start, keep empty if you want to start consuming manually
   consume:
     [
+      "test-redis",
       "test-local",
       "test-local-1",
+      "test-amqp1",
       "test-local-2",
       "test-local-3",
       "test-local-4",
@@ -1875,7 +1985,7 @@ protoreg:
   files: ["first.proto", "second.proto"]
 
 grpc:
-  # GRPC address to listen
+  # One or more gRPC addresses to listen on (string or list of strings).
   #
   # This option is required
   listen: "tcp://127.0.0.1:9001"
@@ -2017,7 +2127,7 @@ grpc:
 
 # [SINCE 2.6] Fileserver to serve static files.
 fileserver:
-  # File server address
+  # One or more file server listen addresses (string or list of strings).
   #
   # Error on empty
   address: 127.0.0.1:10101
@@ -2079,7 +2189,7 @@ fileserver:
 #
 # Docs: https://centrifugal.dev/
 centrifuge:
-  # Centrifugo server proxy address (docs: https://centrifugal.dev/docs/server/proxy#grpc-proxy)
+  # One or more Centrifugo server proxy addresses (string or list of strings; docs: https://centrifugal.dev/docs/server/proxy#grpc-proxy)
   #
   # Optional, default: tcp://127.0.0.1:30000
   proxy_address: "tcp://127.0.0.1:30000"

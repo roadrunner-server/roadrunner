@@ -17,159 +17,10 @@
       ]
     },
     "amqp": {
-      "$id": "https://raw.githubusercontent.com/roadrunner-server/amqp/refs/heads/master/schema.json",
-      "$schema": "https://json-schema.org/draft/2019-09/schema",
-      "definitions": {
-        "pipeline": {
-          "type": "object",
-          "required": [
-            "driver"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "driver": {
-              "type": "string",
-              "enum": [
-                "amqp"
-              ]
-            },
-            "config": {
-              "type": "object",
-              "additionalProperties": false,
-              "description": "Configuration options for the AMQP pipeline.",
-              "properties": {
-                "priority": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/jobs/refs/heads/master/schema.json#/definitions/PipelineProperties/priority"
-                },
-                "prefetch": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/jobs/refs/heads/master/schema.json#/definitions/PipelineProperties/prefetch"
-                },
-                "delete_queue_on_stop": {
-                  "type": "boolean",
-                  "default": false,
-                  "description": "Whether to delete the queue when stopping the pipeline."
-                },
-                "queue": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/jobs/refs/heads/master/schema.json#/definitions/PipelineProperties/queue"
-                },
-                "exchange": {
-                  "description": "The name of the exchange.",
-                  "type": "string",
-                  "default": "amqp.default"
-                },
-                "redial_timeout": {
-                  "description": "Redial timeout (in seconds). How long to try to reconnect to the AMQP server. Default or zero means 60.",
-                  "type": "integer",
-                  "default": 60
-                },
-                "exchange_durable": {
-                  "description": "Whether the exchange is durable. See https://www.rabbitmq.com/tutorials/amqp-concepts.html#exchanges",
-                  "type": "boolean",
-                  "default": false
-                },
-                "durable": {
-                  "type": "boolean",
-                  "default": false,
-                  "description": "Whether the queue is durable."
-                },
-                "consumer_id": {
-                  "description": "The unique identifier for the consumer amongst all consumers on this channel.",
-                  "type": "string",
-                  "default": "roadrunner-<uuid>"
-                },
-                "exchange_auto_delete": {
-                  "description": "Whether to auto-delete the exchange when the last queue is unbound from it. See https://www.rabbitmq.com/tutorials/amqp-concepts.html#exchanges",
-                  "type": "boolean",
-                  "default": false
-                },
-                "queue_auto_delete": {
-                  "description": "Whether to auto-delete queues that have had at least one consumer when the last consumer unsubscribes.",
-                  "type": "boolean",
-                  "default": false
-                },
-                "exchange_type": {
-                  "description": "The type of exchange.",
-                  "type": "string",
-                  "default": "direct"
-                },
-                "routing_key": {
-                  "description": "Routing key for the queue.",
-                  "type": "string"
-                },
-                "exclusive": {
-                  "description": "Declare a queue exclusive at the exchange.",
-                  "type": "boolean",
-                  "default": false
-                },
-                "multiple_ack": {
-                  "description": "When multiple ACK is enabled, this delivery and all prior unacknowledged deliveries on the same channel will be acknowledged. This is useful for batch processing of deliveries.",
-                  "type": "boolean",
-                  "default": false
-                },
-                "requeue_on_fail": {
-                  "description": "Whether to use RabbitMQ mechanisms to requeue the job on failure.",
-                  "type": "boolean",
-                  "default": false
-                },
-                "queue_headers": {
-                  "description": "Queue declare args.",
-                  "type": "object",
-                  "minProperties": 1,
-                  "additionalProperties": false,
-                  "patternProperties": {
-                    "^[a-zA-Z0-9._-]+$": {
-                      "type": "string",
-                      "minLength": 1
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "driver": {
-          "type": "object",
-          "additionalProperties": false,
-          "description": "Configuration options for the AMQP driver.",
-          "properties": {
-            "addr": {
-              "title": "AMQP Server URI",
-              "description": "AMQP URI to connect to the rabbitmq server. See https://www.rabbitmq.com/uri-spec.html",
-              "type": "string",
-              "default": "amqp://guest:guest@127.0.0.1:5672",
-              "minLength": 1
-            },
-            "tls": {
-              "title": "TLS Configuration",
-              "type": "object",
-              "description": "TLS configuration options for AMQP.",
-              "properties": {
-                "key": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/key"
-                },
-                "cert": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/cert"
-                },
-                "root_ca": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/root_ca"
-                },
-                "client_auth_type": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/ClientAuthType"
-                }
-              },
-              "required": [
-                "key",
-                "cert"
-              ]
-            }
-          }
-        }
-      },
-      "allOf": [
-        {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp/refs/heads/master/schema.json#/definitions/driver"
-        }
-      ]
+      "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp/refs/heads/master/schema.json#/definitions/driver"
+    },
+    "amqp1": {
+      "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp1/refs/heads/master/schema.json#/definitions/driver"
     },
     "beanstalk": {
       "$id": "https://raw.githubusercontent.com/roadrunner-server/beanstalk/refs/heads/master/schema.json",
@@ -329,10 +180,29 @@
       "additionalProperties": false,
       "properties": {
         "proxy_address": {
-          "description": "The address of the Centrifugo proxy server.",
-          "type": "string",
+          "description": "One or more addresses for the Centrifugo proxy server. Defaults to tcp://127.0.0.1:30000 when omitted or empty.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "default": "tcp://127.0.0.1:30000",
-          "minLength": 1
+          "examples": [
+            "tcp://127.0.0.1:30000",
+            [
+              "tcp://127.0.0.1:30000",
+              "unix:///var/run/rr-centrifuge.sock"
+            ]
+          ]
         },
         "grpc_api_address": {
           "description": "The address/port of the gRPC server API.",
@@ -392,11 +262,28 @@
       ],
       "properties": {
         "address": {
-          "description": "The address to listen on.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more addresses to listen on. Supports TCP and filesystem UNIX sockets.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
-            "127.0.0.1:10101"
+            "127.0.0.1:10101",
+            [
+              "127.0.0.1:10101",
+              "[::1]:10101"
+            ]
           ]
         },
         "calculate_etag": {
@@ -512,11 +399,28 @@
       ],
       "properties": {
         "listen": {
-          "description": "gRPC address to listen on. Supports both TCP and Unix sockets.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more gRPC addresses to listen on. Supports TCP and filesystem UNIX sockets.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
             "tcp://127.0.0.1:443",
+            [
+              "tcp://127.0.0.1:9001",
+              "tcp://[::1]:9001"
+            ],
             "${TCP:-tcp://127.0.0.1:443}",
             "tcp://127.0.0.1:${TCP_PORT}"
           ]
@@ -614,11 +518,27 @@
       "additionalProperties": false,
       "properties": {
         "address": {
-          "description": "Host and/or port to listen on for HTTP traffic. If omitted, RoadRunner will not listen for HTTP requests.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more host and port pairs or UNIX socket paths to listen on for HTTP traffic. Omit or use an empty list to disable plain HTTP.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
             "127.0.0.1:8080",
+            [
+              "127.0.0.1:8080",
+              "[::1]:8080"
+            ],
             ":8080"
           ]
         },
@@ -653,16 +573,42 @@
             "type": "string",
             "enum": [
               "headers",
-              "gzip",
-              "zstd",
+              "compression",
               "static",
               "sendfile",
               "http_metrics",
               "cache",
               "proxy_ip_parser",
               "otel",
-              "rate_limiter"
+              "rate_limiter",
+              "jwt"
             ]
+          }
+        },
+        "compression": {
+          "description": "HTTP response compression. Add compression to http.middleware to enable it.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "encodings": {
+              "description": "Enabled encodings in order of preference for equal client quality values.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "zstd",
+                  "br",
+                  "gzip"
+                ]
+              },
+              "default": [
+                "zstd",
+                "br",
+                "gzip"
+              ]
+            }
           }
         },
         "rate_limiter": {
@@ -745,6 +691,464 @@
             "properties": {
               "header": {
                 "const": ""
+              }
+            }
+          }
+        },
+        "jwt": {
+          "description": "HTTP JWT authentication settings. Add jwt to http.middleware to apply it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithms"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "secret"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "HS256",
+                      "HS384",
+                      "HS512"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "public_key"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "RS256",
+                      "RS384",
+                      "RS512",
+                      "PS256",
+                      "PS384",
+                      "PS512",
+                      "ES256",
+                      "ES384",
+                      "ES512",
+                      "EdDSA"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "public_key_file"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "RS256",
+                      "RS384",
+                      "RS512",
+                      "PS256",
+                      "PS384",
+                      "PS512",
+                      "ES256",
+                      "ES384",
+                      "ES512",
+                      "EdDSA"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "jwks_file"
+              ]
+            },
+            {
+              "required": [
+                "jwks_uri"
+              ],
+              "type": "object",
+              "properties": {
+                "algorithms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "RS256",
+                      "RS384",
+                      "RS512",
+                      "PS256",
+                      "PS384",
+                      "PS512",
+                      "ES256",
+                      "ES384",
+                      "ES512",
+                      "EdDSA"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "secret_base64": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "secret_base64"
+                ]
+              },
+              "then": {
+                "type": "object",
+                "required": [
+                  "secret"
+                ]
+              }
+            },
+            {
+              "if": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "not": {
+                      "type": "object",
+                      "required": [
+                        "claims_attribute"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "claims_attribute": {
+                        "type": "string",
+                        "const": "jwt_claims"
+                      }
+                    },
+                    "required": [
+                      "claims_attribute"
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "not": {
+                      "type": "object",
+                      "required": [
+                        "jwt_claims"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "dependentRequired": {
+            "jwks_refresh_interval": [
+              "jwks_uri"
+            ],
+            "jwks_timeout": [
+              "jwks_uri"
+            ],
+            "jwks_unknown_kid_rate_limit": [
+              "jwks_uri"
+            ],
+            "jwks_root_ca": [
+              "jwks_uri"
+            ]
+          },
+          "properties": {
+            "algorithms": {
+              "description": "Explicit JWS signature algorithms allowed during token verification.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "HS256",
+                  "HS384",
+                  "HS512",
+                  "RS256",
+                  "RS384",
+                  "RS512",
+                  "PS256",
+                  "PS384",
+                  "PS512",
+                  "ES256",
+                  "ES384",
+                  "ES512",
+                  "EdDSA"
+                ]
+              }
+            },
+            "secret": {
+              "description": "Shared HMAC secret for HS256, HS384, or HS512 tokens.",
+              "type": "string",
+              "minLength": 1
+            },
+            "secret_base64": {
+              "description": "Whether secret is Base64 encoded.",
+              "type": "boolean",
+              "default": false
+            },
+            "public_key": {
+              "description": "Inline PEM public key or X.509 certificate for asymmetric token verification.",
+              "type": "string",
+              "minLength": 1
+            },
+            "public_key_file": {
+              "description": "Path to a PEM public key or X.509 certificate file.",
+              "type": "string",
+              "minLength": 1
+            },
+            "jwks_file": {
+              "description": "Path to a local RFC 7517 JWK Set JSON file.",
+              "type": "string",
+              "minLength": 1
+            },
+            "jwks_uri": {
+              "description": "Remote HTTP or HTTPS JWK Set endpoint URL.",
+              "type": "string",
+              "pattern": "^https?://[^/\\s]+"
+            },
+            "jwks_refresh_interval": {
+              "description": "Background refresh interval for remote JWKS endpoints.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "1h"
+            },
+            "jwks_timeout": {
+              "description": "HTTP timeout for remote JWKS requests.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "5s"
+            },
+            "jwks_unknown_kid_rate_limit": {
+              "description": "Minimum interval between remote JWKS refreshes triggered by unknown kid headers.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "5m"
+            },
+            "jwks_root_ca": {
+              "description": "Path to a PEM CA certificate bundle for remote HTTPS JWKS endpoints.",
+              "type": "string",
+              "minLength": 1
+            },
+            "sources": {
+              "description": "Ordered list of token extraction sources.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "header": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
+                  },
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "cookie": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[^\\s]+$"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "header"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "cookie"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "query"
+                    ]
+                  }
+                ],
+                "dependentRequired": {
+                  "prefix": [
+                    "header"
+                  ]
+                }
+              }
+            },
+            "strip_token": {
+              "description": "Whether to remove the accepted credential before calling downstream handlers.",
+              "type": "boolean",
+              "default": false
+            },
+            "issuers": {
+              "description": "Optional allow-list of expected iss claim values.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "audiences": {
+              "description": "Optional allow-list of expected aud claim values.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "types": {
+              "description": "Optional allow-list of expected JOSE typ header values.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "leeway": {
+              "description": "Clock skew leeway for exp, nbf, and iat validation.",
+              "type": "string",
+              "allOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
+                }
+              ],
+              "default": "0s"
+            },
+            "require_exp": {
+              "description": "Whether the exp claim is required.",
+              "type": "boolean",
+              "default": true
+            },
+            "require_nbf": {
+              "description": "Whether the nbf claim is required.",
+              "type": "boolean",
+              "default": false
+            },
+            "require_sub": {
+              "description": "Whether a non-empty sub claim is required.",
+              "type": "boolean",
+              "default": false
+            },
+            "mode": {
+              "description": "Handling mode when no token is present: required rejects with 401; optional passes through unauthenticated.",
+              "type": "string",
+              "enum": [
+                "required",
+                "optional"
+              ],
+              "default": "required"
+            },
+            "include_paths": {
+              "description": "Optional doublestar glob patterns matching cleaned paths that require JWT authentication.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/"
+              }
+            },
+            "skip_paths": {
+              "description": "Optional doublestar glob patterns matching cleaned paths that bypass JWT authentication.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/"
+              }
+            },
+            "skip_methods": {
+              "description": "Uppercase HTTP methods that bypass JWT authentication.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[!#$%&'*+.^_`|~0-9A-Z-]+$"
+              },
+              "default": [
+                "OPTIONS"
+              ]
+            },
+            "claims_attribute": {
+              "description": "PSR-7 attribute name storing full verified claims JSON, or empty string to disable.",
+              "type": "string",
+              "pattern": "^$|^[a-z0-9_.-]+$",
+              "not": {
+                "const": "rr_parsed_body"
+              },
+              "default": "jwt_claims"
+            },
+            "attributes": {
+              "description": "Mapping of lowercase PSR-7 attribute names to JWT claim paths.",
+              "type": "object",
+              "additionalProperties": false,
+              "not": {
+                "required": [
+                  "rr_parsed_body"
+                ]
+              },
+              "patternProperties": {
+                "^[a-z0-9_.-]+$": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "headers": {
+              "description": "Mapping of HTTP headers to JWT claim paths. Configured headers are stripped on every request first.",
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
               }
             }
           }
@@ -973,11 +1377,28 @@
           },
           "properties": {
             "address": {
-              "description": "Host address/or port to bind to. Defaults to 127.0.0.1:443.",
-              "type": "string",
+              "description": "One or more host and port pairs to bind for HTTPS. Defaults to 127.0.0.1:443 when omitted or empty.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
               "default": "127.0.0.1:443",
               "examples": [
                 "127.0.0.1:443",
+                [
+                  "127.0.0.1:443",
+                  "[::1]:443"
+                ],
                 ":8443"
               ]
             },
@@ -1091,14 +1512,30 @@
           "additionalProperties": false,
           "properties": {
             "address": {
-              "description": "Host and/or port to listen on for FCGI requests.",
-              "type": "string",
-              "minLength": 1,
+              "description": "One or more TCP addresses or filesystem UNIX sockets to listen on for FCGI requests.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
               "examples": [
                 "0.0.0.0:9000",
-                "127.0.0.1:9000",
+                [
+                  "127.0.0.1:9000",
+                  "unix:///path/to/socket.sock"
+                ],
                 "localhost:9000",
-                "unix:/path/to/socket.sock"
+                "unix:///path/to/socket.sock"
               ]
             }
           },
@@ -1141,11 +1578,28 @@
           },
           "properties": {
             "address": {
-              "description": "Host and/or port to listen on for HTTP/3.",
-              "type": "string",
-              "minLength": 1,
+              "description": "One or more UDP host and port pairs to listen on for HTTP/3.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
               "examples": [
                 "127.0.0.1:8080",
+                [
+                  "127.0.0.1:8443",
+                  "[::1]:8443"
+                ],
                 ":8080"
               ]
             },
@@ -1221,6 +1675,9 @@
                   "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp/refs/heads/master/schema.json#/definitions/pipeline"
                 },
                 {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp1/refs/heads/master/schema.json#/definitions/pipeline"
+                },
+                {
                   "$ref": "https://raw.githubusercontent.com/roadrunner-server/beanstalk/refs/heads/master/schema.json#/definitions/pipeline"
                 },
                 {
@@ -1234,6 +1691,9 @@
                 },
                 {
                   "$ref": "https://raw.githubusercontent.com/roadrunner-server/nats/refs/heads/master/schema.json#/definitions/pipeline"
+                },
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/definitions/pipeline"
                 },
                 {
                   "$ref": "https://raw.githubusercontent.com/roadrunner-server/sqs/refs/heads/master/schema.json#/definitions/pipeline"
@@ -1380,6 +1840,38 @@
                       "description": "Switches the client to block rebalances whenever you poll.",
                       "type": "boolean",
                       "default": false
+                    },
+                    "session_timeout": {
+                      "description": "Duration the broker waits without heartbeats before removing the member from the consumer group.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                      "default": "45s"
+                    },
+                    "rebalance_timeout": {
+                      "description": "Duration the broker allows the member to rejoin the consumer group during a rebalance.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                      "default": "60s"
+                    },
+                    "heartbeat_interval": {
+                      "description": "Interval between consumer group heartbeat requests.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                      "default": "3s"
+                    },
+                    "balancers": {
+                      "description": "Ordered list of partition assignment strategies to negotiate with the consumer group.",
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "range",
+                          "roundrobin",
+                          "sticky",
+                          "cooperative_sticky"
+                        ]
+                      },
+                      "default": [
+                        "cooperative_sticky"
+                      ]
                     }
                   }
                 },
@@ -1408,6 +1900,19 @@
                     "min_fetch_message_size": {
                       "type": "integer",
                       "default": 1
+                    },
+                    "pipelining_strategy": {
+                      "description": "How many records of one partition the listener keeps in the pipeline at a time. FanOut inserts every fetched record at once. Serial inserts the next record of a partition after the worker reply to the previous one, which keeps the partition order.",
+                      "type": "string",
+                      "enum": [
+                        "FanOut",
+                        "Serial"
+                      ],
+                      "default": "FanOut"
+                    },
+                    "max_poll_interval": {
+                      "description": "Maximum interval without a completed consumer poll while partitions are assigned before health checks report the consumer as stalled. Disabled when unset or 0.",
+                      "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
                     },
                     "consumer_offset": {
                       "$ref": "https://raw.githubusercontent.com/roadrunner-server/kafka/refs/heads/master/schema.json#/definitions/Offset"
@@ -1604,158 +2109,7 @@
       ]
     },
     "logs": {
-      "$id": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json",
-      "$schema": "https://json-schema.org/draft/2019-09/schema",
-      "description": "All the valid configuration parameters for the Logger plugin for RoadRunner.",
-      "type": "object",
-      "title": "roadrunner-logger",
-      "minProperties": 1,
-      "additionalProperties": false,
-      "properties": {
-        "mode": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogMode"
-        },
-        "level": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogLevel"
-        },
-        "line_ending": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogLineEnding"
-        },
-        "encoding": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogEncoding"
-        },
-        "output": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogOutput"
-        },
-        "err_output": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogOutput"
-        },
-        "file_logger_options": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/FileLoggerOptions"
-        },
-        "channels": {
-          "description": "You can configure logging for each plugin individually. The key is the plugin name and the value is logging options in same format as the parent.",
-          "type": "object",
-          "additionalProperties": false,
-          "minProperties": 1,
-          "patternProperties": {
-            "^[a-zA-Z0-9._-]+$": {
-              "description": "Custom logging options for the plugin specified as this object's key.",
-              "type": "object",
-              "additionalProperties": false,
-              "minProperties": 1,
-              "properties": {
-                "mode": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogMode"
-                },
-                "level": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogLevel"
-                },
-                "line_ending": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogLineEnding"
-                },
-                "encoding": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogEncoding"
-                },
-                "output": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogOutput"
-                },
-                "err_output": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/LogOutput"
-                },
-                "file_logger_options": {
-                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json#/$defs/FileLoggerOptions"
-                }
-              }
-            }
-          }
-        }
-      },
-      "$defs": {
-        "FileLoggerOptions": {
-          "description": "File logger options.",
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "log_output": {
-              "type": "string",
-              "description": "Path to the log file. Uses <processname>-lumberjack.log and the OS temp (i.e. `/tmp`) directory if empty."
-            },
-            "max_size": {
-              "type": "integer",
-              "description": "Maximum file size in MB.",
-              "minimum": 0,
-              "default": 100
-            },
-            "max_age": {
-              "type": "integer",
-              "description": "The maximum number of days to retain old log files based on the timestamp encoded in their filename. Empty or zero defaults to 24 days.",
-              "minimum": 0,
-              "default": 24
-            },
-            "max_backups": {
-              "type": "integer",
-              "description": "The maximum number of old log files to retain. Empty or zero defaults to 10.",
-              "minimum": 0,
-              "default": 10
-            },
-            "compress": {
-              "type": "boolean",
-              "description": "Whether to compress log files.",
-              "default": false
-            }
-          }
-        },
-        "LogMode": {
-          "description": "Logging mode",
-          "type": "string",
-          "default": "development",
-          "enum": [
-            "none",
-            "off",
-            "production",
-            "development",
-            "raw"
-          ]
-        },
-        "LogLevel": {
-          "description": "Logging level",
-          "type": "string",
-          "default": "debug",
-          "enum": [
-            "debug",
-            "info",
-            "warn",
-            "error",
-            "panic"
-          ]
-        },
-        "LogEncoding": {
-          "description": "Encoding format. Default depends on logging mode. For production, `json` is the default, else `console`. Also supports any third-party encodings registered via RegisterEncoder.",
-          "type": "string",
-          "enum": [
-            "console",
-            "json"
-          ]
-        },
-        "LogOutput": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "examples": [
-              "stdout",
-              "stderr",
-              "/var/log/rr_errors.log"
-            ]
-          }
-        },
-        "LogLineEnding": {
-          "description": "Line-ending to use for logging.",
-          "type": "string",
-          "default": "\n"
-        }
-      }
+      "$ref": "https://raw.githubusercontent.com/roadrunner-server/logger/refs/heads/master/schema.json"
     },
     "memcached": {
       "$id": "https://raw.githubusercontent.com/roadrunner-server/memcached/refs/heads/master/schema.json",
@@ -1790,10 +2144,22 @@
       "additionalProperties": false,
       "properties": {
         "address": {
-          "description": "Prometheus client address (path /metrics is appended automatically).",
-          "type": "string",
-          "default": "127.0.0.1:2112",
-          "minLength": 1
+          "description": "One or more Prometheus client addresses (path /metrics is appended automatically). Defaults to 127.0.0.1:2112 when omitted or empty.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
+          "default": "127.0.0.1:2112"
         },
         "prefix": {
           "description": "Prefix prepended as-is to the names of the metrics provided by the RoadRunner plugins (for example rr_jobs_* and rr_http_*). Add a trailing underscore yourself. Metrics from the go and process collectors and application metrics are not prefixed.",
@@ -2083,177 +2449,7 @@
       }
     },
     "redis": {
-      "$id": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json",
-      "$schema": "https://json-schema.org/draft/2019-09/schema",
-      "description": "All the valid configuration parameters for the Redis plugin for RoadRunner.",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "addrs": {
-          "title": "Redis Endpoint",
-          "description": "The addresses or hostnames of the Redis server/cluster to connect to. If the number of addresses is 1 and master_name is empty, a single-node Redis Client will be returned, otherwise a ClusterClient or FailoverClient will be returned, depending on whether `master_name` is provided.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "default": [
-            "localhost:6379"
-          ]
-        },
-        "master_name": {
-          "title": "Redis Master Node Name",
-          "description": "The name of the master Redis node. A Sentinel-backed FailoverClient will be returned if this value is provided.",
-          "type": "string"
-        },
-        "username": {
-          "title": "Redis AUTH username.",
-          "description": "The username to provide for Redis authentication.",
-          "type": "string",
-          "examples": [
-            "my_username"
-          ]
-        },
-        "password": {
-          "title": "Redis AUTH password.",
-          "description": "The password to provide for Redis authentication.",
-          "type": "string",
-          "examples": [
-            "super-secret-password"
-          ]
-        },
-        "db": {
-          "title": "Redis DB Index",
-          "description": "The Redis DB index to select when connecting.",
-          "type": "integer",
-          "default": 0,
-          "maximum": 10
-        },
-        "sentinel_password": {
-          "title": "Sentinel Password",
-          "description": "The password for Redis Sentinel.",
-          "type": "string",
-          "examples": [
-            "super-secret-password"
-          ]
-        },
-        "route_by_latency": {
-          "title": "Route by Latency",
-          "description": "Whether to route traffic to Redis nodes based on latency.",
-          "type": "boolean",
-          "default": false
-        },
-        "route_randomly": {
-          "title": "Route Randomly",
-          "description": "Whether to randomly route traffic to Redis nodes.",
-          "type": "boolean",
-          "default": false
-        },
-        "dial_timeout": {
-          "title": "Dial Timeout",
-          "description": "The timeout when attempting to connect to Redis. Default or zero means 5s.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": 0
-        },
-        "max_retries": {
-          "title": "Maximum Retries",
-          "description": "The maximum number of retry attempts when connecting to Redis. Default or zero means 3.",
-          "type": "integer",
-          "default": 0
-        },
-        "min_retry_backoff": {
-          "title": "Minimum Retry Backoff",
-          "description": "The minimum backoff duration when retrying connection attempts. Default or zero means 8s.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": 0
-        },
-        "max_retry_backoff": {
-          "title": "Maximum Retry Backoff",
-          "description": "The maximum backoff duration when retrying connection attempts. Default or zero means 512s.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": 0
-        },
-        "pool_size": {
-          "title": "Connection Pool Size",
-          "description": "The number of connections to keep in the Redis connection pool. Default or zero means 10 per logical CPU.",
-          "type": "integer",
-          "default": 0
-        },
-        "min_idle_conns": {
-          "title": "Minimum Idle Connections",
-          "description": "The minimum number of connections to keep in the pool. Defaults to 0, which means no idle connection pool.",
-          "type": "integer",
-          "default": 0
-        },
-        "max_conn_age": {
-          "title": "Maximum Connection Age",
-          "description": "The maximum age of open Redis connections. Default or zero means no limit.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": "0s"
-        },
-        "read_timeout": {
-          "title": "Read Timeout",
-          "description": "The timeout when reading from a Redis node. Default or zero means 3s.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": "0s"
-        },
-        "write_timeout": {
-          "title": "Write Timeout",
-          "description": "The timeout when writing to a Redis node. Default or zero means equivalent to `read_timeout`.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": "0s"
-        },
-        "pool_timeout": {
-          "title": "Pool Timeout",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration"
-        },
-        "idle_timeout": {
-          "title": "Idle Timeout",
-          "description": "The timeout of idle connections to Redis. Default or zero means 5m.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": "0s"
-        },
-        "idle_check_freq": {
-          "title": "Idle Check Frequency",
-          "description": "The time between checks for idle connections to Redis. Default or zero means 1m.",
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json#/$defs/duration",
-          "default": "0s"
-        },
-        "read_only": {
-          "title": "Read-only",
-          "description": "Whether the Redis connection is in read-only mode. See https://redis.io/docs/latest/commands/readonly.",
-          "type": "boolean",
-          "default": false
-        },
-        "tls": {
-          "description": "GRPC TLS configuration",
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "key": {
-              "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/key"
-            },
-            "cert": {
-              "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/cert"
-            },
-            "root_ca": {
-              "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/root_ca"
-            },
-            "client_auth_type": {
-              "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/ClientAuthType"
-            }
-          },
-          "required": [
-            "root_ca"
-          ]
-        }
-      },
-      "$defs": {
-        "duration": {
-          "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
-        }
-      }
+      "$ref": "https://raw.githubusercontent.com/roadrunner-server/redis/refs/heads/master/schema.json"
     },
     "temporal": {
       "$id": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json",
@@ -2273,6 +2469,29 @@
           "description": "Sticky cache size. Sticky workflow execution is the affinity between workflow tasks of a specific workflow execution to a specific worker. The benefit of sticky execution is that the workflow does not have to reconstruct state by replaying history from the beginning. The cache is shared between workers running within same process. This must be called before any worker is started. If not called, the default size of 10K (which may change) will be used.",
           "type": "integer",
           "default": 10000
+        },
+        "worker_heartbeat_interval": {
+          "description": "How often each worker sends a heartbeat to the server, used for worker debugging and observability. If omitted, the SDK default of 60s is used. Values below 1s or above 60s are clamped to that range with a warning.",
+          "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+          "default": "60s"
+        },
+        "interceptors": {
+          "description": "Ordered list of enabled worker interceptor plugin names. When set, only these interceptors are active and applied in the specified order. When omitted, all registered interceptors are applied.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "data_converters": {
+          "description": "Ordered list of enabled custom data converter encodings. When set, only these converters are active and applied in the specified order. When omitted, all registered custom converters are applied. Custom converters are inserted before the default JSON converter in the converter chain.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "namespace": {
           "description": "Namespace for this client to work with.",
@@ -2317,6 +2536,63 @@
         },
         "activities": {
           "$ref": "https://raw.githubusercontent.com/roadrunner-server/pool/refs/heads/master/schema.json"
+        },
+        "external_storage": {
+          "description": "Offloads large payloads to an external store and keeps only references in workflow history. The worker resolves references before payloads reach PHP, and the replay RPC uses the same storage.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "driver": {
+              "description": "Storage driver: `s3` for the built-in S3 driver, or the name of a RoadRunner plugin that provides a storage driver.",
+              "type": "string",
+              "minLength": 1,
+              "default": "s3"
+            },
+            "payload_size_threshold": {
+              "description": "Minimum serialized payload size in bytes to store externally. Set to 0 to use the sdk-go default of 256 KiB.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "s3": {
+              "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/S3"
+            }
+          },
+          "if": {
+            "properties": {
+              "driver": {
+                "const": "s3"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "s3"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "s3"
+              ]
+            }
+          }
+        },
+        "lambda": {
+          "description": "Settings for AWS Lambda mode. Active only when the AWS_LAMBDA_RUNTIME_API environment variable is set.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "graceful_timeout": {
+              "description": "Maximum time each Temporal worker waits for in-flight tasks to finish at the end of an invocation. Must not be negative.",
+              "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+              "default": "5s"
+            },
+            "shutdown_buffer": {
+              "description": "Time reserved before the Lambda invocation deadline to stop workers, drain in-flight tasks, and send the Runtime API response. Must exceed graceful_timeout. Defaults to graceful_timeout plus 1s.",
+              "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+              "default": "6s"
+            }
+          }
         },
         "tls": {
           "description": "Temporal TLS configuration.",
@@ -2388,8 +2664,17 @@
               "type": "string"
             },
             "tag_separator": {
-              "description": "The tag separator allows tags to be appended with a separator. If not specified, tag keys and values are embedded in the stat name directly.",
+              "description": "Separator used to append tags to the metric name when tag_format is not set. If omitted, tags are embedded with dots.",
               "type": "string"
+            },
+            "tag_format": {
+              "description": "Wire format for StatsD tags: datadog (|#key:value), influxdb (,key=value), or graphite (;key=value).",
+              "type": "string",
+              "enum": [
+                "datadog",
+                "influxdb",
+                "graphite"
+              ]
             }
           }
         },
@@ -2418,6 +2703,58 @@
               "type": "string"
             }
           }
+        },
+        "S3": {
+          "description": "Settings for the built-in S3 driver.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bucket"
+          ],
+          "dependentRequired": {
+            "key": [
+              "secret"
+            ],
+            "secret": [
+              "key"
+            ]
+          },
+          "properties": {
+            "driver_name": {
+              "description": "Driver name written into each reference. Use the same name in all clients and workers. Changing this value breaks retrieval of stored payloads.",
+              "type": "string",
+              "default": "aws.s3driver"
+            },
+            "bucket": {
+              "description": "S3 bucket for stored payloads.",
+              "type": "string",
+              "minLength": 1
+            },
+            "region": {
+              "description": "AWS region. If omitted, the default AWS configuration chain supplies the region. Startup fails when no region is found.",
+              "type": "string"
+            },
+            "endpoint": {
+              "description": "Custom S3 endpoint, for example MinIO or LocalStack. Must be an absolute http or https URL.",
+              "type": "string",
+              "pattern": "^https?://[^/]+"
+            },
+            "force_path_style": {
+              "description": "Use path-style addressing. MinIO requires this setting.",
+              "type": "boolean",
+              "default": false
+            },
+            "key": {
+              "description": "Access key ID. Set it with `secret`, or omit both to use the default AWS credentials chain.",
+              "type": "string",
+              "minLength": 1
+            },
+            "secret": {
+              "description": "Secret access key. Set it with `key`.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },
@@ -2430,12 +2767,28 @@
       "additionalProperties": false,
       "properties": {
         "listen": {
-          "description": "The address and port for the RPC server to bind to. Should contain protocol definition (i.e. `tcp://` or `unix://`).",
-          "type": "string",
+          "description": "One or more RPC listen addresses with a protocol prefix (tcp:// or unix://). Defaults to tcp://127.0.0.1:6001 when omitted or empty.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "default": "tcp://127.0.0.1:6001",
-          "minLength": 1,
           "examples": [
-            "tcp://127.0.0.1:6001"
+            "tcp://127.0.0.1:6001",
+            [
+              "tcp://127.0.0.1:6001",
+              "unix:///var/run/rr-rpc.sock"
+            ]
           ]
         }
       }
@@ -2822,22 +3175,39 @@
       ],
       "properties": {
         "address": {
-          "description": "Host and port to listen on (eg.: `127.0.0.1:2114`). To query a plugin, pass its name as a query parameter called `plugin`, e.g. to check the `http` plugin, request `GET http://127.0.0.1:2114/health?plugin=http`. You can query multiple plugins by appending multiple instances of the `plugin` parameter, e.g. `GET http://127.0.0.1:2114/health?plugin=http&plugin=rpc`.",
-          "type": "string",
-          "minLength": 1,
+          "description": "One or more host and port pairs to listen on (e.g. `127.0.0.1:2114`). Supports TCP and filesystem UNIX sockets. Query a plugin with `?plugin=http`, or multiple plugins with `?plugin=http&plugin=rpc`.",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ],
           "examples": [
-            "127.0.0.1:2114"
+            "127.0.0.1:2114",
+            [
+              "127.0.0.1:2114",
+              "[::1]:2114"
+            ]
           ]
         },
         "unavailable_status_code": {
-          "description": "Response HTTP status code if a requested plugin is not ready to handle requests. Valid for both /health and /ready endpoints. Defaults to 503 if undefined or zero.",
+          "description": "Response HTTP status code returned when a checked plugin is unavailable, and by /ready, /readyz, and /jobs during graceful shutdown. The /health and /livez endpoints return 200 during shutdown. Defaults to 503 if undefined or zero.",
           "type": "integer",
           "minimum": 100,
           "maximum": 599,
           "default": 503
         },
         "check_timeout": {
-          "description": "The maximum duration to wait for a complete response from the queried plugin(s), in seconds. Defaults to 60.",
+          "description": "HTTP request and header read timeout for the status server, in seconds. Defaults to 60.",
           "type": "integer",
           "minimum": 1,
           "default": 60

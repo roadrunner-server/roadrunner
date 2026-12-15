@@ -1,6 +1,7 @@
 package rpc
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net"
@@ -10,11 +11,13 @@ import (
 
 	goridgeRpc "github.com/roadrunner-server/goridge/v4/pkg/rpc"
 	rpcPlugin "github.com/roadrunner-server/rpc/v6"
+	"github.com/roadrunner-server/tcplisten"
 	"github.com/spf13/viper"
 )
 
 const (
-	rpcKey string = "rpc.listen"
+	rpcKey           string = "rpc.listen"
+	defaultRPCListen string = "tcp://127.0.0.1:6001"
 	// default envs
 	envDefault = ":-"
 )
@@ -62,7 +65,12 @@ func NewClient(cfg string, flags []string) (*rpc.Client, error) {
 		return nil, errors.New("rpc service not specified in the configuration. Tip: add\n rpc:\n\r listen: rr_rpc_address")
 	}
 
-	conn, err := Dialer(v.GetString(rpcKey))
+	addrs, err := resolveRPCAddresses(v)
+	if err != nil {
+		return nil, err
+	}
+
+	conn, err := dialFirst(addrs)
 	if err != nil {
 		return nil, err
 	}
@@ -70,14 +78,44 @@ func NewClient(cfg string, flags []string) (*rpc.Client, error) {
 	return rpc.NewClientWithCodec(goridgeRpc.NewClientCodec(conn)), nil
 }
 
-// Dialer creates rpc socket Dialer.
-func Dialer(addr string) (net.Conn, error) {
-	dsn := strings.Split(addr, "://")
-	if len(dsn) != 2 {
+func resolveRPCAddresses(v *viper.Viper) ([]string, error) {
+	if !v.IsSet(rpcKey) {
+		if _, isMap := v.Get(rpcPlugin.PluginName).(map[string]any); isMap {
+			return []string{defaultRPCListen}, nil
+		}
 		return nil, errors.New("invalid socket DSN (tcp://:6001, unix://file.sock)")
 	}
 
-	return net.Dial(dsn[0], dsn[1]) //nolint:noctx
+	var listen tcplisten.Addresses
+	if err := v.UnmarshalKey(rpcKey, &listen); err != nil {
+		return nil, err
+	}
+	if listen.IsEmpty() {
+		return []string{defaultRPCListen}, nil
+	}
+	return listen.Slice(), nil
+}
+
+func dialFirst(addresses []string) (net.Conn, error) {
+	var errs []error
+	for _, addr := range addresses {
+		conn, err := Dialer(addr)
+		if err == nil {
+			return conn, nil
+		}
+		errs = append(errs, err)
+	}
+	return nil, errors.Join(errs...)
+}
+
+// Dialer creates rpc socket Dialer.
+func Dialer(addr string) (net.Conn, error) {
+	network, target, ok := strings.Cut(addr, "://")
+	if !ok || strings.Contains(target, "://") {
+		return nil, errors.New("invalid socket DSN (tcp://:6001, unix://file.sock)")
+	}
+
+	return new(net.Dialer).DialContext(context.Background(), network, target)
 }
 
 func parseFlag(flag string) (string, string, error) {

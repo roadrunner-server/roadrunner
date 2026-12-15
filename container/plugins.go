@@ -2,18 +2,20 @@ package container
 
 import (
 	"github.com/roadrunner-server/amqp/v6"
+	"github.com/roadrunner-server/amqp1/v6"
 	appLogger "github.com/roadrunner-server/app-logger/v6"
 	"github.com/roadrunner-server/beanstalk/v6"
 	"github.com/roadrunner-server/boltdb/v6"
 	"github.com/roadrunner-server/centrifuge/v6"
+	"github.com/roadrunner-server/compression/v6"
 	"github.com/roadrunner-server/fileserver/v6"
 	gps "github.com/roadrunner-server/google-pub-sub/v6"
 	grpcPlugin "github.com/roadrunner-server/grpc/v6"
-	"github.com/roadrunner-server/gzip/v6"
 	"github.com/roadrunner-server/headers/v6"
 	httpPlugin "github.com/roadrunner-server/http/v6"
 	"github.com/roadrunner-server/informer/v6"
 	"github.com/roadrunner-server/jobs/v6"
+	"github.com/roadrunner-server/jwt/v6"
 	"github.com/roadrunner-server/kafka/v6"
 	"github.com/roadrunner-server/kv/v6"
 	"github.com/roadrunner-server/lock/v6"
@@ -37,7 +39,6 @@ import (
 	"github.com/roadrunner-server/sqs/v6"
 	"github.com/roadrunner-server/static/v6"
 	"github.com/roadrunner-server/status/v6"
-	"github.com/roadrunner-server/zstd/v6"
 	rrt "github.com/temporalio/roadrunner-temporal/v6"
 )
 
@@ -69,6 +70,7 @@ func Plugins() []any { //nolint:funlen
 		// ========= JOBS bundle
 		&jobs.Plugin{},
 		&amqp.Plugin{},
+		&amqp1.Plugin{},
 		&sqs.Plugin{},
 		&nats.Plugin{},
 		&kafka.Plugin{},
@@ -82,12 +84,12 @@ func Plugins() []any { //nolint:funlen
 		&static.Plugin{},
 		&headers.Plugin{},
 		&status.Plugin{},
-		&gzip.Plugin{},
-		&zstd.Plugin{},
+		&compression.Plugin{},
 		&prometheus.Plugin{},
 		&send.Plugin{},
 		&proxyIP.Plugin{},
 		&ratelimiter.Plugin{},
+		&jwt.Plugin{},
 		&rrOtel.Plugin{},
 		&fileserver.Plugin{},
 		// ===================
@@ -99,10 +101,10 @@ func Plugins() []any { //nolint:funlen
 		&memory.Plugin{},
 		//  KV + Jobs
 		&boltdb.Plugin{},
+		&redis.Plugin{},
 		//  ============== KV
 		&kv.Plugin{},
 		&memcached.Plugin{},
-		&redis.Plugin{},
 		//  ==============
 		// temporal plugin
 		&rrt.Plugin{},

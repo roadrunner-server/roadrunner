@@ -23,12 +23,12 @@ It supports running as a service with the ability to extend its functionality on
 # Features
 
 **RoadRunner** features a range of plugins, including `HTTP(S)/2/3` and `fCGI` servers that are compatible with PSR-7/PSR-17 standards. This is just one of its many capabilities. It serves as an effective alternative to the traditional Nginx+FPM setup, providing improved performance and more flexibility. Its extensive plugin options go far beyond just `HTTP(S)/2/3` and `fCGI` servers, offering a broad range of functionalities:
-- Queue drivers: RabbitMQ, Kafka, SQS, Beanstalk, NATS, In-Memory.
+- Queue drivers include [AMQP 0.9.1](https://github.com/roadrunner-server/amqp) for RabbitMQ, [AMQP 1.0](https://github.com/roadrunner-server/amqp1) for ActiveMQ Artemis and RabbitMQ 4.x, Kafka, SQS, Beanstalk, NATS and in-memory queues.
 - KV drivers: Redis, Memcached, BoltDB, In-Memory.
 - OpenTelemetry protocol support (`gRPC`, `http`, `jaeger`).
 - [Workflow engine](https://github.com/temporalio/sdk-php) via [Temporal](https://temporal.io).
 - `gRPC` server. For increased speed, the `protobuf` extension can be used.
-- `HTTP(S)/2/3` and `fCGI` servers features **automatic TLS management**, **103 Early Hints** support and middleware like: Static, Headers, gzip, prometheus (metrics), send (x-sendfile), OTEL, proxy_ip_parser, etc.
+- `HTTP(S)/2/3` and `fCGI` servers support **automatic TLS management**, **103 Early Hints**, and middleware for static files, headers, [response compression](https://github.com/roadrunner-server/compression) (Zstandard, Brotli and gzip), metrics, X-Sendfile, OpenTelemetry and proxy IP parsing.
 - Embedded distribute lock plugin which manages access to shared resources.
 - Metrics server (you might easily expose your own).
 - WebSockets and Broadcast via [Centrifugo](https://centrifugal.dev) server.
@@ -53,10 +53,10 @@ OSX, Linux, FreeBSD, and Windows. Instructions for using these binaries are on t
 
 ## Docker:
 
-Use `ghcr.io/roadrunner-server/roadrunner:3.0.0` to copy the RoadRunner binary into your application image. See the [image tags](https://github.com/roadrunner-server/roadrunner/pkgs/container/roadrunner).
+Use `ghcr.io/roadrunner-server/roadrunner:3.5.0` to copy the RoadRunner binary into your application image. See the [image tags](https://github.com/roadrunner-server/roadrunner/pkgs/container/roadrunner).
 
 ```dockerfile
-FROM ghcr.io/roadrunner-server/roadrunner:3.0.0 AS roadrunner
+FROM ghcr.io/roadrunner-server/roadrunner:3.5.0 AS roadrunner
 FROM php:8.3-cli
 
 COPY --from=roadrunner /usr/bin/rr /usr/local/bin/rr
@@ -87,8 +87,15 @@ Server binary will be available at the root of your project.
 ## Installation option for the Debian-derivatives (Ubuntu, Mint, MX, etc)
 
 ```bash
-wget https://github.com/roadrunner-server/roadrunner/releases/download/v3.0.0/roadrunner-3.0.0-linux-amd64.deb
-sudo dpkg -i roadrunner-3.0.0-linux-amd64.deb
+wget https://github.com/roadrunner-server/roadrunner/releases/download/v3.5.0/roadrunner-3.5.0-linux-amd64.deb
+sudo dpkg -i roadrunner-3.5.0-linux-amd64.deb
+```
+
+## Installation option for the RPM-based distributions (Fedora, RHEL, Rocky, Alma, openSUSE, etc)
+
+```bash
+wget https://github.com/roadrunner-server/roadrunner/releases/download/v3.5.0/roadrunner-3.5.0-linux-amd64.rpm
+sudo rpm -i roadrunner-3.5.0-linux-amd64.rpm
 ```
 
 ## Download the latest release via curl:
@@ -184,7 +191,7 @@ by [Spiral Scout](https://spiralscout.com).
 
 ## Releases
 
-[Release Please](https://github.com/googleapis/release-please) updates a release PR on `master` from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). It updates `CHANGELOG.md` and `.release-please-manifest.json`. Merge the release PR to create the tag and GitHub release. The release workflows then build the binaries, Debian packages, gRPC compiler, and container images. Re-run failed jobs if a build fails.
+[Release Please](https://github.com/googleapis/release-please) updates a release PR on `master` from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). It updates `CHANGELOG.md` and `.release-please-manifest.json`. Merge the release PR to create the tag and GitHub release. The release workflows then build the binaries, Debian and RPM packages, gRPC compiler, and container images. Re-run failed jobs if a build fails.
 
 For stable releases, the release workflow uses `wingetcreate` to submit the new version to [winget-pkgs](https://github.com/microsoft/winget-pkgs).
 
