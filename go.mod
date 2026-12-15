@@ -9,6 +9,7 @@ require (
 	github.com/joho/godotenv v1.5.1
 	github.com/olekukonko/tablewriter v1.1.5
 	github.com/roadrunner-server/amqp/v6 v6.1.0
+	github.com/roadrunner-server/amqp1/v6 v6.0.0-20261215125955-ec3ddfbf9f7f
 	github.com/roadrunner-server/api-go/v6 v6.1.0
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0
 	github.com/roadrunner-server/app-logger/v6 v6.0.0
@@ -66,6 +67,7 @@ require (
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	cloud.google.com/go/iam v1.15.1 // indirect
 	cloud.google.com/go/pubsub/v2 v2.9.0 // indirect
+	github.com/Azure/go-amqp v1.7.0 // indirect
 	github.com/MicahParks/jwkset v0.13.0 // indirect
 	github.com/MicahParks/keyfunc/v3 v3.9.2 // indirect
 	github.com/andybalholm/brotli v1.3.0 // indirect

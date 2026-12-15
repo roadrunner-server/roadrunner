@@ -19,6 +19,9 @@
     "amqp": {
       "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp/refs/heads/master/schema.json#/definitions/driver"
     },
+    "amqp1": {
+      "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp1/refs/heads/master/schema.json#/definitions/driver"
+    },
     "beanstalk": {
       "$id": "https://raw.githubusercontent.com/roadrunner-server/beanstalk/refs/heads/master/schema.json",
       "$schema": "https://json-schema.org/draft/2019-09/schema",
@@ -1670,6 +1673,9 @@
               "oneOf": [
                 {
                   "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp/refs/heads/master/schema.json#/definitions/pipeline"
+                },
+                {
+                  "$ref": "https://raw.githubusercontent.com/roadrunner-server/amqp1/refs/heads/master/schema.json#/definitions/pipeline"
                 },
                 {
                   "$ref": "https://raw.githubusercontent.com/roadrunner-server/beanstalk/refs/heads/master/schema.json#/definitions/pipeline"
