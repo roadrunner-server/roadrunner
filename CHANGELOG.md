@@ -2,14 +2,16 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
-## [3.5.1](https://github.com/roadrunner-server/roadrunner/compare/v3.5.0...v3.5.1) (2026-12-23)
+## 3.5.1 (2026-12-23)
 
+### 🎯 Core
 
-### Bug Fixes
+- 📦 **Bundled plugins and Go dependencies**: Update `http` (`v6.2.3`), `fileserver` (`v6.2.1`), `kafka` (`v6.2.1`), `sqs` (`v6.0.4`), `google-pub-sub` (`v6.0.3`), `otel` (`v6.0.2`), `config` (`v6.0.2`), `server` (`v6.2.1`), and `nats` (`v6.0.4`). Transitive updates include `quic-go` `v0.67.0`, `valyala/fasthttp` `v1.84.0`, `twmb/franz-go` `v1.22.5`, `pierrec/lz4/v4` `v4.2.0`, `aws-sdk-go-v2` `v1.51.2`, `aws-sdk-go-v2/service/sqs` `v1.55.3`, `cloud.google.com/go/pubsub/v2` `v2.10.0`, `grpc-ecosystem/grpc-gateway/v2` `v2.35.0`, `mholt/acmez/v3` `v3.2.0`, `go-viper/mapstructure/v2` `v2.6.0`, `spf13/cast` `v1.11.0`, `cenkalti/backoff/v7` `v7.1.0`, `golang.org/x/crypto` `v0.62.0`, and `go-jose/v4` `v4.1.9`. See [PR #2507](https://github.com/roadrunner-server/roadrunner/pull/2507).
+- 📦 **WinGet release automation**: Submit the `SpiralScout.RoadRunner` WinGet manifest automatically when a stable release publishes. See [PR #2459](https://github.com/roadrunner-server/roadrunner/pull/2459).
 
-* **deps:** update memory and bundled plugins for v3.5.1 ([cc07a7a](https://github.com/roadrunner-server/roadrunner/commit/cc07a7aa2a72993459d216d6d5d66b94df8a3b63))
-* **deps:** update memory and bundled plugins for v3.5.1 ([cc07a7a](https://github.com/roadrunner-server/roadrunner/commit/cc07a7aa2a72993459d216d6d5d66b94df8a3b63))
-* **deps:** update memory and bundled plugins for v3.5.1 ([722e193](https://github.com/roadrunner-server/roadrunner/commit/722e1930dace06ff72e1faf2006ac4b66c17a0c1))
+### 📦 `memory` driver
+
+- 🐛 **KV memory 1-second TTL expiration**: `memory` (`v6.0.3`) replaces per-key ticker goroutines with `time.Time` deadlines and `time.AfterFunc` timers to keep sub-second `time.Duration` precision in `Set` and `MExpire`. Items with a 1-second RFC 3339 TTL now expire on time. When the remaining TTL is zero or negative, the driver deletes any existing key and skips storage. `MExpire` preserves stored values. See [KV memory docs](https://github.com/roadrunner-server/docs/blob/master/kv/memory.md#expiration), [BUG #2502](https://github.com/roadrunner-server/roadrunner/issues/2502), [PR #2507](https://github.com/roadrunner-server/roadrunner/pull/2507), [memory PR #282](https://github.com/roadrunner-server/memory/pull/282), and [docs PR #107](https://github.com/roadrunner-server/docs/pull/107).
 
 ## 3.5.0 (2026-12-15)
 
