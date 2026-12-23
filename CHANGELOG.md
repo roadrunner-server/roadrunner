@@ -2,6 +2,15 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.5.1](https://github.com/roadrunner-server/roadrunner/compare/v3.5.0...v3.5.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update memory and bundled plugins for v3.5.1 ([cc07a7a](https://github.com/roadrunner-server/roadrunner/commit/cc07a7aa2a72993459d216d6d5d66b94df8a3b63))
+* **deps:** update memory and bundled plugins for v3.5.1 ([cc07a7a](https://github.com/roadrunner-server/roadrunner/commit/cc07a7aa2a72993459d216d6d5d66b94df8a3b63))
+* **deps:** update memory and bundled plugins for v3.5.1 ([722e193](https://github.com/roadrunner-server/roadrunner/commit/722e1930dace06ff72e1faf2006ac4b66c17a0c1))
+
 ## 3.5.0 (2026-12-15)
 
 ### 🎯 Core
