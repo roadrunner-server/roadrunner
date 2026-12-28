@@ -43,7 +43,7 @@ require (
 	github.com/roadrunner-server/prometheus/v6 v6.0.0
 	github.com/roadrunner-server/protoreg/v6 v6.0.0
 	github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1
-	github.com/roadrunner-server/rate-limiter/v6 v6.0.0
+	github.com/roadrunner-server/rate-limiter/v6 v6.0.1
 	github.com/roadrunner-server/redis/v6 v6.1.1
 	github.com/roadrunner-server/resetter/v6 v6.0.0
 	github.com/roadrunner-server/rpc/v6 v6.1.0

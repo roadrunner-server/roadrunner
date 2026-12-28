@@ -383,8 +383,8 @@ github.com/roadrunner-server/protoreg/v6 v6.0.0 h1:Q4Y7CnwT7zG9oME6TvB9OzXw7jF+s
 github.com/roadrunner-server/protoreg/v6 v6.0.0/go.mod h1:Kxab4tgL2bmbNEgqd8xKRl2FjQA5VTcOc3D40e1af4k=
 github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1 h1:4Tt7yZxcyiaC/zq0XF2zqilAFNFWGWAgdYZ70JmwW24=
 github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1/go.mod h1:O2zkBh1zEQlBigkjQTcioS2ZK891hEzkTiz5C/r4Twg=
-github.com/roadrunner-server/rate-limiter/v6 v6.0.0 h1:qNqg+ChTtuvPIE63xOwm460ZESIb6/FxydTM2uIRPg4=
-github.com/roadrunner-server/rate-limiter/v6 v6.0.0/go.mod h1:GOzVboOHr7QOj0thKuLuL4YDj/srylwZkah35a6aOXc=
+github.com/roadrunner-server/rate-limiter/v6 v6.0.1 h1:z+Z8nUCmVoXq0Pf44zWj1LsdhTK0LeqZjb/D44RmVn8=
+github.com/roadrunner-server/rate-limiter/v6 v6.0.1/go.mod h1:Xz5SpX4QVfkkgDgaLDkfM7RzDisbuoJmjmLIzv2hkW4=
 github.com/roadrunner-server/redis/v6 v6.1.1 h1:UHuoJhQRkSQwNqB4d/Ms8bwtKuUd3TPNSvXhTiMyBM4=
 github.com/roadrunner-server/redis/v6 v6.1.1/go.mod h1:KGSw1MivlFK+hhHsL7BN+PZphl1OVyLBwMC1LLd/Ahg=
 github.com/roadrunner-server/resetter/v6 v6.0.0 h1:EIsV+ycJ1309CoyO1NcSNKGzbeRnIhGsQaVP30XxQh0=
