@@ -378,8 +378,8 @@ github.com/roadrunner-server/jwt/v6 v6.0.1 h1:vViaA4x0kv0ueuzk9cwBtarw4DI+tVKAwc
 github.com/roadrunner-server/jwt/v6 v6.0.1/go.mod h1:AqJOMIqCD1iKUuKmDPuhJ5HYfyv0LxKzLn6v/mF0u6c=
 github.com/roadrunner-server/kafka/v6 v6.2.1 h1:HolcgOCyua6kJ2oj3llpTli+YLf+tFGHnHPzq2QiMtg=
 github.com/roadrunner-server/kafka/v6 v6.2.1/go.mod h1:RHxqbinamQd0D9bec3K282y43X8GvRXd5fv9Yf25/Hw=
-github.com/roadrunner-server/kv/v6 v6.0.0 h1:Yq17dowqXEmz+usDXIar1DG/o398ERbkRDl1+c5iphQ=
-github.com/roadrunner-server/kv/v6 v6.0.0/go.mod h1:zfljBVud7f2LMCgEjghePTpzqm5QS4UpjIHI4kFrBO8=
+github.com/roadrunner-server/kv/v6 v6.0.1 h1:yHR7TdBYwmYZaWxya4LVczi2PNxQUsO/Tctkln+Nr3k=
+github.com/roadrunner-server/kv/v6 v6.0.1/go.mod h1:6XQ1z2xKePen2WZ9NV9+WZS1WLD5ar0TaLHRiHr1/GY=
 github.com/roadrunner-server/lock/v6 v6.0.0 h1:q0+2Egm1/oO/8OFBYgBUt/gyKx4LeIWE4dp41skxWhU=
 github.com/roadrunner-server/lock/v6 v6.0.0/go.mod h1:X04athH81MWPU+zo1PJN+UrMvmkB6D1UqDN3taXEKog=
 github.com/roadrunner-server/logger/v6 v6.0.1 h1:7X5iBGQyDigxSiu/yYRlhBdOmDXk0riWW1hRdaPFo/s=
