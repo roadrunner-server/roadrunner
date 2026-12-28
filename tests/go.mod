@@ -117,7 +117,7 @@ require (
 	github.com/opencontainers/runtime-spec v1.3.0 // indirect
 	github.com/pandatix/go-abnf v0.6.0 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
-	github.com/petermattis/goid v0.0.0-20261202000921-637b57f4e54c // indirect
+	github.com/petermattis/goid v0.0.0-20261222111400-54e79c568818 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
 	github.com/pierrec/lz4/v4 v4.2.0 // indirect
 	github.com/pires/go-proxyproto v0.16.0 // indirect
@@ -159,7 +159,7 @@ require (
 	github.com/roadrunner-server/pool/v2 v2.1.0 // indirect
 	github.com/roadrunner-server/priority_queue v1.2.0 // indirect
 	github.com/roadrunner-server/prometheus/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/protoreg/v6 v6.0.0 // indirect
+	github.com/roadrunner-server/protoreg/v6 v6.0.1 // indirect
 	github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1 // indirect
 	github.com/roadrunner-server/rate-limiter/v6 v6.0.0 // indirect
 	github.com/roadrunner-server/redis/v6 v6.1.1 // indirect

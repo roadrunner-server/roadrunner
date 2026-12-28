@@ -267,8 +267,8 @@ github.com/pandatix/go-abnf v0.6.0 h1:Gg27skT9vWVrBpVdUjIt23tGAG8hBAn0K5fQGGGzs6
 github.com/pandatix/go-abnf v0.6.0/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
-github.com/petermattis/goid v0.0.0-20261202000921-637b57f4e54c h1:HW1O8Wud46UasqJHWfz8Qkp6o+0fKIxrJjoSyuzXsHU=
-github.com/petermattis/goid v0.0.0-20261202000921-637b57f4e54c/go.mod h1:pxMtw7cyUw6B2bRH0ZBANSPg+AoSud1I1iyJHI69jH4=
+github.com/petermattis/goid v0.0.0-20261222111400-54e79c568818 h1:fOUVRCCjNvGmLciv8b99Xbb5PZXCG+Vv+s8Y1Z5Swhk=
+github.com/petermattis/goid v0.0.0-20261222111400-54e79c568818/go.mod h1:pxMtw7cyUw6B2bRH0ZBANSPg+AoSud1I1iyJHI69jH4=
 github.com/philhofer/fwd v1.2.1 h1:UtpS73q8bFgy/yH3gCq8LSNvj5gv/FowNOiWZa7uKwQ=
 github.com/philhofer/fwd v1.2.1/go.mod h1:RqIHx9QI14HlwKwm98g9Re5prTQ6LdeRQn+gXJFxsJM=
 github.com/pierrec/lz4/v4 v4.2.0 h1:2H7H6la+rnH1saHFGCLfLrBebIki/TENdfOSCJwu21Y=
@@ -379,8 +379,8 @@ github.com/roadrunner-server/priority_queue v1.2.0 h1:d886ba17GnE2WQ8NI+bwPNpyyq
 github.com/roadrunner-server/priority_queue v1.2.0/go.mod h1:sjFW0tQK3NSdiPFmuUty0fMydHGg50YoMjfN/EpZIdw=
 github.com/roadrunner-server/prometheus/v6 v6.0.0 h1:q0N6wx21YqtZXmZyLRIoCKtseEYCh6AncSrLyyj+qEg=
 github.com/roadrunner-server/prometheus/v6 v6.0.0/go.mod h1:+AjN1a4Q3GHzzJn93h0Pj7DCLAo2dgSyWwZsOXW65kQ=
-github.com/roadrunner-server/protoreg/v6 v6.0.0 h1:Q4Y7CnwT7zG9oME6TvB9OzXw7jF+sK4Tc+yipO2AufI=
-github.com/roadrunner-server/protoreg/v6 v6.0.0/go.mod h1:Kxab4tgL2bmbNEgqd8xKRl2FjQA5VTcOc3D40e1af4k=
+github.com/roadrunner-server/protoreg/v6 v6.0.1 h1:k1n72hM+8WP3FhsKKqGWQUAUM9j18GTRQU2jF159ERU=
+github.com/roadrunner-server/protoreg/v6 v6.0.1/go.mod h1:qlhK61HMisALNblmStIO8mEMUk87hzMjhPCmF6tYPSg=
 github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1 h1:4Tt7yZxcyiaC/zq0XF2zqilAFNFWGWAgdYZ70JmwW24=
 github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1/go.mod h1:O2zkBh1zEQlBigkjQTcioS2ZK891hEzkTiz5C/r4Twg=
 github.com/roadrunner-server/rate-limiter/v6 v6.0.0 h1:qNqg+ChTtuvPIE63xOwm460ZESIb6/FxydTM2uIRPg4=
