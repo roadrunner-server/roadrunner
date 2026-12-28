@@ -338,8 +338,8 @@ github.com/roadrunner-server/api-go/v6 v6.1.0 h1:kFgtRcHEqP0sMoEHoowy/7sfcIcKtmx
 github.com/roadrunner-server/api-go/v6 v6.1.0/go.mod h1:UceM+mFs0NIS8uIN1zKAZODTsdttlW3vGlMre8F7qrI=
 github.com/roadrunner-server/api-plugins/v6 v6.0.0 h1:a8s4271vIeN+p7jXi+zsXjjjBPAuQ53Ki9Vf/BBEOyk=
 github.com/roadrunner-server/api-plugins/v6 v6.0.0/go.mod h1:2v4yUK5Kvbvq8C3IkDoBkuamq9h+7i/JLjyf7k1j5JM=
-github.com/roadrunner-server/app-logger/v6 v6.0.0 h1:HVAxJiC7pvJrRvoBCE6a581vcEI9lLhjmACWaNVNxyY=
-github.com/roadrunner-server/app-logger/v6 v6.0.0/go.mod h1:0bjyvLx2LHqtNsaBKW44+bu+Lr33OShYgWoUQMPmSJ8=
+github.com/roadrunner-server/app-logger/v6 v6.0.1 h1:KvKQg09IX2ofkHi+pAjsFoaAHCwr8DHJ5iarjuDmmWs=
+github.com/roadrunner-server/app-logger/v6 v6.0.1/go.mod h1:lnMe3qWYMMqOaRM1RIZALIyUxZfTvEfFnBniPVoif84=
 github.com/roadrunner-server/beanstalk/v6 v6.0.2 h1:syZDwL9PN6Q3EwyBT5JD/W2e7X8tnFOE00rha3n9wFI=
 github.com/roadrunner-server/beanstalk/v6 v6.0.2/go.mod h1:8wWK1HUReYAWefYufdpNmjBLzhJdemKPcglUKLWx9uc=
 github.com/roadrunner-server/boltdb/v6 v6.0.2 h1:S0UStfZMPKdPJIFCnVzVy3lQ1RmPCcFWLHYXKOIdwbo=
