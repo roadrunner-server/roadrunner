@@ -10,7 +10,7 @@ require (
 	github.com/olekukonko/tablewriter v1.1.5
 	github.com/roadrunner-server/amqp/v6 v6.1.0
 	github.com/roadrunner-server/amqp1/v6 v6.1.0
-	github.com/roadrunner-server/api-go/v6 v6.1.0
+	github.com/roadrunner-server/api-go/v6 v6.1.1
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0
 	github.com/roadrunner-server/app-logger/v6 v6.0.0
 	github.com/roadrunner-server/beanstalk/v6 v6.0.2

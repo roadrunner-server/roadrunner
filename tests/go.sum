@@ -311,8 +311,8 @@ github.com/roadrunner-server/amqp/v6 v6.1.0 h1:V5csILhnsbn/CYIaZdmOdKYdu/8k3NG0C
 github.com/roadrunner-server/amqp/v6 v6.1.0/go.mod h1:U58sJJzbimh2S3NPFLapw8QEv4XhdBfN8BdGav0hFdY=
 github.com/roadrunner-server/amqp1/v6 v6.1.0 h1:qFN7agljuWv6LHjn/EnQ4ayzl0LHrVhhiw7RJE8oSoQ=
 github.com/roadrunner-server/amqp1/v6 v6.1.0/go.mod h1:ICvpE5kJsFfAZm/Ix9TapUjTXpTtOA+Zb/GAs5s4P/4=
-github.com/roadrunner-server/api-go/v6 v6.1.0 h1:kFgtRcHEqP0sMoEHoowy/7sfcIcKtmxdA2J1mTbS4qg=
-github.com/roadrunner-server/api-go/v6 v6.1.0/go.mod h1:UceM+mFs0NIS8uIN1zKAZODTsdttlW3vGlMre8F7qrI=
+github.com/roadrunner-server/api-go/v6 v6.1.1 h1:V742DcQPNa/Ug66q10Z6KAn0F9nQSjCAB/WjoJcxmPU=
+github.com/roadrunner-server/api-go/v6 v6.1.1/go.mod h1:4sIdKDPaqH4tXFTBzqM211ihexST9uhwLCRxu+2W4pU=
 github.com/roadrunner-server/api-plugins/v6 v6.0.0 h1:a8s4271vIeN+p7jXi+zsXjjjBPAuQ53Ki9Vf/BBEOyk=
 github.com/roadrunner-server/api-plugins/v6 v6.0.0/go.mod h1:2v4yUK5Kvbvq8C3IkDoBkuamq9h+7i/JLjyf7k1j5JM=
 github.com/roadrunner-server/app-logger/v6 v6.0.0 h1:HVAxJiC7pvJrRvoBCE6a581vcEI9lLhjmACWaNVNxyY=
