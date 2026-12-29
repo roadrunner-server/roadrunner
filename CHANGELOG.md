@@ -2,6 +2,15 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
+## [3.6.0](https://github.com/roadrunner-server/roadrunner/compare/v3.5.1...v3.6.0) (2026-12-29)
+
+
+### Features
+
+* **deps:** update bundled plugins and config schemas for v3.6.0 ([3358c15](https://github.com/roadrunner-server/roadrunner/commit/3358c1563e1eadc85001402f563de05bff160106))
+* **deps:** update bundled plugins and config schemas for v3.6.0 ([3358c15](https://github.com/roadrunner-server/roadrunner/commit/3358c1563e1eadc85001402f563de05bff160106))
+* **deps:** update bundled plugins and config schemas for v3.6.0 ([2ff3e5c](https://github.com/roadrunner-server/roadrunner/commit/2ff3e5c87b29ec40470e875b0d4cafaf88faf01a))
+
 ## 3.5.1 (2026-12-23)
 
 ### 🎯 Core
