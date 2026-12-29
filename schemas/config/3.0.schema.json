@@ -1914,6 +1914,26 @@
                       "description": "Maximum interval without a completed consumer poll while partitions are assigned before health checks report the consumer as stalled. Disabled when unset or 0.",
                       "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration"
                     },
+                    "retry_on_fail": {
+                      "description": "Bounded in-memory retries for protocol-level Nack failures. Disabled when unset.",
+                      "type": "object",
+                      "required": [
+                        "max_retries"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "max_retries": {
+                          "description": "Maximum number of retries after the initial failure.",
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "delay": {
+                          "description": "Delay before each retry. Minimum is 100ms.",
+                          "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
+                          "default": "5s"
+                        }
+                      }
+                    },
                     "consumer_offset": {
                       "$ref": "https://raw.githubusercontent.com/roadrunner-server/kafka/refs/heads/master/schema.json#/definitions/Offset"
                     },
@@ -2468,12 +2488,18 @@
         "cache_size": {
           "description": "Sticky cache size. Sticky workflow execution is the affinity between workflow tasks of a specific workflow execution to a specific worker. The benefit of sticky execution is that the workflow does not have to reconstruct state by replaying history from the beginning. The cache is shared between workers running within same process. This must be called before any worker is started. If not called, the default size of 10K (which may change) will be used.",
           "type": "integer",
+          "minimum": 0,
           "default": 10000
         },
         "worker_heartbeat_interval": {
-          "description": "How often each worker sends a heartbeat to the server, used for worker debugging and observability. If omitted, the SDK default of 60s is used. Values below 1s or above 60s are clamped to that range with a warning.",
+          "description": "How often each worker sends a heartbeat to the server, used for worker debugging and observability. If omitted, the SDK default of 60s is used. Non-zero values below 1s or above 60s are clamped to that range with a warning.",
           "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
           "default": "60s"
+        },
+        "disable_activity_workers": {
+          "description": "Disable activity and Nexus workers so this RoadRunner instance runs only workflow workers.",
+          "type": "boolean",
+          "default": false
         },
         "interceptors": {
           "description": "Ordered list of enabled worker interceptor plugin names. When set, only these interceptors are active and applied in the specified order. When omitted, all registered interceptors are applied.",
@@ -2507,25 +2533,33 @@
                 "driver": {
                   "description": "The Prometheus driver.",
                   "type": "string",
-                  "enum": [
-                    "prometheus"
-                  ]
+                  "const": "prometheus"
                 },
                 "prometheus": {
                   "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/Prometheus"
+                },
+                "address": {
+                  "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/Prometheus/properties/address"
+                },
+                "type": {
+                  "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/Prometheus/properties/type"
+                },
+                "prefix": {
+                  "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/Prometheus/properties/prefix"
                 }
               }
             },
             {
               "type": "object",
               "additionalProperties": false,
+              "required": [
+                "driver"
+              ],
               "properties": {
                 "driver": {
                   "description": "The Statsd driver.",
                   "type": "string",
-                  "enum": [
-                    "statsd"
-                  ]
+                  "const": "statsd"
                 },
                 "statsd": {
                   "$ref": "https://raw.githubusercontent.com/temporalio/roadrunner-temporal/refs/heads/master/schema.json#/$defs/Statsd"
@@ -2597,10 +2631,15 @@
         "tls": {
           "description": "Temporal TLS configuration.",
           "type": "object",
-          "required": [
-            "key",
-            "cert"
-          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "key": [
+              "cert"
+            ],
+            "cert": [
+              "key"
+            ]
+          },
           "properties": {
             "key": {
               "$ref": "https://raw.githubusercontent.com/roadrunner-server/http/refs/heads/master/schema.json#/$defs/SSL/properties/key"
@@ -2617,6 +2656,11 @@
             "server_name": {
               "description": "ServerName is used to verify the hostname on the returned certificates unless InsecureSkipVerify is given. It is also included in the client's handshake to support virtual hosting unless it is an IP address.",
               "type": "string"
+            },
+            "use_h2c": {
+              "description": "Enable TLS without mTLS client certificates.",
+              "type": "boolean",
+              "default": false
             }
           }
         }
@@ -2638,13 +2682,14 @@
               "type": "string"
             },
             "flush_interval": {
-              "description": "The maximum interval between sending packets.",
+              "description": "The maximum interval between sending packets. Defaults to 300ms when omitted or zero.",
               "$ref": "https://raw.githubusercontent.com/roadrunner-server/roadrunner/refs/heads/master/schemas/config/3.0.schema.json#/definitions/Duration",
-              "default": "1s"
+              "default": "300ms"
             },
             "flush_bytes": {
               "description": "The maximum UDP packet size you wish to send. Defaults to 1432 bytes if zero or undefined, which is considered safe for local traffic.",
               "type": "integer",
+              "minimum": 0,
               "default": 1432
             },
             "tags": {
