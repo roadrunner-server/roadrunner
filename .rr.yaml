@@ -169,6 +169,11 @@ temporal:
   # Default: 60s
   # worker_heartbeat_interval: 60s
 
+  # Disable activity and Nexus workers so this RoadRunner instance runs only workflow workers.
+  #
+  # Default: false
+  # disable_activity_workers: false
+
   # Ordered list of enabled worker interceptor plugin names. Omit to apply all registered interceptors.
   #
   # interceptors: [ "otel" ]
@@ -214,8 +219,8 @@ temporal:
     #  prefix: "samples"
     #
     #  # Flush interval is the maximum interval for sending packets.
-    #  # Optional, default: 1s
-    #  flush_interval: 1s
+    #  # Optional, default: 300ms
+    #  flush_interval: 300ms
     #
     #  # Flush bytes specifies the maximum udp packet size you wish to send.
     #  # If flush_bytes is unspecified, it defaults to 1432 bytes, which is
@@ -267,6 +272,11 @@ temporal:
     #
     # Default: hostname
     server_name: "tls-sample"
+
+    # Enable TLS without mTLS client certificates.
+    #
+    # Default: false
+    # use_h2c: false
 
   # Activities pool settings.
   #
@@ -1919,6 +1929,13 @@ jobs:
           #
           # Optional, default: 0 (disabled).
           # max_poll_interval: 30s
+
+          # Bounded in-memory retries for protocol-level Nack failures.
+          #
+          # Optional, disabled when unset.
+          # retry_on_fail:
+          #   max_retries: 3
+          #   delay: 5s
 
         # group_options sets the consumer group for the client to join and consume in.
         # This option is required if using any other group options.

@@ -9,19 +9,19 @@ require (
 	github.com/roadrunner-server/api-go/v6 v6.1.1
 	github.com/roadrunner-server/compression/v6 v6.0.0
 	github.com/roadrunner-server/config/v6 v6.0.2
-	github.com/roadrunner-server/endure/v2 v2.7.2
+	github.com/roadrunner-server/endure/v2 v2.7.3
 	github.com/roadrunner-server/goridge/v4 v4.0.2
-	github.com/roadrunner-server/grpc/v6 v6.1.1
-	github.com/roadrunner-server/http/v6 v6.2.3
-	github.com/roadrunner-server/informer/v6 v6.0.1
-	github.com/roadrunner-server/jobs/v6 v6.2.0
-	github.com/roadrunner-server/memory/v6 v6.0.3
-	github.com/roadrunner-server/otel/v6 v6.0.2
-	github.com/roadrunner-server/resetter/v6 v6.0.0
+	github.com/roadrunner-server/grpc/v6 v6.1.2
+	github.com/roadrunner-server/http/v6 v6.2.4
+	github.com/roadrunner-server/informer/v6 v6.0.2
+	github.com/roadrunner-server/jobs/v6 v6.2.1
+	github.com/roadrunner-server/memory/v6 v6.0.4
+	github.com/roadrunner-server/otel/v6 v6.0.3
+	github.com/roadrunner-server/resetter/v6 v6.0.1
 	github.com/roadrunner-server/roadrunner/v3 v3.5.1
-	github.com/roadrunner-server/rpc/v6 v6.1.0
-	github.com/roadrunner-server/server/v6 v6.2.1
-	github.com/roadrunner-server/static/v6 v6.0.0
+	github.com/roadrunner-server/rpc/v6 v6.1.1
+	github.com/roadrunner-server/server/v6 v6.2.2
+	github.com/roadrunner-server/static/v6 v6.0.1
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
@@ -37,7 +37,6 @@ require (
 	github.com/Azure/go-amqp v1.7.0 // indirect
 	github.com/MicahParks/jwkset v0.13.0 // indirect
 	github.com/MicahParks/keyfunc/v3 v3.9.2 // indirect
-	github.com/aws/aws-lambda-go v1.55.1 // indirect
 	github.com/aws/aws-sdk-go-v2 v1.51.3 // indirect
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.3 // indirect
 	github.com/aws/aws-sdk-go-v2/config v1.34.4 // indirect
@@ -134,39 +133,39 @@ require (
 	github.com/redis/go-redis/extra/redisotel/v9 v9.24.1 // indirect
 	github.com/redis/go-redis/extra/redisprometheus/v9 v9.24.1 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
-	github.com/roadrunner-server/amqp/v6 v6.1.0 // indirect
-	github.com/roadrunner-server/amqp1/v6 v6.1.0 // indirect
+	github.com/roadrunner-server/amqp/v6 v6.1.1 // indirect
+	github.com/roadrunner-server/amqp1/v6 v6.1.1 // indirect
 	github.com/roadrunner-server/api-plugins/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/app-logger/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/beanstalk/v6 v6.0.2 // indirect
-	github.com/roadrunner-server/boltdb/v6 v6.0.2 // indirect
-	github.com/roadrunner-server/centrifuge/v6 v6.1.1 // indirect
+	github.com/roadrunner-server/app-logger/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/beanstalk/v6 v6.0.3 // indirect
+	github.com/roadrunner-server/boltdb/v6 v6.0.3 // indirect
+	github.com/roadrunner-server/centrifuge/v6 v6.1.2 // indirect
 	github.com/roadrunner-server/context v1.4.0 // indirect
 	github.com/roadrunner-server/errors v1.6.0 // indirect
-	github.com/roadrunner-server/events v1.1.0 // indirect
-	github.com/roadrunner-server/fileserver/v6 v6.2.1 // indirect
-	github.com/roadrunner-server/google-pub-sub/v6 v6.0.3 // indirect
-	github.com/roadrunner-server/headers/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/jwt/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/kafka/v6 v6.2.2 // indirect
-	github.com/roadrunner-server/kv/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/lock/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/logger/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/memcached/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/metrics/v6 v6.2.0 // indirect
-	github.com/roadrunner-server/nats/v6 v6.0.4 // indirect
-	github.com/roadrunner-server/nsq/v6 v6.0.2 // indirect
-	github.com/roadrunner-server/pool/v2 v2.1.0 // indirect
+	github.com/roadrunner-server/events v1.1.1 // indirect
+	github.com/roadrunner-server/fileserver/v6 v6.2.2 // indirect
+	github.com/roadrunner-server/google-pub-sub/v6 v6.0.4 // indirect
+	github.com/roadrunner-server/headers/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/jwt/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/kafka/v6 v6.3.0 // indirect
+	github.com/roadrunner-server/kv/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/lock/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/logger/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/memcached/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/metrics/v6 v6.2.1 // indirect
+	github.com/roadrunner-server/nats/v6 v6.0.5 // indirect
+	github.com/roadrunner-server/nsq/v6 v6.0.3 // indirect
+	github.com/roadrunner-server/pool/v2 v2.1.1 // indirect
 	github.com/roadrunner-server/priority_queue v1.2.0 // indirect
-	github.com/roadrunner-server/prometheus/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/protoreg/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/prometheus/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/protoreg/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/proxy_ip_parser/v6 v6.0.2 // indirect
 	github.com/roadrunner-server/rate-limiter/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/redis/v6 v6.1.1 // indirect
-	github.com/roadrunner-server/send/v6 v6.0.0 // indirect
-	github.com/roadrunner-server/service/v6 v6.0.1 // indirect
-	github.com/roadrunner-server/sqs/v6 v6.0.4 // indirect
-	github.com/roadrunner-server/status/v6 v6.1.0 // indirect
+	github.com/roadrunner-server/redis/v6 v6.1.2 // indirect
+	github.com/roadrunner-server/send/v6 v6.0.1 // indirect
+	github.com/roadrunner-server/service/v6 v6.0.2 // indirect
+	github.com/roadrunner-server/sqs/v6 v6.0.5 // indirect
+	github.com/roadrunner-server/status/v6 v6.1.1 // indirect
 	github.com/roadrunner-server/tcplisten v1.7.0 // indirect
 	github.com/robfig/cron v1.2.0 // indirect
 	github.com/rs/cors v1.11.1 // indirect
@@ -180,7 +179,7 @@ require (
 	github.com/spf13/viper v1.21.0 // indirect
 	github.com/stretchr/objx v0.9.0 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
-	github.com/temporalio/roadrunner-temporal/v6 v6.3.1 // indirect
+	github.com/temporalio/roadrunner-temporal/v6 v6.4.0 // indirect
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/tklauser/go-sysconf v0.4.0 // indirect
 	github.com/tklauser/numcpus v0.12.0 // indirect
