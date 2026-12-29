@@ -2,14 +2,27 @@
 
 releases: [docs](https://docs.roadrunner.dev/docs/releases)
 
-## [3.6.0](https://github.com/roadrunner-server/roadrunner/compare/v3.5.1...v3.6.0) (2026-12-29)
+## 3.6.0 (2026-12-29)
 
+### 🎯 Core
 
-### Features
+- 📦 **Bundled plugins and Go dependencies**: Update 41 `roadrunner-server/*` modules (`amqp` `v6.1.1`, `amqp1` `v6.1.1`, `api-go` `v6.1.1`, `app-logger` `v6.0.2`, `beanstalk` `v6.0.3`, `boltdb` `v6.0.3`, `centrifuge` `v6.1.2`, `endure` `v2.7.3`, `events` `v1.1.1`, `fileserver` `v6.2.2`, `google-pub-sub` `v6.0.4`, `grpc` `v6.1.2`, `headers` `v6.0.1`, `http` `v6.2.4`, `informer` `v6.0.2`, `jobs` `v6.2.1`, `jwt` `v6.0.2`, `kafka` `v6.3.0`, `kv` `v6.0.2`, `lock` `v6.0.2`, `logger` `v6.0.2`, `memcached` `v6.0.2`, `memory` `v6.0.4`, `metrics` `v6.2.1`, `nats` `v6.0.5`, `nsq` `v6.0.3`, `otel` `v6.0.3`, `pool` `v2.1.1`, `prometheus` `v6.0.1`, `protoreg` `v6.0.2`, `proxy_ip_parser` `v6.0.2`, `rate-limiter` `v6.0.1`, `redis` `v6.1.2`, `resetter` `v6.0.1`, `rpc` `v6.1.1`, `send` `v6.0.1`, `server` `v6.2.2`, `service` `v6.0.2`, `sqs` `v6.0.5`, `static` `v6.0.1`, and `status` `v6.1.1`) and `temporalio/roadrunner-temporal/v6` (`v6.4.0`). Remove `aws-lambda-go` from indirect dependencies and update `aws-sdk-go-v2` `v1.51.3`, `aws-sdk-go-v2/config` `v1.34.4`, `aws-sdk-go-v2/service/s3` `v1.119.4`, `aws-sdk-go-v2/service/sqs` `v1.55.4`, `aws/smithy-go` `v1.33.1`, `bmatcuk/doublestar/v4` `v4.10.9`, `cenkalti/backoff/v7` `v7.1.5`, `gofiber/utils/v2` `v2.7.0`, `mattn/go-runewidth` `v0.0.34`, `petermattis/goid` `v0.0.0-20261228125931-fce0e5ba4d8e`, `prometheus/common` `v0.75.0`, and `valyala/fasthttp` `v1.85.0`. See [PR #2516](https://github.com/roadrunner-server/roadrunner/pull/2516) and [commit `713def69`](https://github.com/roadrunner-server/roadrunner/commit/713def69964557db31c3a23af94c44d291dffbfd).
+- 🔧 **Config schema, example config, and CI**: Sync `schemas/config/3.0.schema.json`, `.rr.yaml`, and `schemas/test.js` with Kafka `consumer_options.retry_on_fail` and Temporal `v6.4.0` options, and bump `codecov/codecov-action` from `7.1.1` to `7.2.0`. See [PR #2516](https://github.com/roadrunner-server/roadrunner/pull/2516) and [PR #2510](https://github.com/roadrunner-server/roadrunner/pull/2510).
 
-* **deps:** update bundled plugins and config schemas for v3.6.0 ([3358c15](https://github.com/roadrunner-server/roadrunner/commit/3358c1563e1eadc85001402f563de05bff160106))
-* **deps:** update bundled plugins and config schemas for v3.6.0 ([3358c15](https://github.com/roadrunner-server/roadrunner/commit/3358c1563e1eadc85001402f563de05bff160106))
-* **deps:** update bundled plugins and config schemas for v3.6.0 ([2ff3e5c](https://github.com/roadrunner-server/roadrunner/commit/2ff3e5c87b29ec40470e875b0d4cafaf88faf01a))
+### 📦 `http` plugin
+
+- 🐛 **Multipart and form key spaces**: `http` (`v6.2.4`) preserves internal spaces in multipart and form array keys and rewrites the form parser. See [BUG #2509](https://github.com/roadrunner-server/roadrunner/issues/2509), [PR #2516](https://github.com/roadrunner-server/roadrunner/pull/2516), and [http PR #345](https://github.com/roadrunner-server/http/pull/345).
+
+### 📦 `kafka` driver
+
+- ✨ **Bounded retries and partition-revocation lease guards**: `kafka` (`v6.3.0`) adds `consumer_options.retry_on_fail` (`max_retries`, `delay`) for bounded in-memory retries of protocol-level `Nack` failures, cancels pending retries and rejects late callbacks on partition revocation, and exports `rr_kafka_consumer_nack_requeues_total` and `rr_kafka_consumer_nack_dropped_total` Prometheus counters. It also fixes lease-binding, commit, settlement, and `FanOut` race conditions. See [FR #2504](https://github.com/roadrunner-server/roadrunner/issues/2504), [PR #2516](https://github.com/roadrunner-server/roadrunner/pull/2516), and [kafka PR #678](https://github.com/roadrunner-server/kafka/pull/678).
+
+### 📦 `temporal` plugin
+
+- ⚠️ **Replay compatibility for local activity backoffs**: `roadrunner-temporal` (`v6.3.1` included in `v6.4.0`) schedules a server backoff timer when a local activity fails with a retry backoff longer than the workflow task timeout. Running workflows that already caught such a failure get a nondeterminism error (`[TMPRL1100]`) during replay after upgrading. See [temporal PR #923](https://github.com/temporalio/roadrunner-temporal/pull/923).
+- ⚠️ **Replay compatibility for update dispatch and cancel flushes**: `roadrunner-temporal` (`v6.4.0`) removes Go map iteration over `wp.updatesQueue` so updates dispatch in arrival order, and defers `handleCancelCommand` queue flushes to `pendingFlush`. Running workflows created on `<= v6.3.1` that handled two or more distinct update names in one workflow task can fail replay with `[TMPRL1100]` after upgrading. See [temporal PR #929](https://github.com/temporalio/roadrunner-temporal/pull/929).
+- ⚠️ **Stricter startup configuration validation**: `roadrunner-temporal` (`v6.4.0`) rejects invalid TLS PEM files, unmatched `tls.key` and `tls.cert` pairs, negative `cache_size`, `flush_interval`, or `flush_bytes` values, and unknown metrics drivers or Prometheus types on startup. It also aligns the `statsd.flush_interval` schema default to `300ms` and adds `disable_activity_workers` and `tls.use_h2c`. See [temporal PR #929](https://github.com/temporalio/roadrunner-temporal/pull/929).
+- 🐛 **Local activities, heartbeats, hardening, and late lookups**: Start local activities at attempt `1` (`temporal#921`), retry long-backoff local activities (`temporal#923`), report `error` in `RecordHeartbeatResponse` (`temporal#922`), harden runtime, protocol, lifecycle, and pool handling (`temporal#929`), and retain child workflow execution IDs and Nexus start envelopes for late PHP lookups (`temporal#930`). See [PR #2516](https://github.com/roadrunner-server/roadrunner/pull/2516), [temporal PR #921](https://github.com/temporalio/roadrunner-temporal/pull/921), [temporal PR #922](https://github.com/temporalio/roadrunner-temporal/pull/922), [temporal PR #923](https://github.com/temporalio/roadrunner-temporal/pull/923), [temporal PR #929](https://github.com/temporalio/roadrunner-temporal/pull/929), and [temporal PR #930](https://github.com/temporalio/roadrunner-temporal/pull/930).
 
 ## 3.5.1 (2026-12-23)
 
